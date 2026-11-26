@@ -15,13 +15,13 @@
     state: directory
     mode: '0755'
   loop:
-    - "{{ geoserver_bundle_dir }}/cache/extensions/{{ geoserver_version }}"
+    - "{{ geoserver_bundle_cache_dir }}/extensions/{{ geoserver_version }}"
     - "{{ geoserver_bundle_archive | dirname }}"
 
 - name: Télécharger la distribution officielle sur le poste de contrôle
   ansible.builtin.get_url:
     url: "{{ geoserver_archive_url }}"
-    dest: "{{ geoserver_bundle_dir }}/cache/geoserver-{{ geoserver_version }}-bin.zip"
+    dest: "{{ geoserver_bundle_cache_dir }}/geoserver-{{ geoserver_version }}-bin.zip"
     checksum: "{{ geoserver_archive_checksum }}"
     mode: '0644'
     timeout: 120
@@ -29,7 +29,7 @@
 - name: Télécharger les extensions vérifiées sur le poste de contrôle
   ansible.builtin.get_url:
     url: "{{ item.url }}"
-    dest: "{{ geoserver_bundle_dir }}/cache/extensions/{{ geoserver_version }}/{{ item.name }}.zip"
+    dest: "{{ geoserver_bundle_cache_dir }}/extensions/{{ geoserver_version }}/{{ item.name }}.zip"
     checksum: "{{ item.checksum }}"
     mode: '0644'
     timeout: 120
@@ -48,7 +48,7 @@
   block:
     - name: Extraire la distribution officielle dans l'espace temporaire
       ansible.builtin.unarchive:
-        src: "{{ geoserver_bundle_dir }}/cache/geoserver-{{ geoserver_version }}-bin.zip"
+        src: "{{ geoserver_bundle_cache_dir }}/geoserver-{{ geoserver_version }}-bin.zip"
         dest: "{{ geoserver_bundle_workspace.path }}"
         remote_src: true
       changed_when: false
@@ -56,9 +56,10 @@
     - name: Intégrer les JAR après vérification des empreintes et des conflits
       galaxy_geoserver_extensions:
         extensions: "{{ geoserver_extensions }}"
-        cache_dir: "{{ geoserver_bundle_dir }}/cache/extensions/{{ geoserver_version }}"
+        cache_dir: "{{ geoserver_bundle_cache_dir }}/extensions/{{ geoserver_version }}"
         lib_dir: "{{ geoserver_bundle_workspace.path }}/webapps/geoserver/WEB-INF/lib"
       changed_when: false
+      when: geoserver_extensions | length > 0
 
     - name: Produire l'archive et son manifeste
       galaxy_geoserver_bundle:

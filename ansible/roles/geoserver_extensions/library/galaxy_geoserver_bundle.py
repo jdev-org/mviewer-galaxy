@@ -89,7 +89,7 @@ def main():
             changed, digest = build_bundle(p['source_dir'], p['archive'], p['version'], p['extensions'], module.check_mode)
         else:
             changed, digest = False, verify_bundle(p['archive'], p['version'], p['extensions'])
-        module.exit_json(changed=changed, checksum=digest)
+        module.exit_json(changed=changed, checksum=digest, archive=p['archive'])
     except (ValueError, OSError, KeyError, zipfile.BadZipFile) as error:
         module.fail_json(msg=str(error))
 

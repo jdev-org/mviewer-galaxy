@@ -1,0 +1,91 @@
+---
+# Configuration publique du déploiement, à copier depuis ansible/ :
+# cp site.example.yml site.yml
+# Charger ensuite avec : -e @site.yml
+# Les accès SSH se définissent dans inventories/<environnement>/hosts.ini.
+# Les mots de passe et secrets se définissent dans secrets.vault.yml
+# (modèle : secrets.example.yml), jamais dans ce fichier.
+
+# Domaine public et nginx. Configurer aussi le DNS du domaine.
+nginx_server_name: cartes.example.org
+nginx_http_port: 80
+# https nécessite un terminateur TLS configuré devant nginx.
+galaxy_public_scheme: http
+
+# Comptes Linux de service créés par Ansible, distincts du compte SSH ansible_user.
+galaxy_user: mviewer
+galaxy_group: mviewer
+geoserver_user: geoserver
+geoserver_group: geoserver
+
+# Répertoires sur le serveur cible.
+galaxy_install_dir: /var/www/mviewergalaxy
+galaxy_shared_data_dir: /srv/data
+galaxy_logs_dir: /srv/logs
+# Données internes de Studio, dont ses sessions web.
+galaxy_data_dir: /var/lib/mviewer-galaxy
+
+# Portail facultatif : accueil, en-tête partagé et catalogue.
+galaxy_home_enabled: false
+
+# Sources Mviewer et Studio : un tag ou un SHA permet de figer le déploiement.
+mviewer_version: master
+mviewerstudio_version: oauth2-proxy-keycloak
+mviewerstudio_auth_mode: public # authlib pour activer OIDC.
+mviewerstudio_port: 5007
+mviewerstudio_url_prefix: mviewerstudio
+# Paramètres publics OIDC, à activer avec authlib ; secret client dans le Vault.
+# mviewerstudio_oidc_issuer: https://sso.example.org/realms/mviewer
+# mviewerstudio_oidc_client_id: mviewerstudio
+
+# Dépôt facultatif des cartes : géré par playbooks/update_apps.yml uniquement.
+# Le premier clonage exige un dossier vide ou absent.
+# mviewer_apps_repository: https://github.com/votre-organisation/cartes.git
+# mviewer_apps_version: main
+# mviewer_apps_dir: /srv/data/mviewer/apps
+
+# false : utiliser PostgreSQL/PostGIS déjà installés, sans installer leurs paquets.
+# La création/réutilisation de la base et sa configuration restent gérées.
+# postgres_database, postgres_username et postgres_password : voir le Vault.
+postgres_install: true
+postgres_port: 5432
+postgres_socket_dir: /var/run/postgresql
+postgres_minimum_version: 14
+postgres_minimum_postgis_version: 3
+# Adresses du SERVEUR : écoute locale uniquement par défaut.
+postgres_listen_addresses:
+  - 127.0.0.1
+  - '::1'
+# IP/réseaux des CLIENTS autorisés, au format CIDR.
+# Pour un accès distant, ajouter aussi l'IP du serveur aux adresses d'écoute.
+postgres_allowed_clients: []
+# postgres_allowed_clients:
+#   - 192.0.2.10/32
+#   - 10.0.0.0/24
+
+# GeoServer : compte administrateur web/API et mot de passe dans le Vault.
+# true : créer/configurer le nouvel administrateur défini dans le Vault.
+geoserver_manage_admin: false
+# L'ancien compte sera supprimé seulement après validation des nouveaux accès.
+# geoserver_bootstrap_admin_username: admin
+# geoserver_remove_bootstrap_admin: true
+geoserver_bind_address: 127.0.0.1
+geoserver_port: 8080
+geoserver_workspace: donnessig
+geoserver_datastore: postgis
+# Pour changer de version, adapter aussi les empreintes et la liste des extensions
+# dans group_vars/all/geoserver.yml et group_vars/all/geoserver_extensions.yml.
+
+# Première installation : archive préparée automatiquement sur le contrôleur.
+# Les extensions proviennent de group_vars/all/geoserver_extensions.yml.
+# geoserver_extensions: [] permet d'installer GeoServer sans plugin supplémentaire.
+geoserver_prepare_archive: true
+# Facultatif : fournir une archive déjà préparée avec playbooks/prepare_geoserver.yml
+# à la place de la préparation automatique. Sa version et sa liste d'extensions
+# doivent correspondre à la configuration utilisée pour l'installation.
+# geoserver_local_archive: /chemin/ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip
+# Pour utiliser directement la distribution officielle sans extensions :
+# geoserver_prepare_archive: false
+# geoserver_local_archive: ""
+# Après installation, les extensions s'ajoutent manuellement avec
+# playbooks/geoserver_extensions.yml ; install.yml ne lance pas leur ajout.

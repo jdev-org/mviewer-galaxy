@@ -19,13 +19,15 @@
       - geoserver_bind_address is match('^[a-zA-Z0-9_.:-]+$')
     fail_msg: Vérifier la version, l'adresse et le port de GeoServer.
 
-- name: Vérifier l'archive préparée sur le poste de contrôle
-  ansible.builtin.include_role:
-    name: geoserver_extensions
-    tasks_from: inspect_bundle
-    apply:
-      tags: [geoserver]
-  when: geoserver_local_archive | length > 0
+- name: Vérifier que le nouvel administrateur est distinct du compte à supprimer
+  ansible.builtin.assert:
+    that:
+      - not (geoserver_remove_bootstrap_admin | bool) or geoserver_admin_username != geoserver_bootstrap_admin_username
+    fail_msg: Choisir un nouvel administrateur distinct du compte initial ou désactiver geoserver_remove_bootstrap_admin.
+  when: geoserver_manage_admin | bool
+
+- name: Préparer et vérifier la distribution GeoServer
+  ansible.builtin.import_tasks: distribution.yml
 
 - name: Installer Java 21 et les outils de déploiement GeoServer
   ansible.builtin.apt:
@@ -41,7 +43,7 @@
     update_cache: true
     cache_valid_time: 3600
   when:
-    - geoserver_local_archive | length > 0
+    - geoserver_distribution_archive | length > 0
     - geoserver_extension_packages | length > 0
 
 - name: Créer le groupe GeoServer
@@ -119,11 +121,6 @@
           - (geoserver_java_version.stdout ~ geoserver_java_version.stderr) is search('version "21[.\"]')
         fail_msg: Le paquet geoserver_java_package doit fournir Java 21.
 
-    - name: Détecter la distribution GeoServer déjà installée
-      ansible.builtin.stat:
-        path: "{{ geoserver_install_dir }}/start.jar"
-      register: geoserver_existing_distribution
-
     - name: Télécharger la distribution officielle GeoServer avec Jetty
       ansible.builtin.get_url:
         url: "{{ geoserver_archive_url }}"
@@ -135,14 +132,14 @@
         timeout: 120
       when:
         - not geoserver_existing_distribution.stat.exists
-        - geoserver_local_archive | length == 0
+        - geoserver_distribution_archive | length == 0
 
     - name: Rechercher l'empreinte d'une distribution enrichie déjà installée
       ansible.builtin.stat:
         path: "{{ geoserver_install_dir }}/.galaxy-bundle-sha256"
       register: geoserver_installed_bundle_marker
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - geoserver_existing_distribution.stat.exists
 
     - name: Exiger une distribution installée depuis une archive préparée
@@ -151,7 +148,7 @@
           - geoserver_installed_bundle_marker.stat.isreg | default(false)
         fail_msg: La distribution existante ne provient pas d'une archive préparée. Utiliser le playbook manuel geoserver_extensions.yml pour ajouter des extensions, ou un autre geoserver_install_dir pour une nouvelle installation.
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - geoserver_existing_distribution.stat.exists
 
     - name: Lire la provenance d'une distribution enrichie déjà installée
@@ -159,7 +156,7 @@
         src: "{{ geoserver_install_dir }}/.galaxy-bundle-sha256"
       register: geoserver_installed_bundle
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - geoserver_existing_distribution.stat.exists
 
     - name: Refuser le remplacement implicite d'une distribution existante
@@ -168,18 +165,18 @@
           - geoserver_installed_bundle.content | b64decode | trim == geoserver_verified_bundle.checksum
         fail_msg: Cette archive diffère de la distribution installée. Utiliser le playbook manuel geoserver_extensions.yml pour ajouter des extensions, ou préparer une nouvelle installation dans un autre geoserver_install_dir.
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - geoserver_existing_distribution.stat.exists
 
     - name: Transférer la distribution préparée avec ses extensions
       ansible.builtin.copy:
-        src: "{{ geoserver_local_archive }}"
+        src: "{{ geoserver_distribution_archive }}"
         dest: "{{ geoserver_download_dir }}/geoserver-{{ geoserver_version }}-bundle.zip"
         owner: root
         group: root
         mode: '0644'
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - not geoserver_existing_distribution.stat.exists
 
     - name: Vérifier l'empreinte de la distribution transférée
@@ -188,7 +185,7 @@
         checksum_algorithm: sha256
       register: geoserver_transferred_bundle
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - not geoserver_existing_distribution.stat.exists
 
     - name: Confirmer l'intégrité du transfert avant extraction
@@ -196,12 +193,12 @@
         that:
           - geoserver_transferred_bundle.stat.checksum == geoserver_verified_bundle.checksum
       when:
-        - geoserver_local_archive | length > 0
+        - geoserver_distribution_archive | length > 0
         - not geoserver_existing_distribution.stat.exists
 
     - name: Extraire la distribution GeoServer
       ansible.builtin.unarchive:
-        src: "{{ geoserver_download_dir }}/geoserver-{{ geoserver_version }}-{{ 'bundle' if geoserver_local_archive | length > 0 else 'bin' }}.zip"
+        src: "{{ geoserver_download_dir }}/geoserver-{{ geoserver_version }}-{{ 'bundle' if geoserver_distribution_archive | length > 0 else 'bin' }}.zip"
         dest: "{{ geoserver_install_dir }}"
         remote_src: true
         creates: "{{ geoserver_install_dir }}/start.jar"
@@ -217,7 +214,7 @@
         owner: root
         group: root
         mode: '0644'
-      when: geoserver_local_archive | length > 0
+      when: geoserver_distribution_archive | length > 0
 
     - name: Détecter des données GeoServer existantes
       ansible.builtin.find:
@@ -265,6 +262,20 @@
 
     - name: Appliquer les configurations PostgreSQL et GeoServer avant de créer l'entrepôt
       ansible.builtin.meta: flush_handlers
+
+    - name: Créer et vérifier le nouvel administrateur puis supprimer l'ancien
+      galaxy_geoserver_admin:
+        url: "{{ geoserver_rest_url }}"
+        username: "{{ geoserver_admin_username }}"
+        password: "{{ geoserver_admin_password }}"
+        bootstrap_username: "{{ geoserver_bootstrap_admin_username }}"
+        bootstrap_password: "{{ geoserver_bootstrap_admin_password | default('') }}"
+        user_service: "{{ geoserver_admin_user_service }}"
+        role_service: "{{ geoserver_admin_role_service }}"
+        admin_role: "{{ geoserver_admin_role }}"
+        remove_bootstrap: "{{ geoserver_remove_bootstrap_admin }}"
+      no_log: true
+      when: geoserver_manage_admin | bool
 
     - name: Créer le workspace par défaut et sa connexion PostGIS
       galaxy_geoserver:
