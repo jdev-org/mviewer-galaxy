@@ -19,7 +19,7 @@ Préparer le poste de contrôle et le serveur cible :
 
 | Emplacement | Prérequis |
 |---|---|
-| Poste de contrôle | Ansible Core 2.16+ |
+| Poste de contrôle | Ansible Core 2.16+, Python 3.11+ et unzip pour préparer GeoServer |
 | Serveur cible | Debian 12+ ou Ubuntu 22.04+, avec systemd actif |
 | Connexion | Accès SSH avec root ou un compte disposant de sudo |
 | Python sur la cible | Python 3.11+ installé ou disponible dans les dépôts APT |
@@ -80,7 +80,14 @@ Pour utiliser un inventaire distinct, créer par exemple
 
 ## 3. Créer la configuration du site
 
-Créer `site.yml` dans le répertoire `ansible/` :
+Depuis `ansible/`, copier l’exemple commenté fourni, sans secrets :
+
+```bash
+cp site.example.yml site.yml
+```
+
+Adapter ensuite `site.yml`. Le fichier couvre les comptes de service, les chemins,
+PostgreSQL, le portail optionnel et GeoServer. Exemple de paramètres publics :
 
 ```yaml
 nginx_server_name: cartes.example.org
@@ -254,13 +261,15 @@ Ouvrir `secrets.vault.yml` dans l'éditeur et compléter les valeurs :
 | `postgres_database` | Base SIG à créer ; `donneessig` par défaut |
 | `postgres_username` | Propriétaire SQL de la base et du schéma `public` ; `usersig` par défaut |
 | `postgres_password` | Mot de passe SQL non vide, partagé avec GeoServer |
-| `geoserver_admin_username` | Compte administrateur REST actuel de GeoServer |
-| `geoserver_admin_password` | Mot de passe actuel de ce compte, obligatoire dès la première installation |
+| `geoserver_admin_username` | Compte administrateur REST souhaité si `geoserver_manage_admin: true`, sinon compte existant |
+| `geoserver_admin_password` | Mot de passe souhaité si la gestion du compte est activée, sinon mot de passe actuel ; obligatoire dès la première installation |
 | `mviewerstudio_secret_key` | Clé générée ci-dessus, d'au moins 32 caractères, requise même en mode `public` |
 
-Pour une distribution GeoServer vierge, renseigner ses identifiants initiaux
-`admin` / `geoserver`. Pour un serveur existant, utiliser ses identifiants
-actuels. Le rôle utilise ce compte sans changer son mot de passe.
+Par défaut (`geoserver_manage_admin: false`), renseigner les accès actuels :
+`admin` / `geoserver` sur une distribution vierge officielle. Pour remplacer ce
+compte automatiquement, fournir les accès souhaités dans ces deux variables et
+le mot de passe actuel dans `geoserver_bootstrap_admin_password`, comme décrit
+ci-dessous.
 
 Les noms PostgreSQL acceptent de 1 à 63 caractères minuscules, chiffres et
 underscores, sans chiffre initial.
@@ -276,6 +285,49 @@ Si la connexion exige des mots de passe SSH ou sudo, les variables facultatives
 dans le Vault.
 
 Conserver les clés SSH sur le poste de contrôle.
+
+### Remplacer automatiquement l’administrateur GeoServer
+
+Dans `site.yml`, activer la gestion du compte et désigner l’ancien utilisateur :
+
+```yaml
+geoserver_manage_admin: true
+geoserver_bootstrap_admin_username: admin
+geoserver_remove_bootstrap_admin: true
+```
+
+Dans `secrets.vault.yml`, définir les nouveaux accès et le mot de passe actuel
+de l’ancien compte :
+
+```yaml
+geoserver_admin_username: administrateur_cartes
+geoserver_admin_password: "" # Nouveau mot de passe à renseigner.
+geoserver_bootstrap_admin_password: "" # Mot de passe ACTUEL de l’ancien compte.
+```
+
+Sur une distribution vierge officielle, l’ancien compte est `admin` et son mot
+de passe initial est `geoserver`. Sur une installation existante, fournir ses
+accès actuels. Créer/chiffrer le Vault selon la section suivante, puis lancer l’installation ou uniquement le rôle GeoServer :
+
+```bash
+ansible-playbook playbooks/install.yml --tags geoserver \
+  -e @site.yml -e @secrets.vault.yml --ask-vault-pass --ask-become-pass
+```
+
+Ansible crée ou répare le nouveau compte, l’active et lui attribue le rôle
+`ADMIN` du service de rôles `default`. Il vérifie les nouveaux identifiants sur
+l’API des utilisateurs, réservée aux administrateurs, puis supprime les associations
+de rôles et l’ancien utilisateur. Si la vérification échoue, l’ancien compte est
+conservé. Les relances essaient d’abord le nouvel administrateur : le mot de passe
+de l’ancien compte peut être retiré du Vault après migration réussie.
+
+Le nouveau nom doit être distinct de l’ancien si sa suppression est activée.
+`geoserver_remove_bootstrap_admin: false` permet de conserver l’ancien compte,
+ou de changer uniquement le mot de passe en gardant le même nom. Pour une sécurité
+personnalisée, adapter `geoserver_admin_user_service`, `geoserver_admin_role_service`
+et `geoserver_admin_role` à des services modifiables. Cette étape est ignorée en
+simulation `--check`, comme les autres opérations dépendant du serveur démarré.
+Sans `geoserver_manage_admin: true`, Ansible utilise un administrateur existant.
 
 ### Chiffrer le fichier complété
 
@@ -462,9 +514,9 @@ Dans Studio, vérifier l'enregistrement et la publication d'une carte. En mode
 
 Dans GeoServer, vérifier le workspace `donnessig` et l'entrepôt `postgis`.
 
-Sur une installation vierge, changer le mot de passe initial dans l'interface
-avant de publier le service, puis mettre à jour `geoserver_admin_password` dans
-le Vault pour les prochaines exécutions.
+Sur une installation vierge, remplacer les accès initiaux avant publication,
+avec `geoserver_manage_admin: true` ou manuellement dans l'interface. Le Vault doit
+contenir les accès du nouvel administrateur pour les prochaines exécutions.
 
 En cas d'échec, consulter le [guide de dépannage](../docs/src/content/docs/guides/ansible/depannage.md).
 
@@ -586,50 +638,60 @@ s’appliquent avec le déploiement complet de l’étape 8.
 
 ## Ajouter ou mettre à jour les extensions GeoServer
 
-### Préparer une archive avec extensions avant le transfert
+### Préparer l’archive GeoServer avec ses extensions
 
-Cette étape s’exécute sur le poste de contrôle, sans sudo ni secrets applicatifs.
-Elle nécessite Python 3.11+, Ansible et l’outil `unzip` sur ce poste. Depuis
-`ansible/`, après avoir choisi les extensions dans
-`group_vars/all/geoserver_extensions.yml` :
+La première installation prépare automatiquement l’archive sur le poste de
+contrôle (`geoserver_prepare_archive: true` par défaut), y compris avec
+`install.yml --tags geoserver`. Il n’est pas nécessaire de lancer
+`prepare_geoserver.yml` ni de renseigner `geoserver_local_archive`.
+Le poste de contrôle doit disposer de Python 3.11+, Ansible et `unzip`.
 
-```bash
-ansible-playbook playbooks/prepare_geoserver.yml
-```
-
-Ajouter `-e @site.yml` si la version, les sources ou les chemins y sont définis.
-Le playbook télécharge les archives officielles, vérifie les empreintes SHA-256,
-contrôle les conflits de JAR puis produit une archive avec les extensions et un
-manifeste. Les exclusions `exclude_jars` sont respectées. Le répertoire temporaire
-est supprimé, même en cas d’échec. La préparation ne prend pas en charge `--check`.
-
-La sortie par défaut est `ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip`
-(pour la version 3.0.2), ignorée par Git. `geoserver_bundle_dir` configure le cache
-et `geoserver_bundle_archive` le fichier produit. Ajouter ensuite dans `site.yml`
-le chemin absolu de cette archive sur le poste de contrôle :
+Les extensions sont prises dans `group_vars/all/geoserver_extensions.yml`.
+Pour installer GeoServer sans plugin supplémentaire, définir dans `site.yml` :
 
 ```yaml
-geoserver_local_archive: /chemin/mviewer-galaxy/ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip
+geoserver_extensions: []
 ```
 
-Lancer ensuite l’installation habituelle avec `-e @site.yml` et le Vault.
-La version et la sélection d’extensions doivent être identiques à celles de la
-préparation. Le manifeste est vérifié avant installation ; le transfert est
-contrôlé par SHA-256. Les outils système requis par les extensions sont installés
-sur la cible. L’installation ne télécharge et n’ajoute aucune extension séparément.
+Une liste vide est acceptée : aucun plugin n’est téléchargé ni intégré. L’archive
+contient la distribution officielle et un manifeste avec une sélection vide.
+Les versions et empreintes sont contrôlées pour toute sélection non vide.
+Les archives automatiques et leur cache sont isolés par cible sous
+`ansible/artifacts/geoserver/`, ignoré par Git, pour éviter les collisions entre
+serveurs. Le chemin produit est affiché pendant la préparation.
 
-Sans `geoserver_local_archive`, l’installation utilise la distribution officielle
-sans ajout d’extensions. Une archive préparée sert à une première installation :
-une distribution existante issue d’une autre archive n’est pas remplacée.
-Pour ajouter des extensions après installation, lancer manuellement :
+La préparation est ignorée en `--check` et lorsqu’une distribution est déjà
+installée. Modifier la sélection ne modifie donc pas les extensions d’un serveur
+existant : lancer alors manuellement `playbooks/geoserver_extensions.yml`.
+
+Pour préparer une archive à l’avance, la commande reste disponible depuis `ansible/` :
+
+```bash
+ansible-playbook playbooks/prepare_geoserver.yml -e @site.yml
+```
+
+Cette préparation manuelle produit par défaut
+`ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip` pour GeoServer 3.0.2.
+Pour utiliser cette archive à la place de la préparation automatique, définir
+son chemin absolu sur le poste de contrôle dans `site.yml` :
+
+```yaml
+geoserver_local_archive: /chemin/ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip
+```
+
+Sa version et sa sélection doivent correspondre aux paramètres du déploiement.
+Le manifeste et le transfert SHA-256 sont vérifiés avant extraction. Pour utiliser
+directement la distribution officielle sans extensions, définir
+`geoserver_prepare_archive: false` et laisser `geoserver_local_archive: ""`.
+
+Après installation, les extensions s’ajoutent uniquement en lançant manuellement :
 
 ```bash
 ansible-playbook playbooks/geoserver_extensions.yml -e @site.yml --ask-become-pass
 ```
 
-Ce playbook reste indépendant de `install.yml`. Pour une nouvelle version de la
-sélection, modifier sa liste et ses empreintes avant de l’exécuter. Aucun secret
-applicatif n’est nécessaire, sauf si le Vault contient les accès SSH/sudo.
+Ce playbook n’est pas lancé par `install.yml`. Les dépendances système nécessaires
+aux extensions, comme les outils GDAL, restent installées sur la cible.
 
 ### Modifier la liste des extensions
 

@@ -69,7 +69,7 @@ next:
 
 ## Prérequis
 
-- Sur le poste de contrôle : Ansible Core 2.16 ou supérieur et une copie du dépôt.
+- Sur le poste de contrôle : Ansible Core 2.16 ou supérieur, Python 3.11+, `unzip` pour la préparation automatique de GeoServer et une copie du dépôt.
 - Sur la cible : Debian 12+ ou Ubuntu 22.04+, avec systemd et un compte SSH disposant de sudo.
 - Python 3.11+ et `openjdk-21-jre-headless` installés ou disponibles dans les dépôts APT de la cible.
 - Accès sortant aux dépôts APT, Git et Python, ainsi qu'à SourceForge et ses miroirs pour GeoServer.
@@ -152,7 +152,12 @@ dans les fichiers suivants :
 |---|---|
 | `inventories/<environnement>/hosts.ini` | Adresse du serveur cible, compte SSH, port et clé privée |
 | `site.yml` | Domaine public, comptes de service, chemins, ports et composants optionnels |
-| `secrets.vault.yml` | Mot de passe SQL, identifiants actuels de l’administrateur GeoServer et secrets Studio |
+| `secrets.vault.yml` | Mot de passe SQL, identifiants de l’administrateur GeoServer et secrets Studio |
+
+Le dépôt fournit `ansible/site.example.yml`, un exemple commenté sans secrets.
+Le copier vers `ansible/site.yml` sur le poste de contrôle, puis l’adapter comme
+indiqué dans [Définir les paramètres du site](#install-site). Pour utiliser un
+autre emplacement, passer son chemin à `-e @/chemin/vers/site.yml`.
 
 Le compte SSH doit déjà exister sur la cible. Ansible crée les comptes de service
 et configure le compte SQL applicatif. Les administrateurs GeoServer et les
@@ -223,7 +228,15 @@ de passe SSH/sudo dans le Vault, plutôt que dans l’inventaire.
 
 ### Définir les paramètres du site
 
-Créer `site.yml` :
+Depuis `ansible/`, copier l’exemple fourni :
+
+```bash
+cp site.example.yml site.yml
+```
+
+Modifier ensuite `site.yml` avec les paramètres du déploiement. L’exemple complet
+couvre les comptes de service, les chemins, PostgreSQL, le portail optionnel et
+GeoServer. Ses paramètres publics de base comprennent notamment :
 
 ```yaml
 nginx_server_name: cartes.example.org
@@ -284,15 +297,59 @@ geoserver_group: geoserver_service
 | Compte Linux du service Studio | `galaxy_user`, `galaxy_group` dans `site.yml` | Créé par Ansible ; `mviewer` par défaut |
 | Compte Linux du service GeoServer | `geoserver_user`, `geoserver_group` dans `site.yml` | Créé par Ansible ; `geoserver` par défaut |
 | Utilisateur SQL applicatif | `postgres_username`, `postgres_password` dans le Vault | Créé ou configuré par Ansible ; propriétaire de la base SIG et du schéma `public` |
-| Administrateur web/API GeoServer | `geoserver_admin_username`, `geoserver_admin_password` dans le Vault | Doit correspondre à un administrateur GeoServer existant ; Ansible ne le crée ni ne le renomme |
+| Administrateur web/API GeoServer | `geoserver_admin_username`, `geoserver_admin_password` dans le Vault | Compte existant par défaut ; créé/configuré avec `geoserver_manage_admin: true` |
 | Utilisateurs Studio en mode OIDC | Comptes du fournisseur d’identité, par exemple Keycloak | Créés dans ce fournisseur ; aucun compte Linux par utilisateur n’est nécessaire |
 
 Les comptes de service n’ont pas de connexion interactive et sont distincts
 d’`ansible_user`. Le compte Linux administrateur de PostgreSQL reste `postgres` ;
-`postgres_username` désigne un compte SQL applicatif. Pour personnaliser
-l’administrateur GeoServer, le modifier dans GeoServer puis mettre le Vault à jour
-avec ses identifiants actuels. Voir [les secrets applicatifs](#install-secrets)
+`postgres_username` désigne un compte SQL applicatif. L’administrateur GeoServer
+peut être remplacé par Ansible comme indiqué ci-dessous, ou géré manuellement dans
+GeoServer. Voir [les secrets applicatifs](#install-secrets)
 et [les paramètres de la base SIG](#install-database).
+
+#### Remplacer automatiquement l’administrateur GeoServer
+
+Dans `site.yml`, activer la gestion du compte et désigner l’ancien utilisateur :
+
+```yaml
+geoserver_manage_admin: true
+geoserver_bootstrap_admin_username: admin
+geoserver_remove_bootstrap_admin: true
+```
+
+Dans `secrets.vault.yml`, définir les nouveaux accès et le mot de passe actuel
+de l’ancien compte :
+
+```yaml
+geoserver_admin_username: administrateur_cartes
+geoserver_admin_password: "" # Nouveau mot de passe à renseigner.
+geoserver_bootstrap_admin_password: "" # Mot de passe ACTUEL de l’ancien compte.
+```
+
+Sur une distribution vierge officielle, l’ancien compte est `admin` et son mot
+de passe initial est `geoserver`. Sur une installation existante, fournir ses
+accès actuels. Créer/chiffrer le Vault comme indiqué dans [les secrets](#install-secrets),
+puis lancer l’installation ou uniquement le rôle GeoServer :
+
+```bash
+ansible-playbook playbooks/install.yml --tags geoserver \
+  -e @site.yml -e @secrets.vault.yml --ask-vault-pass --ask-become-pass
+```
+
+Ansible crée ou répare le nouveau compte, l’active et lui attribue le rôle
+`ADMIN` du service de rôles `default`. Il vérifie les nouveaux identifiants sur
+l’API des utilisateurs, réservée aux administrateurs, puis supprime les associations
+de rôles et l’ancien utilisateur. Si la vérification échoue, l’ancien compte est
+conservé. Les relances essaient d’abord le nouvel administrateur : le mot de passe
+de l’ancien compte peut être retiré du Vault après migration réussie.
+
+Le nouveau nom doit être distinct de l’ancien si sa suppression est activée.
+`geoserver_remove_bootstrap_admin: false` permet de conserver l’ancien compte,
+ou de changer uniquement le mot de passe en gardant le même nom. Pour une sécurité
+personnalisée, adapter `geoserver_admin_user_service`, `geoserver_admin_role_service`
+et `geoserver_admin_role` à des services modifiables. Cette étape est ignorée en
+simulation `--check`, comme les autres opérations dépendant du serveur démarré.
+Sans `geoserver_manage_admin: true`, Ansible utilise un administrateur existant.
 
 ### Activer les composants optionnels et appliquer les paramètres
 
@@ -404,13 +461,13 @@ python3 -c 'import secrets; print(secrets.token_hex(32))'
 |---|---|
 | `secrets.example.yml` / `secrets.vault.yml` | Modèle fourni et fichier de secrets du déploiement, à personnaliser et chiffrer. |
 | `mviewerstudio_secret_key` | Clé de session aléatoire de 32 caractères minimum ; obligatoire même en mode public. |
-| `geoserver_admin_username`, `geoserver_admin_password` | Compte REST actuel de GeoServer, obligatoire dès la première installation ; aucune valeur par défaut dans le rôle. |
+| `geoserver_admin_username`, `geoserver_admin_password` | Accès REST souhaités si la gestion du compte est activée, sinon accès actuels ; obligatoires dès la première installation. |
 | `mviewerstudio_oidc_client_secret` | Secret du client OIDC en mode `authlib`. |
 | `ansible_password`, `ansible_become_password` | Mots de passe SSH/sudo facultatifs ; à conserver dans le Vault si nécessaires. |
 
 - Renseigner la valeur générée dans `mviewerstudio_secret_key` du fichier `secrets.vault.yml`.
 
-- Renseigner aussi `geoserver_admin_username` et `geoserver_admin_password` avec les identifiants actuels du serveur, dès la première installation.
+- Renseigner `geoserver_admin_username` et `geoserver_admin_password` avec les accès souhaités si `geoserver_manage_admin: true`, sinon avec les accès actuels. Au premier remplacement de compte, fournir aussi le mot de passe actuel dans `geoserver_bootstrap_admin_password`.
 
 - Chiffrer ce fichier :
 
@@ -418,7 +475,7 @@ python3 -c 'import secrets; print(secrets.token_hex(32))'
 ansible-vault encrypt secrets.vault.yml
 ```
 
-- Pour une installation vierge, les identifiants initiaux GeoServer sont `admin` / `geoserver`. Pour un serveur existant, utiliser ses identifiants actuels. Le rôle ne change pas ce mot de passe.
+- Pour une installation vierge, les identifiants initiaux GeoServer sont `admin` / `geoserver`. Pour un serveur existant, utiliser ses identifiants actuels. Avec `geoserver_manage_admin: false`, le rôle utilise ces accès sans modifier le compte.
 
 - Pour modifier ensuite le fichier chiffré, utiliser `ansible-vault edit secrets.vault.yml` ; ne pas recopier le modèle par-dessus un Vault existant.
 
@@ -501,7 +558,7 @@ ansible-playbook playbooks/install.yml -e @site.yml -e @secrets.vault.yml --ask-
 
 - Changer un nom de base crée une nouvelle base sans migrer l'ancienne.
 
-Par défaut, le déploiement installe la distribution officielle sans ajout d’extensions. Pour intégrer les extensions avant le transfert, exécuter `playbooks/prepare_geoserver.yml` sur le poste de contrôle puis définir `geoserver_local_archive` dans `site.yml`. La sélection de 14 extensions et ses empreintes SHA-256 se trouvent dans `group_vars/all/geoserver_extensions.yml`. Pour en ajouter après installation, lancer manuellement `playbooks/geoserver_extensions.yml` ; `install.yml` ne l’exécute pas. Voir [la gestion des extensions](/mviewer-galaxy/guides/ansible/environnement/#ajouter-ou-mettre-à-jour-les-extensions-geoserver). Le support raster GDAL est exclu ; OGR et Image Pyramid installent les outils `gdal-bin` et `python3-gdal`.
+La première installation prépare automatiquement GeoServer et les extensions sélectionnées sur le poste de contrôle avant transfert (`geoserver_prepare_archive: true`). Aucune commande séparée n’est nécessaire. Une sélection vide `geoserver_extensions: []` est acceptée et n’ajoute aucun plugin. Un `geoserver_local_archive` explicitement renseigné remplace cette préparation automatique. La sélection de 14 extensions et ses empreintes SHA-256 se trouvent dans `group_vars/all/geoserver_extensions.yml`. Pour en ajouter après installation, lancer manuellement `playbooks/geoserver_extensions.yml` ; `install.yml` ne l’exécute pas. Voir [la gestion des extensions](/mviewer-galaxy/guides/ansible/environnement/#ajouter-ou-mettre-à-jour-les-extensions-geoserver). Le support raster GDAL est exclu ; OGR et Image Pyramid installent les outils `gdal-bin` et `python3-gdal`.
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
@@ -545,13 +602,13 @@ Par défaut, le déploiement installe la distribution officielle sans ajout d’
 
 - La connexion est vérifiée sans publier automatiquement de couche.
 
-- L'administration initiale de GeoServer utilise `admin` / `geoserver`.
+- Une distribution GeoServer vierge utilise initialement `admin` / `geoserver`.
 
-- Changer ce mot de passe avant une publication publique.
+- Remplacer ces accès avant publication, automatiquement avec `geoserver_manage_admin: true` ou manuellement dans GeoServer.
 
 - Fournir sa valeur actuelle via `geoserver_admin_password` dans le fichier Vault pour les déploiements suivants.
 
-- Le rôle ne change pas lui-même le mot de passe administrateur.
+- La création ou modification de l’administrateur et la suppression de l’ancien compte sont automatisées uniquement avec `geoserver_manage_admin: true`.
 
 L’accueil et le catalogue sont déployés depuis les répertoires locaux `home/`, `header/` et `catalogue/`. Voir [la personnalisation et le redéploiement de l’accueil](/mviewer-galaxy/guides/ansible/environnement/#accueil-en-tête-et-catalogue). Pour OIDC, autoriser aussi l’URL publique `/accueil/` comme retour après déconnexion.
 

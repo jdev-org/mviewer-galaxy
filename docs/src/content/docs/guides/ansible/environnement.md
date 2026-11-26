@@ -181,7 +181,7 @@ mviewerstudio_auth_mode: public
 
 - Le rôle GeoServer crée le workspace par défaut et l'entrepôt connecté à la base de `secrets.vault.yml`, sans publier de couche.
 
-- Fournir `geoserver_admin_username` et `geoserver_admin_password` dans le Vault dès la première installation. Utiliser les identifiants actuels du serveur, puis mettre à jour le Vault après tout changement dans GeoServer.
+- Fournir `geoserver_admin_username` et `geoserver_admin_password` dans le Vault dès la première installation. Par défaut, ce sont les accès existants. Avec `geoserver_manage_admin: true`, ce sont les accès souhaités ; fournir le mot de passe actuel dans `geoserver_bootstrap_admin_password` au premier remplacement. L’ancien compte (`geoserver_bootstrap_admin_username`, `admin` par défaut) est supprimé après vérification du nouvel administrateur, sauf avec `geoserver_remove_bootstrap_admin: false`. Voir [le remplacement de l’administrateur](/mviewer-galaxy/guides/installation-ansible/#remplacer-automatiquement-ladministrateur-geoserver).
 
 - Le rôle utilise ce mot de passe sans le modifier.
 
@@ -239,50 +239,60 @@ JavaScript ou les templates Mustache comme du Jinja.
 
 ## Ajouter ou mettre à jour les extensions GeoServer
 
-### Préparer une archive avec extensions avant le transfert
+### Préparer l’archive GeoServer avec ses extensions
 
-Cette étape s’exécute sur le poste de contrôle, sans sudo ni secrets applicatifs.
-Elle nécessite Python 3.11+, Ansible et l’outil `unzip` sur ce poste. Depuis
-`ansible/`, après avoir choisi les extensions dans
-`group_vars/all/geoserver_extensions.yml` :
+La première installation prépare automatiquement l’archive sur le poste de
+contrôle (`geoserver_prepare_archive: true` par défaut), y compris avec
+`install.yml --tags geoserver`. Il n’est pas nécessaire de lancer
+`prepare_geoserver.yml` ni de renseigner `geoserver_local_archive`.
+Le poste de contrôle doit disposer de Python 3.11+, Ansible et `unzip`.
 
-```bash
-ansible-playbook playbooks/prepare_geoserver.yml
-```
-
-Ajouter `-e @site.yml` si la version, les sources ou les chemins y sont définis.
-Le playbook télécharge les archives officielles, vérifie les empreintes SHA-256,
-contrôle les conflits de JAR puis produit une archive avec les extensions et un
-manifeste. Les exclusions `exclude_jars` sont respectées. Le répertoire temporaire
-est supprimé, même en cas d’échec. La préparation ne prend pas en charge `--check`.
-
-La sortie par défaut est `ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip`
-(pour la version 3.0.2), ignorée par Git. `geoserver_bundle_dir` configure le cache
-et `geoserver_bundle_archive` le fichier produit. Ajouter ensuite dans `site.yml`
-le chemin absolu de cette archive sur le poste de contrôle :
+Les extensions sont prises dans `group_vars/all/geoserver_extensions.yml`.
+Pour installer GeoServer sans plugin supplémentaire, définir dans `site.yml` :
 
 ```yaml
-geoserver_local_archive: /chemin/mviewer-galaxy/ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip
+geoserver_extensions: []
 ```
 
-Lancer ensuite l’installation habituelle avec `-e @site.yml` et le Vault.
-La version et la sélection d’extensions doivent être identiques à celles de la
-préparation. Le manifeste est vérifié avant installation ; le transfert est
-contrôlé par SHA-256. Les outils système requis par les extensions sont installés
-sur la cible. L’installation ne télécharge et n’ajoute aucune extension séparément.
+Une liste vide est acceptée : aucun plugin n’est téléchargé ni intégré. L’archive
+contient la distribution officielle et un manifeste avec une sélection vide.
+Les versions et empreintes sont contrôlées pour toute sélection non vide.
+Les archives automatiques et leur cache sont isolés par cible sous
+`ansible/artifacts/geoserver/`, ignoré par Git, pour éviter les collisions entre
+serveurs. Le chemin produit est affiché pendant la préparation.
 
-Sans `geoserver_local_archive`, l’installation utilise la distribution officielle
-sans ajout d’extensions. Une archive préparée sert à une première installation :
-une distribution existante issue d’une autre archive n’est pas remplacée.
-Pour ajouter des extensions après installation, lancer manuellement :
+La préparation est ignorée en `--check` et lorsqu’une distribution est déjà
+installée. Modifier la sélection ne modifie donc pas les extensions d’un serveur
+existant : lancer alors manuellement `playbooks/geoserver_extensions.yml`.
+
+Pour préparer une archive à l’avance, la commande reste disponible depuis `ansible/` :
+
+```bash
+ansible-playbook playbooks/prepare_geoserver.yml -e @site.yml
+```
+
+Cette préparation manuelle produit par défaut
+`ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip` pour GeoServer 3.0.2.
+Pour utiliser cette archive à la place de la préparation automatique, définir
+son chemin absolu sur le poste de contrôle dans `site.yml` :
+
+```yaml
+geoserver_local_archive: /chemin/ansible/artifacts/geoserver/geoserver-3.0.2-bundle.zip
+```
+
+Sa version et sa sélection doivent correspondre aux paramètres du déploiement.
+Le manifeste et le transfert SHA-256 sont vérifiés avant extraction. Pour utiliser
+directement la distribution officielle sans extensions, définir
+`geoserver_prepare_archive: false` et laisser `geoserver_local_archive: ""`.
+
+Après installation, les extensions s’ajoutent uniquement en lançant manuellement :
 
 ```bash
 ansible-playbook playbooks/geoserver_extensions.yml -e @site.yml --ask-become-pass
 ```
 
-Ce playbook reste indépendant de `install.yml`. Pour une nouvelle version de la
-sélection, modifier sa liste et ses empreintes avant de l’exécuter. Aucun secret
-applicatif n’est nécessaire, sauf si le Vault contient les accès SSH/sudo.
+Ce playbook n’est pas lancé par `install.yml`. Les dépendances système nécessaires
+aux extensions, comme les outils GDAL, restent installées sur la cible.
 
 ### Modifier la liste des extensions
 

@@ -69,7 +69,7 @@ next:
 
 ## Prerequisites
 
-- Control machine: Ansible Core 2.16 or later and a copy of this repository.
+- Control machine: Ansible Core 2.16 or later, Python 3.11+, `unzip` for automatic GeoServer preparation and a copy of this repository.
 - Target: Debian 12+ or Ubuntu 22.04+, running systemd, with an SSH account that can use sudo.
 - Python 3.11+ and `openjdk-21-jre-headless` installed or available in the target's APT repositories.
 - Outbound access to APT, Git and Python repositories, plus SourceForge and its mirrors for GeoServer.
@@ -151,7 +151,12 @@ files as defaults and put your overrides in the following files:
 |---|---|
 | `inventories/<environment>/hosts.ini` | Target server address, SSH user, port and private key |
 | `site.yml` | Public domain, service accounts, paths, ports and optional components |
-| `secrets.vault.yml` | SQL password, current GeoServer administrator credentials and Studio secrets |
+| `secrets.vault.yml` | SQL password, GeoServer administrator credentials and Studio secrets |
+
+The repository provides `ansible/site.example.yml`, a commented example without
+secrets. Copy it to `ansible/site.yml` on the control machine, then adapt it as
+explained in [Set the site parameters](#install-site). To use another location,
+pass its path with `-e @/path/to/site.yml`.
 
 The SSH account must already exist on the target. Ansible creates the service
 accounts and provisions the application SQL account. GeoServer administrator
@@ -222,7 +227,15 @@ Vault when needed, rather than in the inventory.
 
 ### Set the site parameters
 
-Create `site.yml`:
+From `ansible/`, copy the provided example:
+
+```bash
+cp site.example.yml site.yml
+```
+
+Edit `site.yml` with your deployment settings. The full example covers service
+accounts, paths, PostgreSQL, the optional portal and GeoServer. Its basic public
+settings include:
 
 ```yaml
 nginx_server_name: maps.example.org
@@ -285,14 +298,57 @@ geoserver_group: geoserver_service
 | Studio Linux service account | `galaxy_user`, `galaxy_group` in `site.yml` | Created by Ansible; defaults to `mviewer` |
 | GeoServer Linux service account | `geoserver_user`, `geoserver_group` in `site.yml` | Created by Ansible; defaults to `geoserver` |
 | Application SQL user | `postgres_username`, `postgres_password` in Vault | Created or configured by Ansible; owns the GIS database and `public` schema |
-| GeoServer web/API administrator | `geoserver_admin_username`, `geoserver_admin_password` in Vault | Must match an existing GeoServer administrator; Ansible does not create or rename it |
+| GeoServer web/API administrator | `geoserver_admin_username`, `geoserver_admin_password` in Vault | Existing account by default; created/configured when `geoserver_manage_admin: true` |
 | Studio users in OIDC mode | Accounts in your identity provider, such as Keycloak | Created in that provider; no Linux account is required for each user |
 
 Service accounts have no interactive login and are separate from `ansible_user`.
 PostgreSQL's Linux administrator account remains `postgres`; `postgres_username`
-is an application SQL account. To change the GeoServer administrator, update it
-in GeoServer first, then update Vault with its current credentials. See
+is an application SQL account. The GeoServer administrator can be replaced by
+Ansible as described below, or managed manually through GeoServer. See
 [application secrets](#install-secrets) and [GIS database settings](#install-database).
+
+#### Automatically replace the GeoServer administrator
+
+Enable account management and identify the old user in `site.yml`:
+
+```yaml
+geoserver_manage_admin: true
+geoserver_bootstrap_admin_username: admin
+geoserver_remove_bootstrap_admin: true
+```
+
+Set the new credentials and the old account’s current password in `secrets.vault.yml`:
+
+```yaml
+geoserver_admin_username: maps_administrator
+geoserver_admin_password: "" # Fill in the NEW password.
+geoserver_bootstrap_admin_password: "" # The old account’s CURRENT password.
+```
+
+A fresh official distribution uses `admin` with the initial password `geoserver`.
+For an existing installation, supply its current credentials. Create/encrypt Vault
+as described in [application secrets](#install-secrets), then run installation or
+only the GeoServer role:
+
+```bash
+ansible-playbook playbooks/install.yml --tags geoserver \
+  -e @site.yml -e @secrets.vault.yml --ask-vault-pass --ask-become-pass
+```
+
+Ansible creates or repairs and enables the new user, then assigns the `ADMIN` role
+from the `default` role service. It verifies the new credentials against the
+administrator-only user API before removing the old user’s role associations and
+account. If verification fails, the old account is preserved. Subsequent runs try
+the new administrator first, so the old password can be removed from Vault after
+a successful migration.
+
+The new username must differ from the old one when deletion is enabled.
+`geoserver_remove_bootstrap_admin: false` keeps the old account, or allows rotating
+a password with the same username. For customized security, adapt
+`geoserver_admin_user_service`, `geoserver_admin_role_service` and
+`geoserver_admin_role` to writable services. Like other steps requiring a running
+server, this migration is skipped in `--check` mode. Without
+`geoserver_manage_admin: true`, Ansible uses an existing administrator.
 
 ### Enable optional components and deploy your settings
 
@@ -402,13 +458,13 @@ python3 -c 'import secrets; print(secrets.token_hex(32))'
 |---|---|
 | `secrets.example.yml` / `secrets.vault.yml` | Supplied example and deployment secrets file to customize and encrypt. |
 | `mviewerstudio_secret_key` | Random session key of at least 32 characters, required even in public mode. |
-| `geoserver_admin_username`, `geoserver_admin_password` | Current GeoServer REST credentials, required from the first installation; the role supplies no defaults. |
+| `geoserver_admin_username`, `geoserver_admin_password` | Desired GeoServer REST credentials when account management is enabled, otherwise current credentials; required from the first installation. |
 | `mviewerstudio_oidc_client_secret` | OIDC client secret in `authlib` mode. |
 | `ansible_password`, `ansible_become_password` | Optional SSH/sudo passwords; keep these in Vault when needed. |
 
 - Set `mviewerstudio_secret_key` in `secrets.vault.yml` to the generated value.
 
-- Also set `geoserver_admin_username` and `geoserver_admin_password` to the current server credentials, including on the first installation.
+- Set `geoserver_admin_username` and `geoserver_admin_password` to the desired credentials when `geoserver_manage_admin: true`, otherwise to the current credentials. Account migration also needs the current password in `geoserver_bootstrap_admin_password` on its first run.
 
 - Encrypt the file:
 
@@ -416,7 +472,7 @@ python3 -c 'import secrets; print(secrets.token_hex(32))'
 ansible-vault encrypt secrets.vault.yml
 ```
 
-- A fresh GeoServer distribution initially uses `admin` / `geoserver`. For an existing server, use its current credentials. The role does not change this password.
+- A fresh GeoServer distribution initially uses `admin` / `geoserver`. For an existing server, use its current credentials. With `geoserver_manage_admin: false`, the role uses these credentials without changing the account.
 
 - Edit the encrypted file later with `ansible-vault edit secrets.vault.yml`; keep an existing Vault instead of replacing it with the template.
 
@@ -499,7 +555,7 @@ ansible-playbook playbooks/install.yml -e @site.yml -e @secrets.vault.yml --ask-
 
 - Changing a database name creates a new database without migrating the old one.
 
-By default, deployment installs the official distribution without adding extensions. To integrate extensions before transfer, run `playbooks/prepare_geoserver.yml` on the control machine and set `geoserver_local_archive` in `site.yml`. The selection of 14 extensions and their SHA-256 checksums is defined in `group_vars/all/geoserver_extensions.yml`. To add extensions after installation, run `playbooks/geoserver_extensions.yml` manually; `install.yml` does not run it. See [extension management](/mviewer-galaxy/en/guides/ansible/environnement/#add-or-update-geoserver-extensions). GDAL raster support is excluded; OGR and Image Pyramid install the `gdal-bin` and `python3-gdal` tools.
+Initial installation automatically prepares GeoServer and its selected extensions on the control machine before transfer (`geoserver_prepare_archive: true`). No separate command is needed. An empty `geoserver_extensions: []` selection is supported and adds no plugins. An explicitly configured `geoserver_local_archive` replaces automatic preparation. The selection of 14 extensions and their SHA-256 checksums is defined in `group_vars/all/geoserver_extensions.yml`. To add extensions after installation, run `playbooks/geoserver_extensions.yml` manually; `install.yml` does not run it. See [extension management](/mviewer-galaxy/en/guides/ansible/environnement/#add-or-update-geoserver-extensions). GDAL raster support is excluded; OGR and Image Pyramid install the `gdal-bin` and `python3-gdal` tools.
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
@@ -541,13 +597,13 @@ By default, deployment installs the official distribution without adding extensi
 
 - The connection is checked without automatically publishing layers.
 
-- GeoServer initially uses the `admin` / `geoserver` account.
+- A fresh GeoServer distribution initially uses `admin` / `geoserver`.
 
-- Change this password before making the service public.
+- Replace these credentials before publication, automatically with `geoserver_manage_admin: true` or manually in GeoServer.
 
 - Provide its current value through `geoserver_admin_password` in the Vault file for subsequent deployments.
 
-- The role does not change the administrator password itself.
+- Administrator creation/password changes and old account removal are automated only when `geoserver_manage_admin: true`.
 
 The home page and catalogue are deployed from the local `home/`, `header/` and `catalogue/` directories. See [home-page customization and redeployment](/mviewer-galaxy/en/guides/ansible/environnement/#home-page-header-and-catalogue). For OIDC, also allow the public `/accueil/` URL as a post-logout redirect.
 
