@@ -27,7 +27,7 @@ next:
 | 5. [Préparer les accès PostgreSQL](#install-network) | Définir les interfaces serveur et les clients autorisés dans `site.yml`. | Règles réseau prêtes avant l'installation. |
 | 6. [Préparer les secrets](#install-secrets) | Définir les accès GeoServer, la clé Studio et les secrets OIDC éventuels, puis chiffrer le Vault. | Secrets disponibles pour le playbook. |
 | 7. [Contrôler et déployer](#install-deployment) | Vérifier les prérequis, puis exécuter le playbook avec les fichiers du site et des secrets. | Applications installées et services configurés. |
-| Facultatif. [Configurer HTTPS](#configurer-https-avec-lets-encrypt) | Activer `nginx_https_enabled` et lancer `configure_https.yml` après installation. | Certificat, redirection et renouvellement configurés. |
+| Facultatif. [Configurer HTTPS](#configurer-https-avec-lets-encrypt) | Activer `nginx_https_enabled` dans `site.yml` avant le déploiement ; `install.yml` configure HTTPS à la fin. | Certificat, redirection et renouvellement configurés. |
 | 8. [Vérifier les applications](#install-applications) | Ouvrir les URL publiques et [consulter les services et journaux](#install-operations). | Accueil, Mviewer, Studio et GeoServer accessibles. |
 | 9. [Configurer CORS si nécessaire](#install-cors) | Autoriser les origines clientes si les cartes interrogent GeoServer depuis une autre origine. | Requêtes du navigateur autorisées pour ces clients. |
 
@@ -563,11 +563,40 @@ La première installation prépare automatiquement GeoServer et les extensions s
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
+Le contrôle préalable vérifie aussi `nginx_http_port` avant l'installation.
+Si le port est occupé, il demande de modifier cette valeur dans `site.yml`
+(par exemple `8081`) et arrête le déploiement. Il ne choisit aucun autre port.
+Une relance sur le port du site Galaxy déjà géré est autorisée. Voir
+[le contrôle des ports](/mviewer-galaxy/guides/ansible/environnement/#contrôler-le-port-http-avant-installation).
+
+## Site nginx dédié
+
+Galaxy utilise `/etc/nginx/sites-available/mviewergalaxy`, activé par un lien dans
+`sites-enabled/mviewergalaxy`. Le rôle laisse `default`, les autres sites,
+`nginx.conf` et la rotation globale nginx inchangés. Les journaux sont configurés
+au niveau du site ; leur rotation utilise `/etc/logrotate.d/mviewergalaxy-nginx`.
+Le fichier du site est sauvegardé avant modification.
+
+L'ancien site `mviewer-galaxy` est migré seulement s'il porte le marqueur
+`# Géré par Ansible.` : sauvegarde dans `mviewer-galaxy.backup`, activation du
+nouveau site et retrait de l'ancien nom. La désinstallation cible uniquement
+les fichiers Galaxy, préserve `default`, les autres sites et les sauvegardes.
+L'ancienne règle de rotation dans `/etc/logrotate.d/nginx` est déplacée vers
+`/etc/nginx/nginx.logrotate.galaxy.backup` uniquement si elle porte le marqueur
+Ansible et cible les journaux Galaxy, afin d'éviter deux règles pour les mêmes
+fichiers. Une règle nginx sans ces deux indices reste intacte.
+
+Les changements globaux d'une ancienne installation ne sont pas restaurés
+automatiquement ; utiliser une sauvegarde antérieure si nécessaire.
+
 ## Configurer HTTPS avec Let's Encrypt
 
-Cette étape est facultative et intervient après l'installation de Galaxy.
-`playbooks/configure_https.yml` n'est pas lancé par `install.yml`.
-Avec `nginx_https_enabled: false` (valeur par défaut), il ne modifie rien.
+Cette étape est facultative et s'exécute automatiquement à la fin de
+`install.yml`, après le déploiement et le démarrage de nginx, lorsque
+`nginx_https_enabled: true`. Avec `false` (valeur par défaut), elle ne modifie rien.
+Définir les options ci-dessous avant de lancer l'installation complète : aucune
+commande HTTPS supplémentaire n'est alors nécessaire. Le playbook
+`playbooks/configure_https.yml` reste utilisable seul sur une installation existante.
 
 Le playbook vérifie la présence du site Galaxy puis installe via APT les paquets
 `certbot` et `python3-certbot-nginx` s'ils sont absents. Les paquets déjà installés
@@ -584,7 +613,7 @@ nginx_http_port: 80
 ```
 
 Le lancement activé accepte les conditions Let's Encrypt pour cette adresse.
-Depuis `ansible/`, simuler puis appliquer :
+Pour relancer HTTPS seul après installation, depuis `ansible/` :
 
 ```bash
 ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
@@ -601,7 +630,10 @@ Définir `nginx_https_certificate_name` si le certificat porte un autre nom.
 Il configure nginx sur 443 en IPv4/IPv6, redirige HTTP vers HTTPS, active
 `certbot.timer` et un hook qui valide puis recharge nginx après renouvellement.
 Conserver `nginx_https_enabled: true` aux déploiements suivants pour conserver TLS.
-Avant l'émission du premier certificat, le rôle nginx reste en HTTP.
+Avant l'émission du premier certificat, le rôle nginx reste en HTTP ;
+l'installation complète enchaîne ensuite avec la configuration HTTPS. Les
+exécutions limitées aux tags `postgres`, `geoserver`, `check` ou `nginx` ne
+lancent pas cette étape ; elle possède le tag `https`.
 
 Depuis le poste de contrôle :
 
@@ -800,7 +832,7 @@ Les répertoires utiles ci-dessous correspondent à l'installation par défaut.
 | `/srv/logs/postgresql/` | Journaux des clusters PostgreSQL |
 | `/var/cache/geoserver/` | Fichiers temporaires de Java et Jetty |
 | `/var/cache/geoserver-downloads/` | Archive GeoServer et empreinte de configuration de l'entrepôt |
-| `/etc/nginx/` | Configuration nginx ; site dans `sites-available/mviewer-galaxy` |
+| `/etc/nginx/` | Configuration nginx ; site dédié dans `sites-available/mviewergalaxy` |
 | `/etc/mviewerstudio/` | Fichier `environment` contenant les variables et secrets de Studio, accès root |
 | `/etc/postgresql/<version>/<cluster>/` | Configuration du cluster, dont `postgresql.conf` et `pg_hba.conf` |
 | `/etc/systemd/system/` | Unités `mviewerstudio.service` et `geoserver.service` |
@@ -856,3 +888,30 @@ ansible-playbook playbooks/upgrade_mviewer.yml -e @site.yml --ask-become-pass
 | `--ask-become-pass` | Demande le mot de passe sudo utilisé pendant la mise à jour. |
 
 Ce playbook conserve les liens partagés et leurs données et ne demande pas les secrets de Studio ou de PostgreSQL.
+
+## Désinstaller Galaxy
+
+Depuis `ansible/`, utiliser le même inventaire et le même fichier de configuration
+que pour l'installation :
+
+```bash
+ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
+  -e @site.yml --ask-become-pass --check --diff
+```
+
+Retirer `--check --diff` pour appliquer. Charger le Vault seulement si les accès
+SSH/sudo s'y trouvent. Le playbook retire les services Studio/GeoServer, leur
+configuration et leurs sources, ainsi que le site nginx Galaxy et les sources du
+portail et de Mviewer. nginx est rechargé s'il est actif ; les autres sites restent
+configurés. Seule la version GeoServer configurée est supprimée.
+
+Les données applicatives sont conservées par défaut. Pour supprimer les cartes,
+les données GeoServer et les données internes Studio, ajouter explicitement
+`-e '{"galaxy_uninstall_remove_data": true}'` après sauvegarde.
+Les bases PostgreSQL, les comptes SQL/Linux, les paramètres PostgreSQL, les
+journaux, les certificats et leur renouvellement, les paquets système et les règles
+pare-feu restent conservés, même avec cette option. Les archives téléchargées,
+les sauvegardes et les anciennes versions GeoServer ne sont pas supprimées.
+
+Le playbook refuse les chemins génériques et les données/journaux imbriqués dans
+les sources à supprimer, avant toute opération de désinstallation.

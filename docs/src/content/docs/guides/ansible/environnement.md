@@ -84,10 +84,42 @@ galaxy_public_scheme: http
 
 - Cette variable n'installe pas de certificat.
 
+## Contrôler le port HTTP avant installation
+
+Ansible vérifie `nginx_http_port` avant l'installation, y compris avec `--tags check`
+ou `--check`. Si le port est déjà utilisé, le déploiement s'arrête et demande de
+modifier le fichier `site.yml` chargé :
+
+```yaml
+nginx_http_port: 8081
+```
+
+Aucun port de remplacement n'est choisi automatiquement. Une relance est permise
+si le port est déjà utilisé par nginx avec le site Galaxy identifié. Le contrôle
+nécessite `ss` (`iproute2`) et s'applique aussi à `--tags nginx` seul.
+Adapter l'URL publique (par exemple `http://cartes.example.org:8081/mviewerstudio/`)
+et le pare-feu. Le playbook HTTPS local exige le port 80 : sur un port alternatif,
+laisser `nginx_https_enabled: false`, avec un terminateur TLS externe si nécessaire.
+
+## Isoler le site nginx Galaxy
+
+Le fichier `/etc/nginx/sites-available/mviewergalaxy` et son lien dans
+`sites-enabled/mviewergalaxy` regroupent les routes et les journaux Galaxy.
+`nginx_server_name` définit le domaine sélectionné ; le site `default`, les autres
+sites et `nginx.conf` sont laissés en place. La rotation Galaxy utilise
+`/etc/logrotate.d/mviewergalaxy-nginx`, distinct du fichier global nginx.
+
+Le rôle sauvegarde le fichier avant modification et migre l'ancien nom
+`mviewer-galaxy` seulement s'il porte son marqueur Ansible. La désinstallation
+préserve les autres sites et les sauvegardes. Voir [le fonctionnement détaillé](/mviewer-galaxy/guides/installation-ansible/#site-nginx-dédié).
+
 ## Configurer le certificat HTTPS
 
-La gestion TLS locale est désactivée par défaut et s'exécute séparément de
-`install.yml`, avec `playbooks/configure_https.yml`.
+La gestion TLS locale est désactivée par défaut. Avec `nginx_https_enabled: true`,
+`install.yml` appelle automatiquement `playbooks/configure_https.yml` à la fin,
+après le déploiement et le démarrage de nginx. Le playbook reste utilisable seul
+sur une installation existante ; aucune relance séparée n'est nécessaire lors
+de l'installation complète.
 
 | Variable | Valeur par défaut | Utilité |
 |---|---|---|
@@ -110,7 +142,7 @@ vérification distante ni installation n’est effectuée. Le domaine doit joind
 la cible sur les ports 80/443, y compris en
 IPv6 si un AAAA est publié. Le playbook accepte les conditions Let's Encrypt.
 
-Depuis `ansible/` :
+Pour relancer HTTPS seul, depuis `ansible/` :
 
 ```bash
 ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
@@ -125,7 +157,7 @@ Le playbook obtient ou réutilise le certificat, configure l'écoute 443 IPv4/IP
 et la redirection HTTP vers HTTPS, active `certbot.timer` et installe un hook de
 validation/rechargement nginx après renouvellement. Conserver l'option à `true`
 pour que les déploiements nginx suivants conservent TLS. Sans certificat ni clé,
-le rôle nginx reste en HTTP jusqu'au lancement du playbook HTTPS.
+le rôle nginx reste en HTTP jusqu’à l’étape HTTPS exécutée en fin d’installation.
 
 Passer l'option à `false` ignore le playbook HTTPS. Rejouer ensuite
 `install.yml --tags nginx` avec cette valeur retire TLS local et la redirection,

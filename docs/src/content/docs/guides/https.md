@@ -7,9 +7,10 @@ sidebar:
 
 ## Déploiement Ansible
 
-Pour une installation avec systemd, utiliser `playbooks/configure_https.yml`
-après l'installation de Galaxy. Il est indépendant de `install.yml` et ne fait
-aucun changement tant que `nginx_https_enabled` reste à `false` (valeur par défaut).
+Pour une installation avec systemd, `install.yml` appelle automatiquement
+`playbooks/configure_https.yml` en fin de déploiement, après le démarrage de nginx,
+si `nginx_https_enabled: true`. Avec `false` (valeur par défaut), aucun changement
+HTTPS n'est effectué. Le playbook reste utilisable seul sur une installation existante.
 
 Ansible vérifie la présence de Galaxy et installe Certbot et son plugin nginx
 via APT si nécessaire, uniquement lorsque HTTPS est activé. Définir dans `site.yml` :
@@ -20,7 +21,8 @@ nginx_https_email: admin@example.org # À remplacer.
 galaxy_public_scheme: https
 ```
 
-Depuis `ansible/` :
+L'installation complète configure alors HTTPS sans commande supplémentaire.
+Pour relancer uniquement HTTPS sur une installation existante, depuis `ansible/` :
 
 ```bash
 ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass

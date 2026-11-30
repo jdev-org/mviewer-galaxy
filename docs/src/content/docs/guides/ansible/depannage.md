@@ -211,7 +211,9 @@ sudo tail -n 80 /var/log/letsencrypt/letsencrypt.log
 | HTTPS perdu après déploiement | Conserver `nginx_https_enabled: true` dans le fichier `site.yml` chargé avec `-e @site.yml`. |
 | Renouvellement en échec | Lire le journal Certbot, vérifier le timer et relancer le test après correction des accès DNS/HTTP. |
 
-Le playbook HTTPS est désactivé par défaut et indépendant de l'installation.
+L'étape HTTPS est désactivée par défaut. Avec `nginx_https_enabled: true`, elle
+s'exécute à la fin de l'installation complète. `configure_https.yml` permet
+aussi de la relancer seule sur une installation existante.
 Voir [son activation](/mviewer-galaxy/guides/installation-ansible/#configurer-https-avec-lets-encrypt).
 
 ## URL HTTPS ou redirection OIDC incorrecte
