@@ -1,10 +1,25 @@
 ---
-- name: Faire écouter PostgreSQL sur les interfaces configurées
-  ansible.builtin.blockinfile:
+- name: Retirer les anciens marqueurs réseau Galaxy
+  ansible.builtin.replace:
     path: "{{ postgres_database_result.config_file }}"
-    marker: '# {mark} MVIEWER GALAXY NETWORK'
-    block: |
-      listen_addresses = '{{ postgres_listen_addresses | join(',') }}'
+    regexp: '(?m)^# (?:BEGIN|END) MVIEWER GALAXY NETWORK\r?\n?'
+    replace: ''
+
+# PostgreSQL retient la dernière définition : la conserver avant de la mettre
+# à jour et supprimer les anciennes lignes actives, notamment listen_addresses='*'.
+- name: Supprimer les définitions actives précédentes de listen_addresses
+  ansible.builtin.replace:
+    path: "{{ postgres_database_result.config_file }}"
+    regexp: '(?m)^[ \t]*listen_addresses[ \t]*=[^\n]*\n(?=[\s\S]*^[ \t]*listen_addresses[ \t]*=)'
+    replace: ''
+  register: postgres_listen_duplicates
+  notify: Restart postgresql configuration
+
+- name: Faire écouter PostgreSQL sur les interfaces configurées
+  ansible.builtin.lineinfile:
+    path: "{{ postgres_database_result.config_file }}"
+    regexp: '^[ \t]*listen_addresses[ \t]*='
+    line: "listen_addresses = '{{ postgres_listen_addresses | join(',') }}'"
   register: postgres_listen_config
   notify: Restart postgresql configuration
 
