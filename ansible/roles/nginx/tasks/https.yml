@@ -1,13 +1,18 @@
 ---
 - name: Vérifier la présence du site Galaxy
   ansible.builtin.stat:
-    path: /etc/nginx/sites-enabled/mviewer-galaxy
-  register: nginx_https_galaxy_site
+    path: "{{ item }}"
+  loop:
+    - /etc/nginx/sites-enabled/mviewergalaxy
+    - /etc/nginx/sites-enabled/mviewer-galaxy
+  register: nginx_https_galaxy_sites
 
 - name: Exiger une installation Galaxy existante
   ansible.builtin.assert:
-    that: nginx_https_galaxy_site.stat.exists
-    fail_msg: Exécuter playbooks/install.yml avant de configurer HTTPS.
+    that: nginx_https_galaxy_sites.results | selectattr('stat.exists') | list | length > 0
+    fail_msg: Le site /etc/nginx/sites-enabled/mviewergalaxy est absent. Exécuter playbooks/install.yml pour installer et activer le site avant une relance HTTPS seule.
+  # La première installation en simulation ne crée pas encore le site nginx.
+  when: not (ansible_check_mode and nginx_https_from_install | default(false) | bool)
 
 - name: Installer Certbot et son plugin nginx si nécessaire
   ansible.builtin.apt:

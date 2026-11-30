@@ -50,3 +50,9 @@
     - mviewerstudio
     - role: nginx
       tags: [nginx]
+
+- name: Configurer HTTPS après l'installation de Galaxy
+  ansible.builtin.import_playbook: configure_https.yml
+  vars:
+    nginx_https_from_install: true
+  tags: [https]

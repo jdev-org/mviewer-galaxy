@@ -33,6 +33,9 @@
   changed_when: false
   check_mode: false
 
+- name: Contrôler le port HTTP avant toute installation
+  ansible.builtin.import_tasks: ../../nginx/tasks/check_port.yml
+
 - name: Lire la version de Python si déjà installé
   ansible.builtin.raw: |
     if [ -x /usr/bin/python3 ]; then

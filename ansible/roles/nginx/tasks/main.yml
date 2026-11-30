@@ -1,4 +1,8 @@
 ---
+- name: Contrôler le port HTTP si les prérequis ont été ignorés
+  ansible.builtin.import_tasks: check_port.yml
+  when: nginx_http_port_checked | default(-1) | int != nginx_http_port | int
+
 - name: Configurer les journaux et leur rotation pour nginx
   ansible.builtin.include_role:
     name: logging
@@ -9,28 +13,8 @@
     logging_directory: "{{ nginx_log_dir }}"
     logging_owner: root
     logging_group: adm
-    logging_config_name: nginx
+    logging_config_name: mviewergalaxy-nginx
     logging_files: [access.log, error.log]
-
-- name: Vérifier si la configuration nginx est déjà présente
-  ansible.builtin.stat:
-    path: /etc/nginx/nginx.conf
-  register: nginx_existing_config
-
-- name: Centraliser les journaux globaux de nginx
-  ansible.builtin.lineinfile:
-    path: /etc/nginx/nginx.conf
-    regexp: "^\\s*{{ item.directive }}\\s+"
-    line: "{{ item.line }}"
-    backrefs: true
-  loop:
-    - directive: error_log
-      line: "error_log {{ nginx_log_dir }}/error.log;"
-    - directive: access_log
-      line: "\taccess_log {{ nginx_log_dir }}/access.log;"
-  notify: Validate and reload nginx
-  # En --check, l'installation simulée du paquet ne crée pas nginx.conf.
-  when: not ansible_check_mode or nginx_existing_config.stat.exists
 
 - name: Déployer les sources de l'accueil, de l'en-tête et du catalogue
   ansible.builtin.import_tasks: static.yml
@@ -42,20 +26,6 @@
 
 - name: Configurer le site HTTP ou HTTPS
   ansible.builtin.import_tasks: site.yml
-
-- name: Activer le site nginx
-  ansible.builtin.file:
-    src: /etc/nginx/sites-available/mviewer-galaxy
-    dest: /etc/nginx/sites-enabled/mviewer-galaxy
-    state: link
-    force: "{{ ansible_check_mode }}"
-  notify: Validate and reload nginx
-
-- name: Désactiver le site nginx par défaut
-  ansible.builtin.file:
-    path: /etc/nginx/sites-enabled/default
-    state: absent
-  notify: Validate and reload nginx
 
 - name: Valider la configuration avant le démarrage
   ansible.builtin.command: /usr/sbin/nginx -t

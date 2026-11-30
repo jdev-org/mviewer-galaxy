@@ -1,0 +1,73 @@
+---
+- name: Rechercher l'ancien fichier nginx Galaxy
+  ansible.builtin.stat:
+    path: /etc/nginx/sites-available/mviewer-galaxy
+  register: nginx_legacy_site
+
+- name: Identifier l'ancien fichier géré par Galaxy
+  ansible.builtin.slurp:
+    src: /etc/nginx/sites-available/mviewer-galaxy
+  register: nginx_legacy_content
+  when: nginx_legacy_site.stat.isreg | default(false)
+
+- name: Retenir la présence de l'ancien site géré
+  ansible.builtin.set_fact:
+    nginx_legacy_site_managed: "{{ nginx_legacy_site.stat.isreg | default(false) and (nginx_legacy_content.content | default('') | b64decode).startswith('# Géré par Ansible.') }}"
+
+- name: Sauvegarder l'ancien fichier avant migration
+  ansible.builtin.copy:
+    src: /etc/nginx/sites-available/mviewer-galaxy
+    dest: /etc/nginx/sites-available/mviewer-galaxy.backup
+    remote_src: true
+    force: false
+    owner: root
+    group: root
+    mode: '0600'
+  when: nginx_legacy_site_managed | bool
+
+- name: Retirer l'ancien site Galaxy après activation du nouveau
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/nginx/sites-enabled/mviewer-galaxy
+    - /etc/nginx/sites-available/mviewer-galaxy
+  when: nginx_legacy_site_managed | bool
+  notify: Validate and reload nginx
+
+# L'ancien rôle écrivait sa rotation dans le fichier global nginx. Retirer
+# uniquement cette version identifiée, sinon les deux règles se chevauchent.
+- name: Rechercher l'ancienne rotation des journaux Galaxy
+  ansible.builtin.stat:
+    path: /etc/logrotate.d/nginx
+  register: nginx_legacy_logrotate
+
+- name: Identifier l'ancienne rotation gérée par Galaxy
+  ansible.builtin.slurp:
+    src: /etc/logrotate.d/nginx
+  register: nginx_legacy_logrotate_content
+  when: nginx_legacy_logrotate.stat.isreg | default(false)
+
+- name: Retenir la présence de l'ancienne rotation Galaxy
+  ansible.builtin.set_fact:
+    nginx_legacy_logrotate_managed: >-
+      {{ nginx_legacy_logrotate.stat.isreg | default(false)
+         and (nginx_legacy_logrotate_content.content | default('') | b64decode).startswith('# Géré par Ansible.')
+         and ('"' ~ nginx_log_dir ~ '/*.log" {') in (nginx_legacy_logrotate_content.content | default('') | b64decode) }}
+
+- name: Sauvegarder l'ancienne rotation hors du répertoire actif
+  ansible.builtin.copy:
+    src: /etc/logrotate.d/nginx
+    dest: /etc/nginx/nginx.logrotate.galaxy.backup
+    remote_src: true
+    force: false
+    owner: root
+    group: root
+    mode: '0600'
+  when: nginx_legacy_logrotate_managed | bool
+
+- name: Retirer uniquement l'ancienne rotation Galaxy identifiée
+  ansible.builtin.file:
+    path: /etc/logrotate.d/nginx
+    state: absent
+  when: nginx_legacy_logrotate_managed | bool

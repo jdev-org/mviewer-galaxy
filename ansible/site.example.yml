@@ -8,10 +8,11 @@
 
 # Domaine public et nginx. Configurer aussi le DNS du domaine.
 nginx_server_name: cartes.example.org
+# Le contrôle préalable échoue si le port est occupé ; choisir alors un autre port (ex. 8081).
 nginx_http_port: 80
 # https : terminateur TLS externe ou playbooks/configure_https.yml.
 galaxy_public_scheme: http
-# Activer puis lancer configure_https.yml ; Ansible installe Certbot si nécessaire.
+# true : configure HTTPS à la fin de install.yml et installe Certbot si nécessaire.
 nginx_https_enabled: false
 nginx_https_email: ""
 

@@ -14,9 +14,20 @@
 - name: Installer le site nginx
   ansible.builtin.template:
     src: galaxy.conf.j2
-    dest: /etc/nginx/sites-available/mviewer-galaxy
+    dest: /etc/nginx/sites-available/mviewergalaxy
     owner: root
     group: root
     mode: '0644'
+    backup: true
   notify: Validate and reload nginx
 
+- name: Activer le site nginx Galaxy
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/mviewergalaxy
+    dest: /etc/nginx/sites-enabled/mviewergalaxy
+    state: link
+    force: "{{ ansible_check_mode }}"
+  notify: Validate and reload nginx
+
+- name: Migrer l'ancien nom du site Galaxy
+  ansible.builtin.import_tasks: migrate_site.yml
