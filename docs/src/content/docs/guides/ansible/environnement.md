@@ -28,7 +28,7 @@ description: "Personnaliser l'inventaire, les variables, PostgreSQL, GeoServer e
 | `group_vars/all/common.yml` | Comptes système, chemins partagés, paquets communs et schéma public |
 | `group_vars/all/mviewer.yml` | Dépôt et version Git, répertoires partagés apps/store/public |
 | `group_vars/all/mviewerstudio.yml` | Dépôt et version Git, Gunicorn, chemins et paramètres OIDC publics |
-| `group_vars/all/nginx.yml` | Nom du serveur public, port HTTP et journaux |
+| `group_vars/all/nginx.yml` | Nom du serveur public, port HTTP, journaux et options HTTPS |
 | `group_vars/all/postgres.yml` | Paquets, base et utilisateur par défaut, port, socket et template pg_hba |
 | `group_vars/all/geoserver.yml` | Version, empreinte de l’archive, Java, chemins, ports et catalogue PostGIS |
 | `group_vars/all/geoserver_extensions.yml` | Liste des extensions avec URL et empreintes SHA-256 |
@@ -83,6 +83,58 @@ galaxy_public_scheme: http
 - Derrière un terminateur TLS, utiliser `galaxy_public_scheme: https`.
 
 - Cette variable n'installe pas de certificat.
+
+## Configurer le certificat HTTPS
+
+La gestion TLS locale est désactivée par défaut et s'exécute séparément de
+`install.yml`, avec `playbooks/configure_https.yml`.
+
+| Variable | Valeur par défaut | Utilité |
+|---|---|---|
+| `nginx_https_enabled` | `false` | Activer explicitement avec `true`. Avec `false`, le playbook ne modifie rien. |
+| `nginx_https_email` | Chaîne vide | Adresse de contact Let's Encrypt obligatoire quand l'option est activée. |
+| `nginx_https_certificate_name` | `nginx_server_name` | Nom du certificat existant ou à créer sous `/etc/letsencrypt/live/`. |
+
+Définir dans le fichier `site.yml` chargé à chaque déploiement :
+
+```yaml
+nginx_https_enabled: true
+nginx_https_email: admin@example.org # À remplacer.
+galaxy_public_scheme: https
+nginx_http_port: 80
+```
+
+Le playbook vérifie que Galaxy est installé, puis installe les paquets `certbot`
+et `python3-certbot-nginx` via APT si nécessaire. Avec l’option à `false`, aucune
+vérification distante ni installation n’est effectuée. Le domaine doit joindre
+la cible sur les ports 80/443, y compris en
+IPv6 si un AAAA est publié. Le playbook accepte les conditions Let's Encrypt.
+
+Depuis `ansible/` :
+
+```bash
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
+```
+
+Ajouter `-i` pour un autre inventaire. Aucun secret applicatif n'est demandé ;
+charger le Vault seulement si les accès SSH/sudo s'y trouvent. La simulation prévoit l'installation des paquets sans les installer ni actualiser
+le cache APT ; elle ne demande aucun certificat et utilise ceux déjà présents.
+
+Le playbook obtient ou réutilise le certificat, configure l'écoute 443 IPv4/IPv6
+et la redirection HTTP vers HTTPS, active `certbot.timer` et installe un hook de
+validation/rechargement nginx après renouvellement. Conserver l'option à `true`
+pour que les déploiements nginx suivants conservent TLS. Sans certificat ni clé,
+le rôle nginx reste en HTTP jusqu'au lancement du playbook HTTPS.
+
+Passer l'option à `false` ignore le playbook HTTPS. Rejouer ensuite
+`install.yml --tags nginx` avec cette valeur retire TLS local et la redirection,
+sans supprimer les certificats ni arrêter leur renouvellement. Avec un
+terminateur TLS externe, laisser l'option à `false` et garder
+`galaxy_public_scheme: https`.
+
+Voir aussi [la procédure d'installation HTTPS](/mviewer-galaxy/guides/installation-ansible/#configurer-https-avec-lets-encrypt)
+et [le diagnostic HTTPS](/mviewer-galaxy/guides/ansible/depannage/#https-inaccessible-ou-certificat-invalide).
 
 ## Un Vault pour les secrets des applications
 

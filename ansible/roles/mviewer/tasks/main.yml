@@ -74,6 +74,8 @@
     src: "{{ item.item.path }}"
     dest: "{{ mviewer_install_dir }}/{{ item.item.name }}"
     state: link
+    # En --check, common prévoit les dossiers sources sans les créer réellement.
+    force: "{{ ansible_check_mode }}"
     follow: false
     owner: root
     group: root

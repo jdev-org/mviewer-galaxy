@@ -12,6 +12,11 @@
     logging_config_name: nginx
     logging_files: [access.log, error.log]
 
+- name: Vérifier si la configuration nginx est déjà présente
+  ansible.builtin.stat:
+    path: /etc/nginx/nginx.conf
+  register: nginx_existing_config
+
 - name: Centraliser les journaux globaux de nginx
   ansible.builtin.lineinfile:
     path: /etc/nginx/nginx.conf
@@ -24,6 +29,8 @@
     - directive: access_log
       line: "\taccess_log {{ nginx_log_dir }}/access.log;"
   notify: Validate and reload nginx
+  # En --check, l'installation simulée du paquet ne crée pas nginx.conf.
+  when: not ansible_check_mode or nginx_existing_config.stat.exists
 
 - name: Déployer les sources de l'accueil, de l'en-tête et du catalogue
   ansible.builtin.import_tasks: static.yml
@@ -33,20 +40,15 @@
   ansible.builtin.import_tasks: default_map.yml
   when: galaxy_home_enabled | bool
 
-- name: Installer le site nginx
-  ansible.builtin.template:
-    src: galaxy.conf.j2
-    dest: /etc/nginx/sites-available/mviewer-galaxy
-    owner: root
-    group: root
-    mode: '0644'
-  notify: Validate and reload nginx
+- name: Configurer le site HTTP ou HTTPS
+  ansible.builtin.import_tasks: site.yml
 
 - name: Activer le site nginx
   ansible.builtin.file:
     src: /etc/nginx/sites-available/mviewer-galaxy
     dest: /etc/nginx/sites-enabled/mviewer-galaxy
     state: link
+    force: "{{ ansible_check_mode }}"
   notify: Validate and reload nginx
 
 - name: Désactiver le site nginx par défaut

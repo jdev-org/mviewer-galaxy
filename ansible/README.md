@@ -105,12 +105,11 @@ son DNS vers le serveur.
 Adapter le port HTTP si un autre service utilise déjà
 le port 80.
 
-Pour une URL publique HTTPS, configurer un terminateur TLS devant nginx et
-mettre `galaxy_public_scheme: https`. Cette variable adapte les URL et les
-en-têtes transmis aux applications ; elle ne configure ni certificat ni écoute
-TLS.
+Pour une URL publique HTTPS, utiliser le playbook optionnel `configure_https.yml`
+(voir [la configuration HTTPS](#configurer-https-avec-lets-encrypt)), ou un terminateur TLS devant nginx avec
+`galaxy_public_scheme: https`. Cette variable seule ne configure pas TLS.
 
-Restreindre alors l'accès HTTP au proxy de confiance.
+Avec un terminateur TLS externe, restreindre l'accès HTTP au proxy de confiance.
 
 Pour personnaliser d'autres paramètres, consulter les fichiers suivants puis
 reporter les valeurs souhaitées dans `site.yml` :
@@ -120,7 +119,7 @@ reporter les valeurs souhaitées dans `site.yml` :
 | `group_vars/all/common.yml` | Comptes système, chemins partagés, paquets communs, schéma public |
 | `group_vars/all/mviewer.yml` | Dépôt et version Git, répertoires apps/store/public |
 | `group_vars/all/mviewerstudio.yml` | Dépôt et version Git, Gunicorn, chemins, paramètres OIDC publics |
-| `group_vars/all/nginx.yml` | Nom du serveur, port HTTP, journaux |
+| `group_vars/all/nginx.yml` | Nom du serveur, port HTTP, journaux et options HTTPS |
 | `group_vars/all/postgres.yml` | Paquets, base et utilisateur par défaut, port, socket, template pg_hba |
 | `group_vars/all/geoserver.yml` | Version, empreinte de l'archive, Java, chemins, ports, catalogue PostGIS |
 | `group_vars/all/geoserver_extensions.yml` | Liste des extensions, URL et empreintes SHA-256 |
@@ -635,6 +634,89 @@ En mode OIDC, la configuration Studio renvoie les visiteurs anonymes vers
 le retour après déconnexion vers `/accueil/`. Autoriser cette URL publique dans
 les URI de retour après déconnexion du fournisseur OIDC. Ces changements Studio
 s’appliquent avec le déploiement complet de l’étape 8.
+
+## Configurer HTTPS avec Let's Encrypt
+
+`playbooks/configure_https.yml` est indépendant de `install.yml` et désactivé par
+défaut : `nginx_https_enabled: false` ne modifie rien, même si le playbook est lancé.
+Il n'est pas appelé par l'installation complète.
+
+| Variable | Valeur par défaut | Utilité |
+|---|---|---|
+| `nginx_https_enabled` | `false` | `true` active le playbook et la gestion TLS locale par le template nginx. |
+| `nginx_https_email` | Chaîne vide | Adresse de contact Let's Encrypt, obligatoire à l'activation. |
+| `nginx_https_certificate_name` | `nginx_server_name` | Nom du certificat sous `/etc/letsencrypt/live/`. |
+| `galaxy_public_scheme` | `http` | Doit valoir `https` pour ce playbook. |
+| `nginx_http_port` | `80` | Doit rester à `80` pour la validation HTTP. |
+
+Le playbook vérifie que Galaxy est installé, puis installe les paquets libres
+`certbot` et `python3-certbot-nginx` via APT s'ils sont absents. Les paquets déjà
+présents sont conservés (`state: present`). Avec `nginx_https_enabled: false`,
+aucune vérification distante ni installation de paquet n'est effectuée.
+
+Le DNS doit pointer vers la cible et les ports 80/443 doivent être accessibles.
+Si un AAAA existe, l'IPv6 doit aussi joindre la cible. Le lancement activé accepte
+les conditions Let's Encrypt.
+
+Pour conserver un terminateur TLS externe, laisser `nginx_https_enabled: false`
+et définir uniquement `galaxy_public_scheme: https`.
+
+Dans `site.yml` :
+
+```yaml
+nginx_https_enabled: true
+nginx_https_email: admin@example.org # À remplacer par votre adresse.
+galaxy_public_scheme: https
+```
+
+Depuis `ansible/`, simuler puis appliquer après l'installation de Galaxy :
+
+```bash
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
+```
+
+Pour dev.jdev.fr, enregistrer les options dans `configuration/devjdev/site.yml`
+puis sélectionner cet inventaire et ce fichier :
+
+```bash
+ansible-playbook playbooks/configure_https.yml \
+  -i configuration/devjdev/hosts.ini \
+  -e @configuration/devjdev/site.yml --ask-become-pass
+```
+
+Aucun secret applicatif n'est requis. Si le Vault contient les mots de passe de
+connexion, ajouter `-e @configuration/devjdev/secrets.yml` et
+`--ask-vault-pass` pour cet environnement.
+Pour un autre environnement, utiliser son propre Vault et son mode de déchiffrement.
+Le playbook réutilise le certificat nommé par `nginx_server_name`, le renouvelle
+s'il arrive à échéance, configure nginx sur 443 en IPv4/IPv6 et redirige HTTP vers
+HTTPS. Pour un certificat nommé autrement, définir `nginx_https_certificate_name`
+avec le nom existant (par exemple `dev.jdev.fr-0001`). Il active `certbot.timer` et
+un hook de validation/rechargement nginx après renouvellement, suivant la
+[documentation Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates).
+
+Conserver `nginx_https_enabled: true` dans le fichier chargé aux déploiements
+suivants pour conserver TLS. Avant la première émission du certificat, le rôle
+nginx conserve une écoute HTTP pour permettre la validation Let's Encrypt.
+Avec `false`, ce playbook ignore toute opération. Rejouer `install.yml --tags nginx`
+avec `false` retire l'écoute TLS locale et la redirection, sans supprimer les
+certificats ni arrêter leur renouvellement.
+
+`--check --diff` vérifie les paquets et prévoit leur installation sans les installer
+ni actualiser le cache APT. Il prévisualise le template selon les certificats
+déjà présents, sans émission ni test de renouvellement. Après application, vérifier :
+
+```bash
+curl -4 -IL --max-time 15 https://dev.jdev.fr/mviewerstudio/
+sudo certbot renew --dry-run
+sudo systemctl status certbot.timer
+```
+
+Exécuter `curl` depuis le poste de contrôle ; exécuter les commandes `sudo` sur
+la cible. Si le domaine possède un AAAA, tester aussi `curl -6 -IL` avec la même
+URL. Un refus sur le port 443 signifie qu'aucune négociation de certificat n'a
+commencé : vérifier l'écoute nginx et le pare-feu avant le certificat.
 
 ## Ajouter ou mettre à jour les extensions GeoServer
 

@@ -5,6 +5,35 @@ sidebar:
   order: 5
 ---
 
+## Déploiement Ansible
+
+Pour une installation avec systemd, utiliser `playbooks/configure_https.yml`
+après l'installation de Galaxy. Il est indépendant de `install.yml` et ne fait
+aucun changement tant que `nginx_https_enabled` reste à `false` (valeur par défaut).
+
+Ansible vérifie la présence de Galaxy et installe Certbot et son plugin nginx
+via APT si nécessaire, uniquement lorsque HTTPS est activé. Définir dans `site.yml` :
+
+```yaml
+nginx_https_enabled: true
+nginx_https_email: admin@example.org # À remplacer.
+galaxy_public_scheme: https
+```
+
+Depuis `ansible/` :
+
+```bash
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
+```
+
+Le playbook configure le certificat, la redirection HTTP vers HTTPS et le
+renouvellement automatique. Conserver l'option à `true` aux déploiements suivants.
+Voir [les prérequis et vérifications](/mviewer-galaxy/guides/installation-ansible/#configurer-https-avec-lets-encrypt),
+[les variables HTTPS](/mviewer-galaxy/guides/ansible/environnement/#configurer-le-certificat-https)
+et [le dépannage](/mviewer-galaxy/guides/ansible/depannage/#https-inaccessible-ou-certificat-invalide).
+
+## Déploiement Docker avec un reverse proxy externe
+
 Un nginx existant peut terminer TLS et relayer vers le port HTTP du service
 `proxy`. Transmettre `Host`, `X-Forwarded-For` et `X-Forwarded-Proto: https` pour
 que Studio construise son URL de retour publique. Aligner le callback autorisé

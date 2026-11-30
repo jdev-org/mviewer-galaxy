@@ -180,6 +180,40 @@ sudo -u postgres psql --dbname=postgres --command='SELECT line_number, error FRO
 
 - Les tâches transportant les mots de passe sont masquées.
 
+## HTTPS inaccessible ou certificat invalide
+
+Un service Studio actif ne garantit pas une écoute HTTPS. Depuis le poste de
+contrôle, tester séparément IPv4 et IPv6 (si le domaine publie un AAAA) :
+
+```bash
+curl -4 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
+curl -6 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
+```
+
+Sur la cible :
+
+```bash
+sudo nginx -t
+sudo ss -lntp | grep -E ':(80|443)\b'
+sudo nginx -T | grep -E 'listen|server_name|ssl_certificate'
+sudo certbot certificates
+sudo systemctl status certbot.timer
+sudo certbot renew --dry-run
+sudo tail -n 80 /var/log/letsencrypt/letsencrypt.log
+```
+
+| Symptôme | Vérification |
+|---|---|
+| Connexion refusée sur 443 | Vérifier l'écoute nginx et le pare-feu ; aucun certificat n'a encore été négocié. |
+| HTTP répond mais HTTPS échoue | `galaxy_public_scheme: https` seul n'active pas TLS. Activer `nginx_https_enabled: true` et lancer `configure_https.yml`, ou vérifier le terminateur TLS externe. |
+| Échec de validation Let's Encrypt | Vérifier le DNS A/AAAA, l'accès public au port 80 et le plugin `python3-certbot-nginx`. |
+| Certificat absent ou mauvais nom | Comparer `sudo certbot certificates` à `nginx_https_certificate_name`, qui vaut `nginx_server_name` par défaut. |
+| HTTPS perdu après déploiement | Conserver `nginx_https_enabled: true` dans le fichier `site.yml` chargé avec `-e @site.yml`. |
+| Renouvellement en échec | Lire le journal Certbot, vérifier le timer et relancer le test après correction des accès DNS/HTTP. |
+
+Le playbook HTTPS est désactivé par défaut et indépendant de l'installation.
+Voir [son activation](/mviewer-galaxy/guides/installation-ansible/#configurer-https-avec-lets-encrypt).
+
 ## URL HTTPS ou redirection OIDC incorrecte
 
 - Comparer le domaine public, `galaxy_public_scheme`, le port et le préfixe Studio aux URL autorisées chez le fournisseur OIDC.

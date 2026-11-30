@@ -1,0 +1,35 @@
+---
+- name: Configurer le certificat Let's Encrypt et HTTPS
+  hosts: galaxy
+  become: true
+  gather_facts: false
+  vars_files:
+    - ../group_vars/all/common.yml
+    - ../group_vars/all/mviewer.yml
+    - ../group_vars/all/mviewerstudio.yml
+    - ../group_vars/all/nginx.yml
+    - ../group_vars/all/geoserver.yml
+  pre_tasks:
+    - name: Signaler que la configuration HTTPS est désactivée
+      ansible.builtin.debug:
+        msg: HTTPS désactivé (nginx_https_enabled=false). Aucun changement.
+      when: not (nginx_https_enabled | bool)
+
+    - name: Ignorer la configuration HTTPS désactivée
+      ansible.builtin.meta: end_host
+      when: not (nginx_https_enabled | bool)
+
+    - name: Vérifier les paramètres HTTPS
+      ansible.builtin.assert:
+        that:
+          - nginx_server_name is match('^[a-zA-Z0-9][a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$')
+          - nginx_https_certificate_name is match('^[a-zA-Z0-9][a-zA-Z0-9_.-]*$')
+          - nginx_https_email is match('^[^ @]+@[^ @]+[.][^ @]+$')
+          - galaxy_public_scheme == 'https'
+          - nginx_http_port | int == 80
+        fail_msg: Renseigner le domaine, nginx_https_email et galaxy_public_scheme=https ; le challenge HTTP exige le port 80.
+  tasks:
+    - name: Configurer HTTPS sur le site existant
+      ansible.builtin.include_role:
+        name: nginx
+        tasks_from: https

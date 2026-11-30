@@ -27,6 +27,7 @@ next:
 | 5. [Préparer les accès PostgreSQL](#install-network) | Définir les interfaces serveur et les clients autorisés dans `site.yml`. | Règles réseau prêtes avant l'installation. |
 | 6. [Préparer les secrets](#install-secrets) | Définir les accès GeoServer, la clé Studio et les secrets OIDC éventuels, puis chiffrer le Vault. | Secrets disponibles pour le playbook. |
 | 7. [Contrôler et déployer](#install-deployment) | Vérifier les prérequis, puis exécuter le playbook avec les fichiers du site et des secrets. | Applications installées et services configurés. |
+| Facultatif. [Configurer HTTPS](#configurer-https-avec-lets-encrypt) | Activer `nginx_https_enabled` et lancer `configure_https.yml` après installation. | Certificat, redirection et renouvellement configurés. |
 | 8. [Vérifier les applications](#install-applications) | Ouvrir les URL publiques et [consulter les services et journaux](#install-operations). | Accueil, Mviewer, Studio et GeoServer accessibles. |
 | 9. [Configurer CORS si nécessaire](#install-cors) | Autoriser les origines clientes si les cartes interrogent GeoServer depuis une autre origine. | Requêtes du navigateur autorisées pour ces clients. |
 
@@ -262,7 +263,7 @@ geoserver_datastore: postgis
 
 - Les sources sont clonées sur la cible depuis les dépôts Git, sans transférer les modifications locales des sous-modules.
 
-- Pour une URL publique HTTPS, configurer un terminateur TLS devant nginx.
+- Pour une URL publique HTTPS, utiliser le [playbook HTTPS optionnel](#configurer-https-avec-lets-encrypt) ou un terminateur TLS devant nginx.
 
 - Définir `galaxy_public_scheme: https` pour transmettre le schéma public aux applications.
 
@@ -275,7 +276,7 @@ geoserver_datastore: postgis
 | `group_vars/all/common.yml` | Comptes système, chemins partagés, paquets communs et schéma public |
 | `group_vars/all/mviewer.yml` | Dépôt et version Git, répertoires partagés apps/store/public |
 | `group_vars/all/mviewerstudio.yml` | Dépôt et version Git, Gunicorn, chemins et paramètres OIDC publics |
-| `group_vars/all/nginx.yml` | Nom du serveur public, port HTTP et journaux |
+| `group_vars/all/nginx.yml` | Nom du serveur public, port HTTP, journaux et options HTTPS |
 | `group_vars/all/postgres.yml` | Paquets, base et utilisateur par défaut, port, socket et template pg_hba |
 | `group_vars/all/geoserver.yml` | Version, empreinte de l’archive, Java, chemins, ports et catalogue PostGIS |
 | `group_vars/all/geoserver_extensions.yml` | Liste des extensions, URL des archives et empreintes SHA-256 |
@@ -562,6 +563,65 @@ La première installation prépare automatiquement GeoServer et les extensions s
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
+## Configurer HTTPS avec Let's Encrypt
+
+Cette étape est facultative et intervient après l'installation de Galaxy.
+`playbooks/configure_https.yml` n'est pas lancé par `install.yml`.
+Avec `nginx_https_enabled: false` (valeur par défaut), il ne modifie rien.
+
+Le playbook vérifie la présence du site Galaxy puis installe via APT les paquets
+`certbot` et `python3-certbot-nginx` s'ils sont absents. Les paquets déjà installés
+sont conservés. Avec l'option à `false`, ces tâches ne sont pas exécutées.
+Faire pointer le DNS vers le serveur et
+rendre les ports 80 et 443 accessibles. Si un AAAA est publié, vérifier aussi
+l'accès IPv6. Dans `site.yml`, sur le poste de contrôle :
+
+```yaml
+nginx_https_enabled: true
+nginx_https_email: admin@example.org # À remplacer par votre adresse.
+galaxy_public_scheme: https
+nginx_http_port: 80
+```
+
+Le lancement activé accepte les conditions Let's Encrypt pour cette adresse.
+Depuis `ansible/`, simuler puis appliquer :
+
+```bash
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
+```
+
+Ajouter `-i` pour un inventaire personnalisé. Aucun secret applicatif n'est
+nécessaire ; charger le Vault si les mots de passe SSH/sudo s'y trouvent.
+La simulation prévoit l'installation des paquets sans les installer ni actualiser
+le cache APT. Elle n'émet aucun certificat et ne teste pas le renouvellement.
+
+Le playbook réutilise ou crée le certificat nommé par `nginx_server_name`.
+Définir `nginx_https_certificate_name` si le certificat porte un autre nom.
+Il configure nginx sur 443 en IPv4/IPv6, redirige HTTP vers HTTPS, active
+`certbot.timer` et un hook qui valide puis recharge nginx après renouvellement.
+Conserver `nginx_https_enabled: true` aux déploiements suivants pour conserver TLS.
+Avant l'émission du premier certificat, le rôle nginx reste en HTTP.
+
+Depuis le poste de contrôle :
+
+```bash
+curl -4 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
+# Si un AAAA existe :
+curl -6 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
+```
+
+Sur la cible :
+
+```bash
+sudo certbot renew --dry-run
+sudo systemctl status certbot.timer
+```
+
+Avec un terminateur TLS externe, laisser `nginx_https_enabled: false` et définir
+`galaxy_public_scheme: https`. Voir [les options et la désactivation de TLS local](/mviewer-galaxy/guides/ansible/environnement/#configurer-le-certificat-https)
+et [le dépannage HTTPS](/mviewer-galaxy/guides/ansible/depannage/#https-inaccessible-ou-certificat-invalide).
+
 ## Accéder aux applications
 
 - Exemples avec le domaine public `cartes.example.org` et la cible SSH `serveur.example.org`.
@@ -586,7 +646,7 @@ La première installation prépare automatiquement GeoServer et les extensions s
 
 - `postgres_port` définit le port PostgreSQL ciblé par les rôles, et `ansible_port` le port SSH dans l'inventaire.
 
-- Avec HTTPS, le port public habituel est `443` sur le terminateur TLS.
+- Avec HTTPS, le port public est `443` sur nginx local si la gestion TLS est activée, ou sur le terminateur TLS externe.
 
 - Nginx conserve son port HTTP configuré.
 

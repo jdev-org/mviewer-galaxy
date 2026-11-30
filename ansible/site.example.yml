@@ -9,8 +9,11 @@
 # Domaine public et nginx. Configurer aussi le DNS du domaine.
 nginx_server_name: cartes.example.org
 nginx_http_port: 80
-# https nécessite un terminateur TLS configuré devant nginx.
+# https : terminateur TLS externe ou playbooks/configure_https.yml.
 galaxy_public_scheme: http
+# Activer puis lancer configure_https.yml ; Ansible installe Certbot si nécessaire.
+nginx_https_enabled: false
+nginx_https_email: ""
 
 # Comptes Linux de service créés par Ansible, distincts du compte SSH ansible_user.
 galaxy_user: mviewer

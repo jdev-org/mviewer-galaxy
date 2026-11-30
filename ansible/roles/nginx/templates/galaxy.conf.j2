@@ -1,6 +1,29 @@
 # Géré par Ansible.
+{% set tls_ready = nginx_https_enabled | bool and nginx_https_certificate.stat.exists | default(false) and nginx_https_private_key.stat.exists | default(false) %}
+{% if tls_ready %}
 server {
     listen {{ nginx_http_port }};
+    listen [::]:{{ nginx_http_port }};
+    server_name {{ nginx_server_name }};
+    access_log {{ nginx_log_dir }}/access.log;
+    error_log {{ nginx_log_dir }}/error.log;
+    return 301 https://{{ nginx_server_name }}$request_uri;
+}
+
+{% endif %}
+server {
+{% if tls_ready %}
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    ssl_certificate /etc/letsencrypt/live/{{ nginx_https_certificate_name }}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/{{ nginx_https_certificate_name }}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+{% else %}
+    listen {{ nginx_http_port }};
+{% if nginx_https_enabled | bool %}
+    listen [::]:{{ nginx_http_port }};
+{% endif %}
+{% endif %}
     server_name {{ nginx_server_name }};
     # Conserver le domaine et le port publics, notamment derrière Docker.
     absolute_redirect off;
