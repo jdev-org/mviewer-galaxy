@@ -891,27 +891,57 @@ Ce playbook conserve les liens partagés et leurs données et ne demande pas les
 
 ## Désinstaller Galaxy
 
-Depuis `ansible/`, utiliser le même inventaire et le même fichier de configuration
-que pour l'installation :
+Depuis `ansible/`, utiliser le même inventaire et le même `site.yml` que pour
+l'installation. Simuler avant d'appliquer :
 
 ```bash
 ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
   -e @site.yml --ask-become-pass --check --diff
 ```
 
-Retirer `--check --diff` pour appliquer. Charger le Vault seulement si les accès
-SSH/sudo s'y trouvent. Le playbook retire les services Studio/GeoServer, leur
-configuration et leurs sources, ainsi que le site nginx Galaxy et les sources du
-portail et de Mviewer. nginx est rechargé s'il est actif ; les autres sites restent
-configurés. Seule la version GeoServer configurée est supprimée.
+Retirer `--check --diff` pour appliquer. Le playbook retire les services et sources
+Studio/GeoServer, le site nginx Galaxy et les sources du portail/Mviewer. Les autres
+sites nginx restent configurés. La racine `galaxy_install_dir`
+(`/var/www/mviewergalaxy` par défaut) est supprimée avec son contenu, y compris
+les sauvegardes internes à ce répertoire. Les liens vers les données externes
+sont retirés sans supprimer leur cible. Les options de suppression sont :
 
-Les données applicatives sont conservées par défaut. Pour supprimer les cartes,
-les données GeoServer et les données internes Studio, ajouter explicitement
-`-e '{"galaxy_uninstall_remove_data": true}'` après sauvegarde.
-Les bases PostgreSQL, les comptes SQL/Linux, les paramètres PostgreSQL, les
-journaux, les certificats et leur renouvellement, les paquets système et les règles
-pare-feu restent conservés, même avec cette option. Les archives téléchargées,
-les sauvegardes et les anciennes versions GeoServer ne sont pas supprimées.
+| Option | Éléments supprimés avec `true` |
+|---|---|
+| `delete_data` | `store`, `public`, données GeoServer et données internes Studio. |
+| `delete_mviwer_apps` | Répertoire `mviewer_apps_dir`, sans toucher aux autres données. |
+| `delete_service_user` | Comptes et groupes système Galaxy configurés, sans supprimer leurs données. |
+| `full` | Toutes les suppressions précédentes, plus base/compte SQL Galaxy, journaux, sauvegardes connues et cache de téléchargement GeoServer. |
 
-Le playbook refuse les chemins génériques et les données/journaux imbriqués dans
-les sources à supprimer, avant toute opération de désinstallation.
+Avec toutes les options à `false`, `/srv/data/mviewer`, les journaux, PostgreSQL,
+les données et les comptes système sont conservés. Combiner les options avec
+`-e '{"delete_data": true, "delete_mviwer_apps": false, "delete_service_user": false}'`.
+`full: true` active toutes les suppressions, même si une autre option vaut `false`.
+
+Pour le mode complet, après sauvegarde :
+
+```bash
+ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
+  -e @site.yml -e @secrets.vault.yml -e '{"full": true}' \
+  --ask-vault-pass --ask-become-pass
+```
+
+Charger le Vault pour les noms `postgres_database`/`postgres_username` et les accès
+SSH/sudo si nécessaire. Le mot de passe SQL n'est pas utilisé : l'administration
+locale PostgreSQL suffit. Le serveur PostgreSQL, ses paquets et ses autres bases
+restent en place. Un compte SQL privilégié ou utilisé hors de la base Galaxy
+bloque la suppression SQL. Les connexions à la base supprimée sont interrompues.
+Si le cluster écrit ses journaux dans Galaxy, ils sont redirigés vers
+`/var/log/postgresql/` avec un redémarrage du cluster, avant suppression des
+journaux Galaxy ; ses autres connexions sont brièvement interrompues.
+
+Le mode complet supprime les sauvegardes Mviewer configurées, les sauvegardes nginx
+Galaxy et les dossiers `mviewerstudio.sauvegarde-*`. Les sauvegardes externes,
+anciennes versions GeoServer non configurées, certificats, paquets et règles du
+pare-feu restent conservés. Les chemins génériques et les répertoires conservés
+sont protégés. Supprimer les comptes sans supprimer leurs données laisse les
+anciens UID/GID sur ces fichiers.
+
+`delete_mviewer_apps` est aussi accepté comme alias. L'ancienne option
+`galaxy_uninstall_remove_data: true` active uniquement la suppression des données
+et des applications Mviewer, sans supprimer PostgreSQL ni les comptes.

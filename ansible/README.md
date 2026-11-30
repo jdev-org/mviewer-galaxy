@@ -1013,24 +1013,30 @@ autre environnement, sélectionner son inventaire et son Vault avec
 
 ## Désinstaller Galaxy
 
-`playbooks/uninstall.yml` arrête et désactive Studio et GeoServer, supprime leurs
-unités systemd, la configuration Studio (dont ses secrets) et leurs configurations
-logrotate, retire le site nginx Galaxy puis recharge nginx s'il est actif.
-Les sources Mviewer, Studio, accueil, en-tête, catalogue, la version GeoServer
-configurée et son cache de travail sont supprimés. Les autres sites nginx restent
-en place.
+`playbooks/uninstall.yml` arrête et désactive Studio et GeoServer, retire leurs
+unités/configurations et leurs sources, ainsi que le site nginx Galaxy.
+Le site `default` et les autres sites nginx sont conservés.
+La racine web `galaxy_install_dir` (`/var/www/mviewergalaxy` par défaut) est
+également supprimée avec son contenu, y compris les éventuelles sauvegardes qui
+s'y trouvent. Les liens vers `/srv/data/mviewer` sont retirés sans suivre leur
+cible ; les options ci-dessous gouvernent la suppression des données externes.
 
-Par défaut, les cartes (`apps`, `store`, `public`), les données GeoServer et les
-données internes Studio sont conservées. PostgreSQL, ses bases et comptes SQL,
-sa configuration réseau, les comptes Linux, les journaux, les certificats et leur
-renouvellement, les paquets système et les règles du pare-feu sont conservés dans
-tous les cas. Les archives téléchargées, anciennes versions GeoServer et
-sauvegardes ne sont pas supprimées.
+Les options suivantes sont **toutes à `false` par défaut** :
 
-Charger le même fichier `site.yml` que pour l'installation pour retrouver les
-bons chemins. Aucun secret applicatif n'est nécessaire ; charger le Vault
-uniquement si les mots de passe de connexion s'y trouvent.
-Depuis `ansible/`, simuler :
+| Option | Effet avec `true` |
+|---|---|
+| `delete_data` | Supprime `store`, `public`, les données GeoServer et les données internes Studio. Conserve `apps`, les journaux, les sauvegardes et PostgreSQL. |
+| `delete_mviwer_apps` | Supprime uniquement le répertoire `mviewer_apps_dir` (`/srv/data/mviewer/apps` par défaut). |
+| `delete_service_user` | Supprime les comptes et groupes système configurés par `galaxy_user`/`galaxy_group` et `geoserver_user`/`geoserver_group`. Ne supprime pas leurs données. |
+| `full` | Active les trois suppressions ci-dessus et supprime aussi la base et le compte SQL Galaxy, les journaux Galaxy, les sauvegardes connues et le cache de téléchargement GeoServer. |
+
+Avec toutes les options à `false`, `/srv/data/mviewer`, les données GeoServer et
+Studio, les sauvegardes externes à la racine web, les journaux, PostgreSQL et les comptes
+système restent conservés. Les liens sous les sources Mviewer sont retirés sans suivre leur cible.
+`full: true` prend le dessus sur les autres options, même renseignées à `false`.
+
+Charger le même inventaire et le même `site.yml` que pour l'installation.
+Depuis `ansible/`, pour simuler une désinstallation sans suppression des données :
 
 ```bash
 ansible-playbook playbooks/uninstall.yml \
@@ -1039,18 +1045,48 @@ ansible-playbook playbooks/uninstall.yml \
   --private-key ~/.ssh/dev.jdev.fr --ask-become-pass --check --diff
 ```
 
-Retirer `--check --diff` pour appliquer la désinstallation.
-Pour supprimer aussi les **données applicatives**, ajouter explicitement :
+Retirer `--check --diff` pour appliquer. Les options se combinent avec un fichier
+YAML ou un argument JSON, par exemple pour supprimer les données en conservant
+les applications Mviewer et les comptes système :
 
 ```bash
--e '{"galaxy_uninstall_remove_data": true}'
+-e '{"delete_data": true, "delete_mviwer_apps": false, "delete_service_user": false}'
 ```
 
-Cette option ne supprime jamais les bases PostgreSQL. Sauvegarder les données
-avant de l'utiliser. Si un chemin de données ou de journaux est imbriqué dans
-les sources à supprimer, le playbook s'arrête avant toute suppression : déplacer
-ces données au préalable. Les répertoires génériques comme `/srv`, `/var/lib`
-ou `/etc` sont également refusés comme chemins de suppression.
+Pour une suppression complète des éléments Galaxy :
+
+```bash
+ansible-playbook playbooks/uninstall.yml \
+  -i configuration/devjdev2/hosts.ini \
+  -e @configuration/devjdev2/site.yml \
+  -e @configuration/devjdev2/secrets.vault.yml \
+  -e '{"full": true}' \
+  --private-key ~/.ssh/dev.jdev.fr --ask-vault-pass --ask-become-pass
+```
+
+En mode `full`, charger le Vault si `postgres_database` et `postgres_username`
+s'y trouvent : ces noms doivent correspondre à l'installation. Aucun mot de
+passe SQL n'est requis ; la suppression utilise l'administration locale PostgreSQL.
+Le **serveur PostgreSQL, ses paquets et ses autres bases restent conservés**.
+Un compte SQL privilégié ou ayant des dépendances hors de la base Galaxy est
+refusé avant suppression SQL. Les connexions à la base Galaxy sont coupées lors
+de sa suppression. Si PostgreSQL écrit encore dans les journaux Galaxy, son lien
+de journal est remis sous `/var/log/postgresql/` et le cluster est redémarré
+avant suppression de ces journaux. Cela interrompt brièvement ses connexions.
+
+Les sauvegardes supprimées par `full` sont celles configurées dans
+`mviewer_shared_directories`, les fichiers nginx Galaxy sauvegardés, les dossiers
+`mviewerstudio.sauvegarde-*` et les archives/cache GeoServer sur la cible.
+Les sauvegardes externes, les anciennes versions GeoServer non configurées,
+les certificats, les paquets système et les règles pare-feu ne sont pas supprimés.
+Les comptes système administrateurs et partagés sont protégés. Supprimer un compte
+en conservant ses données laisse celles-ci avec leur ancien UID/GID numérique.
+
+Le playbook refuse les chemins génériques ou toute suppression qui engloberait
+un répertoire conservé. Sauvegarder les éléments à conserver avant d'activer une
+option de suppression. Pour compatibilité, `delete_mviewer_apps` est un alias de
+`delete_mviwer_apps` et l'ancienne option `galaxy_uninstall_remove_data: true`
+active `delete_data` et `delete_mviwer_apps`, sans toucher à PostgreSQL ni aux comptes.
 
 ## Retrouver les données et consulter les journaux
 

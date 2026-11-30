@@ -11,8 +11,14 @@
     - ../group_vars/all/postgres.yml
     - ../group_vars/all/geoserver.yml
   vars:
-    # Suppression des données applicatives uniquement, jamais des bases SQL.
-    galaxy_uninstall_remove_data: false
+    full: true
+    delete_data: true
+    delete_service_user: true
+    delete_mviwer_apps: true
+    # Compatibilité avec l'ancienne option et avec l'orthographe mviewer.
+    galaxy_uninstall_delete_data: "{{ full | bool or delete_data | bool or galaxy_uninstall_remove_data | default(false) | bool }}"
+    galaxy_uninstall_delete_apps: "{{ full | bool or delete_mviwer_apps | bool or delete_mviewer_apps | default(false) | bool or galaxy_uninstall_remove_data | default(false) | bool }}"
+    galaxy_uninstall_delete_users: "{{ full | bool or delete_service_user | bool }}"
     galaxy_uninstall_source_paths:
       - "{{ mviewer_install_dir }}"
       - "{{ galaxy_home_dir }}"
@@ -21,14 +27,26 @@
       - "{{ mviewerstudio_install_dir }}"
       - "{{ geoserver_install_dir }}"
       - "{{ geoserver_work_dir }}"
+      # Retirer aussi la racine web, après ses sous-répertoires.
+      - "{{ galaxy_install_dir }}"
     galaxy_uninstall_data_paths:
-      - "{{ mviewer_apps_dir }}"
       - "{{ mviewer_store_dir }}"
       - "{{ mviewer_public_dir }}"
       - "{{ geoserver_data_dir }}"
       - "{{ galaxy_data_dir }}"
-    galaxy_uninstall_log_paths: "{{ [galaxy_logs_dir, postgres_log_dir, nginx_log_dir, mviewerstudio_log_dir, geoserver_log_dir] }}"
-    galaxy_uninstall_retained_paths: "{{ galaxy_uninstall_data_paths + galaxy_uninstall_log_paths }}"
+    # Ne jamais supprimer la racine commune galaxy_logs_dir : elle peut être partagée.
+    galaxy_uninstall_log_paths: "{{ [postgres_log_dir, nginx_log_dir, mviewerstudio_log_dir, geoserver_log_dir] }}"
+    galaxy_uninstall_backup_paths: "{{ (mviewer_shared_directories | map(attribute='backup') | list) + [geoserver_download_dir, '/etc/nginx/sites-available/mviewer-galaxy.backup', '/etc/nginx/nginx.logrotate.galaxy.backup'] }}"
+    galaxy_uninstall_apps_paths: ["{{ mviewer_apps_dir }}"]
+    galaxy_uninstall_selected_paths: >-
+      {{ galaxy_uninstall_source_paths
+         + (galaxy_uninstall_data_paths if galaxy_uninstall_delete_data | bool else [])
+         + (galaxy_uninstall_apps_paths if galaxy_uninstall_delete_apps | bool else [])
+         + (galaxy_uninstall_log_paths + galaxy_uninstall_backup_paths if full | bool else []) }}
+    galaxy_uninstall_retained_paths: >-
+      {{ ([] if galaxy_uninstall_delete_data | bool else galaxy_uninstall_data_paths)
+         + ([] if galaxy_uninstall_delete_apps | bool else galaxy_uninstall_apps_paths)
+         + ([] if full | bool else galaxy_uninstall_log_paths) }}
   pre_tasks:
     - name: Vérifier les chemins avant toute suppression
       ansible.builtin.assert:
@@ -38,7 +56,7 @@
           - item is not search('(^|/)\.{1,2}(/|$)')
           - item | regex_replace('/+$', '') not in ['/bin', '/boot', '/dev', '/etc', '/home', '/lib', '/lib64', '/media', '/mnt', '/opt', '/proc', '/root', '/run', '/sbin', '/srv', '/srv/apps', '/srv/data', '/srv/logs', '/sys', '/tmp', '/usr', '/usr/local', '/var', '/var/cache', '/var/lib', '/var/lib/postgresql', '/var/log', '/var/www', '/etc/postgresql', '/etc/letsencrypt']
         fail_msg: "Chemin de suppression trop large ou invalide : {{ item }}"
-      loop: "{{ galaxy_uninstall_source_paths + (galaxy_uninstall_data_paths if galaxy_uninstall_remove_data | bool else []) }}"
+      loop: "{{ galaxy_uninstall_selected_paths }}"
 
     - name: Protéger les données et les journaux imbriqués dans les sources
       ansible.builtin.assert:
@@ -46,27 +64,37 @@
           - (item.1 | regex_replace('/+$', '')) != (item.0 | regex_replace('/+$', ''))
           - not (item.1 | regex_replace('/+$', '')).startswith((item.0 | regex_replace('/+$', '')) ~ '/')
         fail_msg: "Le chemin conservé {{ item.1 }} se trouve dans {{ item.0 }} ; déplacer ces données avant la désinstallation."
-      loop: "{{ galaxy_uninstall_source_paths | product(galaxy_uninstall_retained_paths) | list }}"
+      loop: "{{ galaxy_uninstall_selected_paths | product(galaxy_uninstall_retained_paths) | list }}"
       loop_control:
         label: "{{ item.0 }} / {{ item.1 }}"
 
-    - name: Protéger les journaux même lors de la suppression des données
+    - name: Protéger les comptes administrateurs et partagés
       ansible.builtin.assert:
         that:
-          - (item.1 | regex_replace('/+$', '')) != (item.0 | regex_replace('/+$', ''))
-          - not (item.1 | regex_replace('/+$', '')).startswith((item.0 | regex_replace('/+$', '')) ~ '/')
-        fail_msg: "Les journaux {{ item.1 }} se trouvent dans les données {{ item.0 }} ; déplacer ces journaux avant la désinstallation."
-      loop: "{{ galaxy_uninstall_data_paths | product(galaxy_uninstall_log_paths) | list }}"
-      loop_control:
-        label: "{{ item.0 }} / {{ item.1 }}"
-      when: galaxy_uninstall_remove_data | bool
+          - item is match('^[a-z_][a-z0-9_-]*[$]?$')
+          - item not in ['root', 'postgres', 'nginx', 'www-data', 'nobody', ansible_user | default('root'), lookup('env', 'USER')]
+        fail_msg: "Le compte {{ item }} est réservé ou utilisé pour la connexion ; il ne peut pas être supprimé."
+      loop: "{{ [galaxy_user, geoserver_user] | unique | list }}"
+      when: galaxy_uninstall_delete_users | bool
+
+    - name: Protéger les groupes système partagés
+      ansible.builtin.assert:
+        that:
+          - item is match('^[a-z_][a-z0-9_-]*[$]?$')
+          - item not in ['root', 'postgres', 'nginx', 'www-data', 'adm', 'sudo', 'users', 'nogroup']
+        fail_msg: "Le groupe {{ item }} est partagé ou réservé ; il ne peut pas être supprimé."
+      loop: "{{ [galaxy_group, geoserver_group] | unique | list }}"
+      when: galaxy_uninstall_delete_users | bool
 
     - name: Présenter la portée de la désinstallation
       ansible.builtin.debug:
         msg:
           - "Sources supprimées : {{ galaxy_uninstall_source_paths }}"
-          - "Suppression des données applicatives : {{ galaxy_uninstall_remove_data | bool }}"
-          - PostgreSQL, bases SQL, paquets système, comptes de service, journaux et certificats conservés.
+          - "Données Studio/GeoServer et store/public : {{ galaxy_uninstall_delete_data | bool }}"
+          - "Applications Mviewer : {{ galaxy_uninstall_delete_apps | bool }}"
+          - "Comptes système Galaxy : {{ galaxy_uninstall_delete_users | bool }}"
+          - "Mode full (base/compte SQL Galaxy, journaux et sauvegardes) : {{ full | bool }}"
+          - Serveur PostgreSQL, autres bases SQL, paquets système, certificats et pare-feu conservés.
   tasks:
     - name: Lire les services présents
       ansible.builtin.service_facts:
@@ -88,6 +116,12 @@
       when:
         - item.stat.exists
         - (item.item ~ '.service') in ansible_facts.services
+
+    - name: Supprimer la base et le compte SQL Galaxy en mode full
+      ansible.builtin.include_role:
+        name: postgres
+        tasks_from: uninstall
+      when: full | bool
 
     - name: Rechercher l'ancien site nginx Galaxy
       ansible.builtin.stat:
@@ -164,4 +198,48 @@
         path: "{{ item }}"
         state: absent
       loop: "{{ galaxy_uninstall_data_paths | unique | list }}"
-      when: galaxy_uninstall_remove_data | bool
+      when: galaxy_uninstall_delete_data | bool
+
+    - name: Supprimer les applications Mviewer si demandé
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: "{{ galaxy_uninstall_apps_paths | unique | list }}"
+      when: galaxy_uninstall_delete_apps | bool
+
+    - name: Rechercher les sauvegardes nginx et Studio en mode full
+      ansible.builtin.find:
+        paths: "{{ item.path }}"
+        patterns: "{{ item.pattern }}"
+        file_type: any
+        recurse: false
+        hidden: true
+      loop:
+        - path: /etc/nginx/sites-available
+          pattern: mviewergalaxy.*~
+        - path: "{{ mviewerstudio_install_dir | dirname }}"
+          pattern: "{{ mviewerstudio_install_dir | basename }}.sauvegarde-*"
+      register: galaxy_uninstall_discovered_backups
+      when: full | bool
+
+    - name: Supprimer les sauvegardes et journaux Galaxy en mode full
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: "{{ (galaxy_uninstall_backup_paths + galaxy_uninstall_log_paths + (galaxy_uninstall_discovered_backups.results | default([]) | map(attribute='files', default=[]) | flatten | map(attribute='path') | list)) | unique | list }}"
+      when: full | bool
+
+    - name: Supprimer les comptes système Galaxy si demandé
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: absent
+        remove: false
+      loop: "{{ [galaxy_user, geoserver_user] | unique | list }}"
+      when: galaxy_uninstall_delete_users | bool
+
+    - name: Supprimer les groupes de service Galaxy si demandé
+      ansible.builtin.group:
+        name: "{{ item }}"
+        state: absent
+      loop: "{{ [galaxy_group, geoserver_group] | unique | list }}"
+      when: galaxy_uninstall_delete_users | bool
