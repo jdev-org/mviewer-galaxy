@@ -24,7 +24,7 @@
     version: "{{ mviewer_version }}"
     recursive: true
     track_submodules: false
-    force: false
+    force: "{{ mviewer_force_update | default(false) | bool }}"
   check_mode: true
   register: mviewer_upgrade_plan
   changed_when: false
@@ -65,6 +65,7 @@
     mviewer_upgrade_plan.before != mviewer_upgrade_plan.after
     or mviewer_upgrade_plan.remote_url_changed | default(false)
     or mviewer_upgrade_switch_ref
+    or mviewer_force_update | default(false) | bool
   block:
     - name: Retirer temporairement les liens symboliques partagés
       ansible.builtin.file:
@@ -81,7 +82,7 @@
         version: "{{ mviewer_version }}"
         recursive: true
         track_submodules: false
-        force: false
+        force: "{{ mviewer_force_update | default(false) | bool }}"
       register: mviewer_upgrade_result
       changed_when: mviewer_upgrade_result.changed or mviewer_upgrade_switch_ref
 

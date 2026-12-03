@@ -7,8 +7,16 @@
 - name: Éviter d'écraser une sauvegarde existante
   ansible.builtin.assert:
     that:
-      - not mviewer_directory_backup.stat.exists
-    fail_msg: "La sauvegarde {{ shared_entry.item.backup }} existe déjà. La déplacer avant de remplacer le dossier."
+      - not mviewer_directory_backup.stat.exists or force_replace_backup | default(true) | bool
+    fail_msg: "La sauvegarde {{ shared_entry.item.backup }} existe déjà. La déplacer ou activer force_replace_backup avant de remplacer le dossier."
+
+- name: Supprimer l'ancienne sauvegarde si le remplacement est autorisé
+  ansible.builtin.file:
+    path: "{{ shared_entry.item.backup }}"
+    state: absent
+  when:
+    - mviewer_directory_backup.stat.exists
+    - force_replace_backup | default(true) | bool
 
 - name: Sauvegarder le dossier hors du dépôt sans supprimer son contenu
   ansible.builtin.command:

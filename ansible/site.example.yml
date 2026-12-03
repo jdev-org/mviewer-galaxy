@@ -34,6 +34,8 @@ galaxy_home_enabled: false
 
 # Sources Mviewer et Studio : un tag ou un SHA permet de figer le déploiement.
 mviewer_version: master
+# Activer pour abandonner les modifications locales des sources Mviewer suivies.
+mviewer_force_update: false
 mviewerstudio_version: oauth2-proxy-keycloak
 mviewerstudio_auth_mode: public # authlib pour activer OIDC.
 mviewerstudio_port: 5007

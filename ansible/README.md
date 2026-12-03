@@ -596,6 +596,15 @@ si elle est absente de `mviewer_apps_dir`. Une carte existante est conservée.
 Pour fournir un autre exemple initial, définir `mviewer_default_map_source` dans
 `site.yml` avant le premier déploiement.
 
+Lorsqu'un dossier `apps`, `store` ou `public` doit être remplacé par un lien,
+son contenu est déplacé vers la sauvegarde configurée dans
+`mviewer_shared_directories` (par exemple `mviewer.apps-backup`). L'option
+`force_replace_backup: true`, activée par défaut, supprime l'ancienne sauvegarde
+si elle existe avant d'y déplacer le dossier actuel. Définir
+`force_replace_backup: false` dans `site.yml`, ou passer
+`-e '{"force_replace_backup": false}'`, pour bloquer le remplacement si une
+sauvegarde existe déjà.
+
 Les destinations se configurent avec `galaxy_home_dir`, `galaxy_header_dir`
 et `galaxy_catalogue_dir`. Les sources se configurent avec les variables
 `galaxy_home_source_dir`, `galaxy_header_source_dir` et
@@ -942,7 +951,15 @@ Le rôle conserve les liens `apps`, `store`, `public` si la version est déjà
 déployée. Sinon, il les retire temporairement puis les restaure même en cas
 d'échec.
 
-Les sources modifiées localement ne sont pas écrasées (`force: false`).
+Avec `mviewer_force_update: false`, les sources modifiées localement ne sont
+pas écrasées. Si Git signale « Local modifications exist in
+the destination », examiner les changements sur la cible avec
+`git -C /var/www/mviewergalaxy/mviewer diff` (adapter le chemin si nécessaire).
+Pour abandonner ces modifications et redéployer la version demandée, définir
+`mviewer_force_update: true` dans `site.yml`. Cette option s'applique à
+l'installation et à la mise à jour, même si la version demandée est déjà
+déployée. Elle est distincte de `force_replace_backup`, qui ne concerne que les
+sauvegardes des dossiers partagés.
 
 ### Modifier les identifiants PostgreSQL
 
