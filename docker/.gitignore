@@ -1,0 +1,8 @@
+geoserver/extensions/*
+!geoserver/extensions/.gitkeep
+geoserver/site.yml
+geoserver/catalog-state.json
+.envs-postgres
+
+.envs-postgres.before
+.envs-geoserver

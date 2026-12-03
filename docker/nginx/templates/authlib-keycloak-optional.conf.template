@@ -9,6 +9,8 @@ server {
     server_name ${NGINX_HOST};
 
     client_max_body_size 20m;
+    # Optional services are resolved when requested, after profile selection.
+    resolver 127.0.0.11 valid=10s ipv6=off;
 
     location = /mviewer {
         return 302 /mviewer/$is_args$args;
@@ -38,7 +40,25 @@ server {
         proxy_set_header X-Forwarded-Host $http_host;
         # Return to Mviewer after the provider closes the Studio session.
         proxy_redirect "~^(.*[?&]post_logout_redirect_uri=)[^&]*(.*)$" $1$public_scheme://$http_host/mviewer/$2;
-        proxy_pass http://mviewerstudio:8000/${MVIEWERSTUDIO_URL_PATH_PREFIX}/;
+        set $studio_upstream mviewerstudio:8000;
+        proxy_pass http://$studio_upstream;
+    }
+
+    location = /geoserver {
+        return 302 /geoserver/$is_args$args;
+    }
+
+    location /geoserver/ {
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $public_scheme;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header Forwarded "";
+        proxy_set_header X-Forwarded-Port "";
+        proxy_redirect http://geoserver:8080/ $public_scheme://$http_host/;
+        set $geoserver_upstream geoserver:8080;
+        proxy_pass http://$geoserver_upstream;
     }
 
     location = /keycloak {
@@ -51,13 +71,11 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
         proxy_set_header X-Forwarded-Host $http_host;
-        # Resolve only when requested so nginx can start without the keycloak profile.
-        resolver 127.0.0.11 valid=10s ipv6=off;
         set $keycloak_upstream keycloak:8080;
         proxy_pass http://$keycloak_upstream;
     }
 
     location / {
-        return 302 /${MVIEWERSTUDIO_URL_PATH_PREFIX}/;
+        return 302 /mviewer/;
     }
 }

@@ -1,0 +1,4 @@
+# Administrateur du cluster PostgreSQL (distinct du compte applicatif).
+POSTGRES_PASSWORD=
+# Mot de passe du compte applicatif ; même valeur que postgres_password du Vault.
+GALAXY_PASSWORD=

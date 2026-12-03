@@ -1,0 +1,13 @@
+---
+# URL accessible depuis le poste qui exécute Ansible.
+geoserver_rest_url: http://127.0.0.1:8080/geoserver
+geoserver_catalog_state_file: "{{ playbook_dir }}/../../docker/geoserver/catalog-state.json"
+# Adresse vue DEPUIS le conteneur GeoServer, pas depuis le poste de contrôle.
+geoserver_postgres_host: postgres
+geoserver_postgres_port: 5432
+postgres_database: donneessig
+postgres_username: usersig
+geoserver_workspace: donnessig
+geoserver_datastore: postgis
+# Activer pour créer le compte du Vault et retirer le compte initial.
+geoserver_manage_admin: false

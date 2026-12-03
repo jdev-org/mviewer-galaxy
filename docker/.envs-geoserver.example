@@ -1,0 +1,8 @@
+# URL REST accessible depuis le poste qui exécute Ansible.
+GEOSERVER_REST_URL=http://127.0.0.1:8080/geoserver
+# Nouveau compte administrateur, distinct du compte initial.
+GEOSERVER_ADMIN_USER=galaxy_admin
+GEOSERVER_ADMIN_PASSWORD=
+# Accès actuels du compte à supprimer. Mot de passe initial officiel : geoserver.
+GEOSERVER_BOOTSTRAP_ADMIN_USER=admin
+GEOSERVER_BOOTSTRAP_ADMIN_PASSWORD=
