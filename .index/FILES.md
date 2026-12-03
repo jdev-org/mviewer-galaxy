@@ -1,8 +1,8 @@
 .github/workflows/docs.yml
 .gitmodules
-README.md
+README.md : Présentation et démarrage Docker avec Mviewer permanent et services optionnels.
 ansible/.gitignore
-ansible/README.md
+ansible/README.md : Installation native et tâches REST du catalogue et des administrateurs GeoServer.
 ansible/ansible.cfg
 ansible/group_vars/all/common.yml
 ansible/group_vars/all/geoserver.yml
@@ -28,7 +28,7 @@ ansible/roles/geoserver/handlers/main.yml
 ansible/roles/geoserver/library/galaxy_geoserver.py
 ansible/roles/geoserver/library/galaxy_geoserver_admin.py
 ansible/roles/geoserver/tasks/distribution.yml
-ansible/roles/geoserver/tasks/main.yml
+ansible/roles/geoserver/tasks/main.yml : Installation et configuration native du service GeoServer.
 ansible/roles/geoserver/templates/geoserver.service.j2
 ansible/roles/geoserver_extensions/library/galaxy_geoserver_bundle.py
 ansible/roles/geoserver_extensions/library/galaxy_geoserver_extensions.py
@@ -87,18 +87,18 @@ catalogue/lib/jquery-3.4.1/jquery.min.js
 catalogue/lib/mustache-2.3.0/mustache.min.js
 catalogue/lib/popper-1.16.0/popper.min.js
 catalogue/template/catalogue.mst
-docker/.env.docker
-docker/README.md
-docker/docker-compose.yml
-docker/envs/.envs-keycloak
-docker/envs/.envs-mviewerstudio
-docker/envs/.envs-proxy
+docker/.env.docker : Sélection des profils Compose, ports, volumes et paramètres GeoServer et PostgreSQL.
+docker/README.md : Profils Docker et tâche dédiée au remplacement de l’administrateur GeoServer.
+docker/docker-compose.yml : Services et profils Docker avec fichiers .envs-* à la racine de docker/.
+docker/.envs-keycloak : Configuration du Keycloak local à la racine Docker.
+docker/.envs-mviewerstudio : Configuration Authlib, chemins et session Studio à la racine Docker.
+docker/.envs-proxy : Paramètres nginx et préfixe Studio à la racine Docker.
 docker/mviewerstudio/render_config.py
 docker/mviewerstudio/templates/config.json.template
-docker/nginx/templates/authlib-keycloak-optional.conf.template
+docker/nginx/templates/authlib-keycloak-optional.conf.template : Proxy vers les services optionnels résolus à la demande et accueil sur Mviewer.
 docs/.gitignore
-docs/README.md
-docs/astro.config.mjs
+docs/README.md : Organisation et maintenance du site documentaire bilingue.
+docs/astro.config.mjs : Configuration Astro et navigation du site documentaire.
 docs/examples/ansible-docker/Dockerfile
 docs/examples/ansible-docker/mviewerstudio/src/static/config.json
 docs/examples/ansible-docker/nginx-localhost.conf
@@ -116,9 +116,9 @@ docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md
 docs/src/content/docs/en/guides/ansible/environnement.md
 docs/src/content/docs/en/guides/authentification/geonode/index.md
 docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md
-docs/src/content/docs/en/guides/authentification/keycloak/distant.md
-docs/src/content/docs/en/guides/authentification/keycloak/local.md
-docs/src/content/docs/en/guides/demarrage.md
+docs/src/content/docs/en/guides/authentification/keycloak/distant.md : Configuration Authlib de Studio optionnel avec Keycloak existant. Version anglaise.
+docs/src/content/docs/en/guides/authentification/keycloak/local.md : Configuration Authlib de Studio optionnel avec Keycloak local. Version anglaise.
+docs/src/content/docs/en/guides/demarrage.md : Traduction anglaise des combinaisons de profils Docker.
 docs/src/content/docs/en/guides/depannage.md
 docs/src/content/docs/en/guides/environnement.md
 docs/src/content/docs/en/guides/exploitation.md
@@ -131,9 +131,9 @@ docs/src/content/docs/guides/ansible/developpeur/tester-docker.md
 docs/src/content/docs/guides/ansible/environnement.md
 docs/src/content/docs/guides/authentification/geonode/index.md
 docs/src/content/docs/guides/authentification/georchestra-gateway/index.md
-docs/src/content/docs/guides/authentification/keycloak/distant.md
-docs/src/content/docs/guides/authentification/keycloak/local.md
-docs/src/content/docs/guides/demarrage.md
+docs/src/content/docs/guides/authentification/keycloak/distant.md : Configuration Authlib de Studio optionnel avec Keycloak existant.
+docs/src/content/docs/guides/authentification/keycloak/local.md : Configuration Authlib de Studio optionnel avec Keycloak local.
+docs/src/content/docs/guides/demarrage.md : Combinaisons de profils Docker, services existants et Studio optionnel.
 docs/src/content/docs/guides/depannage.md
 docs/src/content/docs/guides/environnement.md
 docs/src/content/docs/guides/exploitation.md
@@ -163,3 +163,16 @@ resources/mviewer/store/register.json
 resources/mviewerstudio/config.json
 schemas/archi_oauth2-proxy_schema_login.md
 schemas/archi_oauth2-proxy_schema_logout.md
+ansible/playbooks/configure_geoserver.yml : Configuration REST du catalogue et des administrateurs GeoServer Docker ou distant.
+ansible/roles/geoserver/tasks/catalog.yml : Configuration des administrateurs et du catalogue PostGIS avec les tâches partagées.
+docker/.gitignore : Exclusions des JAR et secrets locaux PostgreSQL et GeoServer.
+docker/.envs-postgres.example : Modèle des mots de passe PostgreSQL, à copier vers docker/.envs-postgres.
+docker/geoserver/site.example.yml : Paramètres du catalogue REST pour GeoServer Docker et base locale ou existante.
+docker/postgres/20-galaxy.sh : Initialisation du compte applicatif sans superutilisateur et de sa base PostGIS.
+docs/src/content/docs/en/guides/geoserver-docker.md : Traduction anglaise du guide GeoServer, administrateur, extensions et PostGIS.
+docs/src/content/docs/guides/geoserver-docker.md : GeoServer Docker, remplacement de l’administrateur, extensions montées et base PostGIS.
+docker/geoserver/extensions/.gitkeep : Dossier par défaut des JAR montés dans l’image officielle GeoServer.
+ansible/playbooks/geoserver_admin.yml : Remplacement du compte GeoServer initial avec les accès de docker/.envs-geoserver, sans modifier PostGIS.
+ansible/roles/geoserver/tasks/admin.yml : Création et validation du nouvel administrateur GeoServer avant suppression du compte initial.
+docker/.envs-geoserver.example : Modèle des accès REST, du nouvel administrateur et du compte GeoServer à supprimer.
+AGENTS.md : Consignes de développement, de documentation et de maintenance des index du dépôt.
