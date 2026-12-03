@@ -6,3 +6,11 @@ GALAXY_USERNAME=usersig
 GALAXY_PASSWORD=
 # Administrateur du cluster PostgreSQL (distinct du propriétaire de la base).
 POSTGRES_PASSWORD=
+
+# Interfaces du conteneur sur lesquelles PostgreSQL écoute (séparées par des virgules).
+POSTGRES_LISTEN_ADDRESSES=*
+# IP ou réseaux CIDR clients autorisés (virgules ou espaces).
+# samenet autorise les réseaux directement connectés, dont le réseau Docker.
+# Exemple : POSTGRES_ALLOWED_CLIENTS=172.18.0.0/16,192.168.1.20,2001:db8::/64
+# Une valeur vide limite les connexions TCP aux adresses de boucle locale.
+POSTGRES_ALLOWED_CLIENTS=samenet

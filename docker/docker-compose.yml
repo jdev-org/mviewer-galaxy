@@ -121,6 +121,8 @@ services:
   postgres:
     profiles: [postgres]
     image: postgis/postgis:17-3.7
+    entrypoint: [bash, /opt/galaxy/configure-network.sh]
+    command: [postgres]
     restart: unless-stopped
     env_file:
       - path: ./.envs-postgres
@@ -131,8 +133,9 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./postgres/20-galaxy.sh:/docker-entrypoint-initdb.d/20-galaxy.sh:ro
+      - ./postgres/configure-network.sh:/opt/galaxy/configure-network.sh:ro
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${GALAXY_DATABASE:-donneessig}"']
+      test: [CMD-SHELL, 'pg_isready -h /var/run/postgresql -U "$${POSTGRES_USER}" -d "$${GALAXY_DATABASE:-donneessig}"']
       interval: 5s
       timeout: 3s
       retries: 12
