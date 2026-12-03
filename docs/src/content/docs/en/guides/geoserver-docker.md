@@ -76,6 +76,48 @@ The initialization script creates the owner account without superuser
 privileges, its database and the PostGIS extension. It runs only on a fresh
 volume. Changing the variables does not update an existing database’s credentials.
 
+### Network access
+
+Set the network variables in `docker/.envs-postgres`:
+
+```dotenv
+POSTGRES_LISTEN_ADDRESSES=*
+POSTGRES_ALLOWED_CLIENTS=samenet
+```
+
+`POSTGRES_LISTEN_ADDRESSES` controls the **container interfaces** used by
+PostgreSQL (`listen_addresses` in `postgresql.conf`). Use `*` to allow GeoServer
+to reach PostgreSQL over the Docker network, or a comma-separated list of local
+interface IPs, such as `127.0.0.1,::1`. Client IPs do not belong in this variable.
+
+`POSTGRES_ALLOWED_CLIENTS` controls the **client IPs or CIDR networks** allowed
+in `pg_hba.conf`, separated by commas or spaces. For example:
+
+```dotenv
+POSTGRES_ALLOWED_CLIENTS=172.18.0.0/16,192.168.1.20,2001:db8::/64
+```
+
+Replace these example addresses with your networks, including the Docker network
+used by GeoServer. The default `samenet` permits directly connected networks;
+`samehost` permits the server's own addresses. An empty value permits only
+loopback TCP connections. Other clients are rejected, and allowed TCP connections
+require a password with `scram-sha-256`. Local socket administration uses `peer`.
+These network rules apply to all databases and roles.
+
+The startup script generates `/etc/galaxy-postgres/pg_hba.conf` and
+`/etc/galaxy-postgres/postgresql.conf`. The latter includes the existing cluster
+configuration and sets the listening interfaces and HBA file. Both files are
+regenerated at each startup, including with an existing data volume.
+After editing the variables, recreate the container to load its new environment:
+
+```bash
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile postgres up -d --no-deps --force-recreate postgres
+```
+
+No SQL port is published on the host. Adding a client address does not create
+network connectivity to PostgreSQL by itself.
+
 If Compose reports `Skipped: optional dependency "postgres" failed to start`,
 read the `postgres` service logs. The error `superuser password is not specified`
 means `POSTGRES_PASSWORD` is missing; check that `docker/.envs-postgres`

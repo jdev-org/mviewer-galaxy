@@ -29,6 +29,15 @@ volume neuf, la base, son propriétaire et l’extension PostGIS sont créés
 automatiquement. Le propriétaire n’a pas les droits de superutilisateur.
 Les changements de ces variables ne modifient pas un volume déjà initialisé.
 
+Dans le même fichier, `POSTGRES_LISTEN_ADDRESSES=*` définit les interfaces d’écoute
+du conteneur et `POSTGRES_ALLOWED_CLIENTS=samenet` les clients autorisés dans
+`pg_hba.conf`. Cette dernière variable accepte des IP et réseaux CIDR séparés par
+des virgules ou des espaces. Les fichiers réseau sont régénérés à chaque démarrage,
+y compris sur un volume existant. Après modification, recréer le conteneur avec
+`docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile postgres up -d --no-deps --force-recreate postgres`.
+Le [guide réseau PostgreSQL](../docs/src/content/docs/guides/geoserver-docker.md#accès-réseau)
+précise les valeurs et leur effet.
+
 Le profil `geoserver` active aussi la préparation des JAR `sec-oidc` et la
 configuration REST de Keycloak/OIDC. Avant le premier lancement, copier
 `.envs-geoserver-oidc.example` vers `.envs-geoserver-oidc` et y renseigner
@@ -90,7 +99,8 @@ python3 -m unittest discover -s docker/tests -v
 ```
 
 Les tests utilisent des conteneurs et volumes temporaires pour vérifier la
-création d’une base personnalisée, son propriétaire, PostGIS et le redémarrage.
+création d’une base personnalisée, son propriétaire, PostGIS, le redémarrage et
+les règles réseau sur un volume neuf ou existant.
 
 ## Guides
 

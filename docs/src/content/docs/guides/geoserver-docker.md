@@ -76,6 +76,51 @@ Le script d’initialisation crée le compte propriétaire sans droits de superu
 sa base et l’extension PostGIS. Il s’exécute uniquement sur un volume neuf.
 Modifier les variables ne change pas les accès d’une base déjà initialisée.
 
+### Accès réseau
+
+Configurer les variables réseau dans `docker/.envs-postgres` :
+
+```dotenv
+POSTGRES_LISTEN_ADDRESSES=*
+POSTGRES_ALLOWED_CLIENTS=samenet
+```
+
+`POSTGRES_LISTEN_ADDRESSES` définit les **interfaces du conteneur** sur lesquelles
+PostgreSQL écoute (`listen_addresses` dans `postgresql.conf`). Conserver `*` pour
+permettre l’accès de GeoServer par le réseau Docker, ou renseigner les IP des
+interfaces locales séparées par des virgules, par exemple `127.0.0.1,::1`.
+Les IP des clients ne doivent pas être placées dans cette variable.
+
+`POSTGRES_ALLOWED_CLIENTS` définit les **IP ou réseaux CIDR des clients** autorisés
+dans `pg_hba.conf`, séparés par des virgules ou des espaces. Exemple :
+
+```dotenv
+POSTGRES_ALLOWED_CLIENTS=172.18.0.0/16,192.168.1.20,2001:db8::/64
+```
+
+Remplacer ces adresses d’exemple par vos réseaux, dont celui de GeoServer dans
+Docker. La valeur par défaut `samenet` autorise les réseaux directement connectés ;
+`samehost` autorise les adresses du serveur lui-même. Une valeur vide limite les
+connexions TCP aux adresses de boucle locale. Les autres clients sont refusés.
+Les connexions TCP autorisées nécessitent un mot de passe avec `scram-sha-256` ;
+l’administration locale par socket utilise `peer`. Ces règles réseau s’appliquent
+à toutes les bases et tous les comptes.
+
+Le script de démarrage génère `/etc/galaxy-postgres/pg_hba.conf` et
+`/etc/galaxy-postgres/postgresql.conf`. Ce dernier inclut la configuration
+existante du cluster et définit les interfaces d’écoute et le fichier HBA.
+Ces fichiers sont régénérés à chaque démarrage, y compris avec un volume existant.
+Après modification des variables, recréer le conteneur pour charger son nouvel
+environnement :
+
+```bash
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile postgres up -d --no-deps --force-recreate postgres
+```
+
+Aucun port SQL n’est publié sur l’hôte. Ajouter une IP cliente ne suffit donc
+pas à rendre PostgreSQL accessible depuis un réseau externe.
+
 Si Compose affiche `Skipped: optional dependency "postgres" failed to start`,
 consulter les journaux du service `postgres`. L’erreur `superuser password is not
 specified` signifie que `POSTGRES_PASSWORD` n’est pas renseigné ; vérifier la
