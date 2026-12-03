@@ -4757,8 +4757,8 @@ config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:562	
 config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:577	object:clients.1.protocolMappers.6
 config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:589	object:clients.1.protocolMappers.7
 config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:604	object:clients.1.protocolMappers.8
-configure	docker/geoserver/ConfigureOidc.java	/^    private static void configure() throws Exception {$/;"	m	line:95	class:ConfigureOidc	file:
-configure	docker/geoserver/ConfigurePostgis.java	/^    private static void configure() throws Exception {$/;"	m	line:91	class:ConfigurePostgis	file:
+configure	docker/geoserver/ConfigureOidc.java	/^    private static void configure() throws Exception {$/;"	m	line:99	class:ConfigureOidc	file:
+configure	docker/geoserver/ConfigurePostgis.java	/^    private static void configure() throws Exception {$/;"	m	line:95	class:ConfigurePostgis	file:
 configure	docker/tests/test_geoserver_postgis.py	/^    def configure(self, **overrides):$/;"	m	line:58	class:GeoServerPostgisTests
 consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:100	object:clientScopes.1.protocolMappers.0
 consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:112	object:clientScopes.1.protocolMappers.1
@@ -7110,8 +7110,8 @@ main	ansible/roles/geoserver_extensions/library/galaxy_geoserver_extensions.py	/
 main	ansible/roles/postgres/library/galaxy_postgres.py	/^def main():$/;"	f	line:82
 main	ansible/roles/postgres/library/galaxy_postgres_remove.py	/^def main():$/;"	f	line:36
 main	catalogue/css/bootstrap.css	/^article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {$/;"	s	line:53
-main	docker/geoserver/ConfigureOidc.java	/^    public static void main(String[] args) {$/;"	m	line:191	class:ConfigureOidc
-main	docker/geoserver/ConfigurePostgis.java	/^    public static void main(String[] args) {$/;"	m	line:177	class:ConfigurePostgis
+main	docker/geoserver/ConfigureOidc.java	/^    public static void main(String[] args) {$/;"	m	line:218	class:ConfigureOidc
+main	docker/geoserver/ConfigurePostgis.java	/^    public static void main(String[] args) {$/;"	m	line:197	class:ConfigurePostgis
 main	docker/mviewerstudio/render_config.py	/^def main() -> int:$/;"	f	line:22	typeref:typename:int
 map	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "map": {$/;"	o	line:28	object:app_conf
 map	resources/mviewerstudio/config.json	/^        "map": {$/;"	o	line:28	object:app_conf

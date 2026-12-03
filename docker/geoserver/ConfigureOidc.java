@@ -18,7 +18,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
-/** Configure GeoServer 3 OIDC through REST using the JDK in the official image. */
+/** Configures Keycloak/OIDC in GeoServer 3 through REST using the official image JDK. */
 class ConfigureOidc {
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10)).build();
@@ -92,12 +92,19 @@ class ConfigureOidc {
         element.setTextContent(value);
     }
 
+    /**
+     * Creates or updates the OIDC filter, then inserts it into the security chains.
+     * REST writes are sequential: a failure does not roll back previous changes.
+     */
     private static void configure() throws Exception {
+        // The filter name is used in both REST URLs and the OIDC callback.
         base = env("GEOSERVER_OIDC_REST_URL", "http://geoserver:8080/geoserver") + "/rest/";
         String name = env("GEOSERVER_OIDC_FILTER_NAME", "keycloak");
         if (!name.matches("[a-zA-Z][a-zA-Z0-9_-]*")) {
             throw new IllegalArgumentException("Invalid OIDC filter name.");
         }
+        // Prefer the configured administrator; bootstrap credentials allow
+        // initial configuration before the initial account is replaced.
         authorization = credentials(env("GEOSERVER_ADMIN_USER", "admin"),
                 env("GEOSERVER_ADMIN_PASSWORD", "geoserver"));
         var probe = request("security/filterchain/web", "GET", null);
@@ -109,35 +116,43 @@ class ConfigureOidc {
             successful(probe);
         }
 
+        // Reuse the existing document to preserve the identifier assigned by GeoServer.
         String filterPath = "security/authfilters/" + name;
         var existing = request(filterPath, "GET", null);
         boolean create = existing.statusCode() == 404;
         Document filter = create ? null : xml(successful(existing));
-        // GeoServer also represents a missing filter as HTTP 200 with <null/>.
+        // A missing filter may return status 404 or a <null/> XML document with status 200.
         create = create || filter.getDocumentElement().getTagName().equals("null");
         if (create) {
-            // The REST persister expects the configuration class, not the disk alias.
+            // On creation, the API expects the configuration class name rather than the on-disk XML alias.
             filter = xml(("<org.geoserver.security.oauth2.config.GeoServerOAuth2LoginFilterConfig/>")
                     .getBytes(StandardCharsets.UTF_8));
         }
         Element root = filter.getDocumentElement();
+        // Do not replace another authentication mechanism with the same name.
         if (!List.of("oauth2LoginAuthentication",
                 "org.geoserver.security.oauth2.config.GeoServerOAuth2LoginFilterConfig")
                 .contains(root.getTagName())) {
             throw new IllegalStateException("The configured filter name belongs to another authenticator.");
         }
+        // Separate browser-facing URLs from those accessible on the internal network.
+        // Without an explicit internal issuer, server requests also use the public issuer.
         String publicBase = required("GEOSERVER_OIDC_PUBLIC_URL").replaceAll("/+$", "");
         String issuer = required("GEOSERVER_OIDC_ISSUER").replaceAll("/+$", "");
         String backend = env("GEOSERVER_OIDC_BACKEND_ISSUER", issuer).replaceAll("/+$", "");
         String client = required("GEOSERVER_OIDC_CLIENT_ID");
-        // GeoServer allocates the ID; supplying one would request an update.
+        // GeoServer assigns the ID on creation; supplying one would make the POST act as an update.
         set(root, "name", name);
         set(root, "className", "org.geoserver.security.oauth2.login.GeoServerOAuth2LoginAuthenticationFilter");
         set(root, "oidcEnabled", "true");
+        // These settings apply to the GeoServer client, which is separate from the Studio client.
         set(root, "oidcClientId", client);
         set(root, "oidcClientSecret", required("GEOSERVER_OIDC_CLIENT_SECRET"));
         set(root, "oidcUserNameAttribute", "preferred_username");
         set(root, "oidcScopes", "openid profile email roles");
+
+        // Endpoints follow Keycloak paths without OIDC discovery.
+        // Login and logout use the browser; tokens and keys use the backend.
         set(root, "baseRedirectUri", publicBase + "/");
         set(root, "oidcRedirectUri", publicBase + "/web/login/oauth2/code/" + name + "__oidc");
         set(root, "oidcAuthorizationUri", issuer + "/protocol/openid-connect/auth");
@@ -145,15 +160,23 @@ class ConfigureOidc {
         set(root, "oidcUserInfoUri", backend + "/protocol/openid-connect/userinfo");
         set(root, "oidcJwkSetUri", backend + "/protocol/openid-connect/certs");
         set(root, "oidcLogoutUri", issuer + "/protocol/openid-connect/logout");
+
+        // Protect the code exchange with PKCE and keep signature validation enabled,
+        // even when internal requests use HTTP behind a TLS terminator.
         set(root, "oidcUsePKCE", "true");
         set(root, "oidcAuthenticationMethodPostSecret", "false");
         set(root, "oidcForceAuthorizationUriHttps", String.valueOf(issuer.startsWith("https://")));
         set(root, "oidcForceTokenUriHttps", String.valueOf(backend.startsWith("https://")));
         set(root, "disableSignatureValidation", "false");
+
+        // Accept Bearer tokens only for the GeoServer client audience:
+        // a token intended only for Studio must not grant access to GeoServer services.
         set(root, "enableResourceServerMode", "true");
         set(root, "validateTokenAudience", "true");
         set(root, "validateTokenAudienceClaimName", "aud");
         set(root, "validateTokenAudienceClaimValue", client);
+
+        // Read roles from the ID token and map realm roles to GeoServer roles.
         set(root, "roleSource", "IdToken");
         ((Element) root.getElementsByTagName("roleSource").item(0))
                 .setAttribute("class", "org.geoserver.security.oauth2.config.OpenIdRoleSource");
@@ -163,10 +186,13 @@ class ConfigureOidc {
         set(root, "allowAdminLogin", "true");
         set(root, "enableRedirectAuthenticationEntryPoint", "false");
         set(root, "postLogoutRedirectUri", publicBase + "/web/");
+
+        // Create the filter if absent; otherwise update its configuration with the same ID.
         successful(request(create ? "security/authfilters" : filterPath,
                 create ? "POST" : "PUT", serialize(filter)));
 
-        // Keep local login, Basic authentication and existing anonymous access rules.
+        // Keep other filters to preserve local login, Basic Auth and anonymous access rules.
+        // Remove previous occurrences to prevent duplicates on subsequent runs.
         for (String chain : List.of("web", "rest", "default")) {
             String path = "security/filterchain/" + chain;
             Document document = xml(successful(request(path, "GET", null)));
@@ -182,6 +208,7 @@ class ConfigureOidc {
             for (Element node : stale) filters.removeChild(node);
             Element entry = document.createElement("filter");
             entry.setTextContent(name);
+            // Try OIDC before anonymous access; without an anonymous filter, append to the chain.
             filters.insertBefore(entry, anonymous);
             successful(request(path, "PUT", serialize(document)));
         }
@@ -189,11 +216,12 @@ class ConfigureOidc {
     }
 
     public static void main(String[] args) {
+        // Disabling this task does not remove a previously saved OIDC configuration.
         if (!env("GEOSERVER_OIDC_ENABLED", "true").equals("true")) return;
         try {
             configure();
         } catch (Exception error) {
-            // REST responses can contain secrets: never print their bodies.
+            // REST responses may contain secrets: do not print their contents.
             System.err.println("GeoServer OIDC configuration failed: " + error.getMessage());
             System.exit(1);
         }

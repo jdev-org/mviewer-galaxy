@@ -19,7 +19,7 @@ import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-/** Connect the Docker GeoServer catalogue to the database owned by GALAXY_USERNAME. */
+/** Connects the Docker GeoServer catalogue to the GALAXY_USERNAME application database. */
 class ConfigurePostgis {
     private static final HttpClient HTTP = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10)).build();
@@ -55,7 +55,7 @@ class ConfigurePostgis {
 
     private static byte[] successful(HttpResponse<byte[]> response) {
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            // REST error bodies may include database connection secrets.
+            // REST errors may contain SQL credentials: do not print response bodies.
             throw new IllegalStateException("GeoServer REST HTTP " + response.statusCode()
                     + "; check administrator credentials, PostGIS access and server logs.");
         }
@@ -88,23 +88,35 @@ class ConfigurePostgis {
         return element;
     }
 
+    /**
+     * Creates or updates the workspace and datastore, then checks the PostGIS connection.
+     * REST writes are sequential: a failure does not restore the previous catalogue.
+     */
     private static void configure() throws Exception {
+        // Disabling this task leaves existing workspaces and datastores in place.
         if (!env("GEOSERVER_POSTGIS_ENABLED", "true").equals("true")) return;
+        // Skip configuration only when DNS cannot resolve the optional local service.
+        // An unresolved external address must report a deployment error.
         String host = env("GEOSERVER_POSTGIS_HOST", "postgres");
         try {
             InetAddress.getByName(host);
         } catch (UnknownHostException error) {
             if (!host.equals("postgres")) throw error;
-            // The GeoServer profile can run without the optional PostgreSQL service.
+            // The GeoServer profile can start without the local PostgreSQL service.
             System.out.println("PostGIS catalogue skipped: local postgres service is absent.");
             return;
         }
+
+        // Names are included in REST paths; restrict their format before building URLs.
         String workspace = env("GEOSERVER_WORKSPACE", "donnessig");
         String datastore = env("GEOSERVER_DATASTORE", "postgis");
         if (!workspace.matches("[a-zA-Z][a-zA-Z0-9_-]{0,62}")
                 || !datastore.matches("[a-zA-Z][a-zA-Z0-9_-]{0,62}")) {
             throw new IllegalArgumentException("Invalid workspace or datastore name.");
         }
+
+        // Share GALAXY_* credentials with PostgreSQL initialization without using
+        // the cluster superuser account for the GeoServer connection.
         Map<String, String> desired = new LinkedHashMap<>();
         desired.put("dbtype", "postgis");
         desired.put("host", host);
@@ -113,6 +125,9 @@ class ConfigurePostgis {
         desired.put("schema", env("GEOSERVER_POSTGIS_SCHEMA", "public"));
         desired.put("user", env("GALAXY_USERNAME", "usersig"));
         desired.put("passwd", required("GALAXY_PASSWORD"));
+
+        // REST credentials manage the catalogue and are separate from the SQL credentials above.
+        // The bootstrap account allows initial configuration before it is replaced.
         base = env("GEOSERVER_POSTGIS_REST_URL", "http://geoserver:8080/geoserver")
                 .replaceAll("/+$", "") + "/rest/";
         authorization = credentials(env("GEOSERVER_ADMIN_USER", "admin"),
@@ -126,6 +141,7 @@ class ConfigurePostgis {
             successful(probe);
         }
 
+        // Reuse an existing workspace to preserve its contents.
         String workspacePath = "workspaces/" + workspace;
         Document ws = xml("<workspace/>".getBytes(StandardCharsets.UTF_8));
         child(ws.getDocumentElement(), "name").setTextContent(workspace);
@@ -135,6 +151,7 @@ class ConfigurePostgis {
         } else {
             successful(existingWorkspace);
         }
+        // Preserve the default workspace of an already configured catalogue.
         var defaultWorkspace = request("workspaces/default.xml", "GET", null);
         if (defaultWorkspace.statusCode() == 404) {
             successful(request("workspaces/default.xml", "PUT", serialize(ws)));
@@ -142,6 +159,7 @@ class ConfigurePostgis {
             successful(defaultWorkspace);
         }
 
+        // Start from the existing document to preserve settings not managed by this task.
         String storePath = workspacePath + "/datastores/" + datastore;
         var existing = request(storePath + ".xml", "GET", null);
         boolean create = existing.statusCode() == 404;
@@ -151,6 +169,7 @@ class ConfigurePostgis {
         child(root, "name").setTextContent(datastore);
         child(root, "enabled").setTextContent("true");
         Element parameters = child(root, "connectionParameters");
+        // Update managed parameters in place and add only missing entries.
         for (var entry : desired.entrySet()) {
             Element parameter = null;
             for (var node = parameters.getFirstChild(); node != null; node = node.getNextSibling()) {
@@ -166,10 +185,11 @@ class ConfigurePostgis {
             }
             parameter.setTextContent(entry.getValue());
         }
-        // Refresh the password too: REST returns it encrypted, so it cannot be compared.
+        // Rewrite the password too: REST returns it encrypted, preventing direct comparison.
         successful(request(create ? workspacePath + "/datastores" : storePath + ".xml",
                 create ? "POST" : "PUT", serialize(store)));
-        // Listing available feature types forces a real JDBC connection, without publishing layers.
+        // Listing available feature types forces a real JDBC connection without publishing a layer.
+        // The catalogue has already been saved: a connection error does not roll it back.
         successful(request(storePath + "/featuretypes.xml?list=available", "GET", null));
         System.out.println("GeoServer PostGIS datastore configured and connection verified.");
     }
@@ -181,6 +201,7 @@ class ConfigurePostgis {
             System.err.println("GeoServer PostGIS configuration failed: " + error.getMessage());
             System.exit(1);
         } catch (Exception error) {
+            // Network or XML exceptions may include sensitive data; keep the message generic.
             System.err.println("GeoServer PostGIS configuration failed; check services and server logs.");
             System.exit(1);
         }
