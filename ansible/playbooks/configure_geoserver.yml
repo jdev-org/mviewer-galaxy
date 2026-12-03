@@ -1,0 +1,36 @@
+---
+- name: Configurer le catalogue d'un GeoServer Docker ou distant
+  hosts: localhost
+  connection: local
+  become: false
+  gather_facts: false
+  vars_files:
+    - ../group_vars/all/geoserver.yml
+    - ../group_vars/all/postgres.yml
+  tasks:
+    - name: Vérifier les accès au catalogue
+      ansible.builtin.assert:
+        that:
+          - geoserver_admin_username | default('') | trim | length > 0
+          - geoserver_admin_password | default('') | trim | length > 0
+          - postgres_password | default('') | trim | length > 0
+          - geoserver_catalog_state_file is defined
+        fail_msg: Renseigner les accès et un fichier d'état local accessible en écriture.
+      no_log: true
+
+    - name: Attendre le démarrage de GeoServer
+      ansible.builtin.uri:
+        url: "{{ geoserver_rest_url }}/web/"
+        status_code: [200, 302, 303]
+        follow_redirects: none
+        use_proxy: false
+      register: geoserver_ready
+      until: geoserver_ready.status | default(0) in [200, 302, 303]
+      retries: 60
+      delay: 2
+      when: not ansible_check_mode
+
+    - name: Configurer les administrateurs et le catalogue avec les modules existants
+      ansible.builtin.include_role:
+        name: geoserver
+        tasks_from: catalog

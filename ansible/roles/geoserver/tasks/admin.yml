@@ -1,0 +1,14 @@
+---
+- name: Créer et vérifier le nouvel administrateur puis supprimer l'ancien
+  galaxy_geoserver_admin:
+    url: "{{ geoserver_rest_url }}"
+    username: "{{ geoserver_admin_username }}"
+    password: "{{ geoserver_admin_password }}"
+    bootstrap_username: "{{ geoserver_bootstrap_admin_username }}"
+    bootstrap_password: "{{ geoserver_bootstrap_admin_password | default('') }}"
+    user_service: "{{ geoserver_admin_user_service }}"
+    role_service: "{{ geoserver_admin_role_service }}"
+    admin_role: "{{ geoserver_admin_role }}"
+    remove_bootstrap: "{{ geoserver_remove_bootstrap_admin }}"
+  no_log: true
+  when: geoserver_manage_admin | bool

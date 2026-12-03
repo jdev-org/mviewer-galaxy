@@ -1,0 +1,18 @@
+---
+- name: Configurer les administrateurs GeoServer
+  ansible.builtin.import_tasks: admin.yml
+
+- name: Créer le workspace par défaut et sa connexion PostGIS
+  galaxy_geoserver:
+    password: "{{ postgres_password | default('') }}"
+    database: "{{ postgres_database | default('donneessig') }}"
+    username: "{{ postgres_username | default('usersig') }}"
+    host: "{{ geoserver_postgres_host }}"
+    port: "{{ geoserver_postgres_port }}"
+    workspace: "{{ geoserver_workspace }}"
+    datastore: "{{ geoserver_datastore }}"
+    url: "{{ geoserver_rest_url }}"
+    admin_username: "{{ geoserver_admin_username }}"
+    admin_password: "{{ geoserver_admin_password }}"
+    state_file: "{{ geoserver_catalog_state_file }}"
+  no_log: true

@@ -1,0 +1,43 @@
+---
+- name: Remplacer l'administrateur GeoServer par défaut
+  hosts: localhost
+  connection: local
+  become: false
+  gather_facts: false
+  vars_files:
+    - ../group_vars/all/geoserver.yml
+  vars:
+    geoserver_admin_env_file: "{{ playbook_dir }}/../../docker/.envs-geoserver"
+  tasks:
+    - name: Lire les accès GeoServer depuis le fichier local
+      ansible.builtin.set_fact:
+        geoserver_desired_admin: "{{ lookup('ansible.builtin.ini', 'GEOSERVER_ADMIN_USER', type='properties', file=geoserver_admin_env_file) }}"
+        geoserver_desired_password: "{{ lookup('ansible.builtin.ini', 'GEOSERVER_ADMIN_PASSWORD', type='properties', file=geoserver_admin_env_file) }}"
+        geoserver_initial_admin: "{{ lookup('ansible.builtin.ini', 'GEOSERVER_BOOTSTRAP_ADMIN_USER', type='properties', file=geoserver_admin_env_file) }}"
+        geoserver_initial_password: "{{ lookup('ansible.builtin.ini', 'GEOSERVER_BOOTSTRAP_ADMIN_PASSWORD', type='properties', file=geoserver_admin_env_file) }}"
+        geoserver_admin_url: "{{ lookup('ansible.builtin.ini', 'GEOSERVER_REST_URL', type='properties', file=geoserver_admin_env_file) }}"
+      no_log: true
+
+    - name: Vérifier les paramètres de remplacement de l'administrateur
+      ansible.builtin.assert:
+        that:
+          - geoserver_desired_admin | trim | length > 0
+          - geoserver_desired_password | trim | length > 0
+          - geoserver_initial_admin | trim | length > 0
+          - geoserver_desired_admin != geoserver_initial_admin
+          - geoserver_admin_url is match('^https?://[^ ]+$')
+        fail_msg: Renseigner les accès et deux comptes distincts dans le fichier .envs-geoserver.
+      no_log: true
+
+    - name: Créer le nouvel administrateur puis supprimer le compte initial après validation
+      ansible.builtin.include_role:
+        name: geoserver
+        tasks_from: admin
+      vars:
+        geoserver_manage_admin: true
+        geoserver_rest_url: "{{ geoserver_admin_url }}"
+        geoserver_admin_username: "{{ geoserver_desired_admin }}"
+        geoserver_admin_password: "{{ geoserver_desired_password }}"
+        geoserver_bootstrap_admin_username: "{{ geoserver_initial_admin }}"
+        geoserver_bootstrap_admin_password: "{{ geoserver_initial_password }}"
+        geoserver_remove_bootstrap_admin: true
