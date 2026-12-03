@@ -59,16 +59,20 @@ accessible on the Docker network without publishing an SQL port on the host.
 cp docker/.envs-postgres.example docker/.envs-postgres
 ```
 
-Set both passwords in the copied file, which is ignored by Git:
+Configure the database, its owner administrator and both passwords in the copied
+file, which is ignored by Git:
 
 | Setting | Purpose |
 |---|---|
 | `POSTGRES_PASSWORD` | Password for the `postgres` cluster administrator. |
 | `GALAXY_PASSWORD` | Application account password; also use this value for `postgres_password` in the Vault. |
-| `POSTGRES_DB` in `docker/.env.docker` | Application database, `donneessig` by default. |
-| `POSTGRES_USER` in `docker/.env.docker` | Application account owning the database, `usersig` by default; distinct from `postgres`. |
+| `GALAXY_DATABASE` | Database created during deployment, `donneessig` by default. |
+| `GALAXY_USERNAME` | Database owner administrator, `usersig` by default; distinct from `postgres`. |
 
-The initialization script creates the application account without superuser
+If you previously set `POSTGRES_DB` and `POSTGRES_USER` in `.env.docker`, move
+their values to `GALAXY_DATABASE` and `GALAXY_USERNAME` in `.envs-postgres`.
+
+The initialization script creates the owner account without superuser
 privileges, its database and the PostGIS extension. It runs only on a fresh
 volume. Changing the variables does not update an existing database’s credentials.
 

@@ -21,6 +21,14 @@ Pour le profil `geoserver`, renseigner le répertoire ou volume des extensions s
 Ce guide décrit aussi le profil `postgres` pour créer une base PostgreSQL/PostGIS,
 ou le raccordement à une base existante, et la configuration du catalogue par REST.
 
+Pour le profil `postgres`, copier `docker/.envs-postgres.example` vers
+`docker/.envs-postgres`, puis renseigner `GALAXY_DATABASE` (nom de la base),
+`GALAXY_USERNAME` (administrateur propriétaire), `GALAXY_PASSWORD` et
+`POSTGRES_PASSWORD` (administrateur du cluster). Au premier déploiement sur un
+volume neuf, la base, son propriétaire et l’extension PostGIS sont créés
+automatiquement. Le propriétaire n’a pas les droits de superutilisateur.
+Les changements de ces variables ne modifient pas un volume déjà initialisé.
+
 Le profil `geoserver` active aussi la préparation des JAR `sec-oidc` et la
 configuration REST de Keycloak/OIDC. Avant le premier lancement, copier
 `.envs-geoserver-oidc.example` vers `.envs-geoserver-oidc` et y renseigner
@@ -71,6 +79,18 @@ L’URL `/` mène à `/mviewer/`. Les routes locales `/mviewerstudio/`, `/geoser
 et `/keycloak/` nécessitent leurs profils respectifs ; elles ne sont pas reliées
 automatiquement aux services existants. Pour retirer un service déjà lancé,
 l’arrêter explicitement : changer de profil ne l’arrête pas.
+
+## Vérifier l’initialisation PostgreSQL
+
+Avec Docker accessible et l’image `postgis/postgis:17-3.7` disponible localement,
+lancer depuis la racine du dépôt :
+
+```bash
+python3 -m unittest discover -s docker/tests -v
+```
+
+Les tests utilisent des conteneurs et volumes temporaires pour vérifier la
+création d’une base personnalisée, son propriétaire, PostGIS et le redémarrage.
 
 ## Guides
 

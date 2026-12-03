@@ -59,16 +59,20 @@ accessible sur le réseau Docker, sans publier de port SQL sur l’hôte.
 cp docker/.envs-postgres.example docker/.envs-postgres
 ```
 
-Renseigner les deux mots de passe dans le fichier copié, ignoré par Git :
+Configurer la base, son administrateur propriétaire et les deux mots de passe
+dans le fichier copié, ignoré par Git :
 
 | Paramètre | Usage |
 |---|---|
 | `POSTGRES_PASSWORD` | Mot de passe de l’administrateur du cluster `postgres`. |
 | `GALAXY_PASSWORD` | Mot de passe du compte applicatif ; utiliser aussi cette valeur pour `postgres_password` dans le Vault. |
-| `POSTGRES_DB` dans `docker/.env.docker` | Base applicative, `donneessig` par défaut. |
-| `POSTGRES_USER` dans `docker/.env.docker` | Compte applicatif propriétaire de la base, `usersig` par défaut ; distinct de `postgres`. |
+| `GALAXY_DATABASE` | Base créée au déploiement, `donneessig` par défaut. |
+| `GALAXY_USERNAME` | Administrateur propriétaire de la base, `usersig` par défaut ; distinct de `postgres`. |
 
-Le script d’initialisation crée le compte applicatif sans droits de superutilisateur,
+Si vous utilisiez `POSTGRES_DB` et `POSTGRES_USER` dans `.env.docker`, reporter
+leurs valeurs dans `GALAXY_DATABASE` et `GALAXY_USERNAME` dans `.envs-postgres`.
+
+Le script d’initialisation crée le compte propriétaire sans droits de superutilisateur,
 sa base et l’extension PostGIS. Il s’exécute uniquement sur un volume neuf.
 Modifier les variables ne change pas les accès d’une base déjà initialisée.
 
