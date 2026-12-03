@@ -8,11 +8,14 @@ next:
   link: /mviewer-galaxy/guides/ansible/environnement/
 ---
 
-Le playbook installe Mviewer, Studio avec Gunicorn, PostgreSQL/PostGIS, GeoServer avec Jetty et Java
-21, nginx et logrotate. Les applications sont exécutées comme services systemd.
+Ce guide accompagne l’installation native de Mviewer Galaxy sur un serveur avec
+systemd. Le playbook déploie Mviewer, Studio avec Gunicorn, PostgreSQL/PostGIS,
+GeoServer avec Jetty et Java 21, ainsi que nginx et logrotate. Les applications
+fonctionnent ensuite comme services systemd.
 
-Studio est accessible sans authentification par défaut. Pour contrôler les accès,
-activer OIDC avec un fournisseur d’identité externe en suivant les étapes ci-dessous.
+Par défaut, Studio est accessible sans authentification. Pour en contrôler
+l’accès, préparer un fournisseur d’identité externe, puis activer OIDC lors
+de la configuration décrite ci-dessous.
 
 ## Plan général des étapes d'installation
 
@@ -33,9 +36,9 @@ activer OIDC avec un fournisseur d’identité externe en suivant les étapes ci
 
 ## Dépendances et versions
 
-Les versions ci-dessous correspondent aux valeurs par défaut du dépôt. Les versions des paquets APT
-dépendent de la distribution et des dépôts configurés sur la cible. Le playbook ne les fixe pas à
-une version précise.
+Le tableau ci-dessous présente les versions et références utilisées par défaut.
+Pour les paquets APT, la version installée dépend de la distribution et des dépôts
+configurés sur la cible, car le playbook ne fixe pas de version précise.
 
 | Élément | Version ou référence par défaut | Installation et configuration |
 |---|---|---|
@@ -52,12 +55,10 @@ une version précise.
 | logrotate | Version des dépôts APT de la cible | Paquet `logrotate`, avec activation de `logrotate.timer` |
 | Outils et bibliothèques système | Versions des dépôts APT de la cible | `git`, `ca-certificates`, `unzip`, `libxml2-dev`, `libxslt1-dev` |
 
-Les autres dépendances Python de Studio suivent également son fichier `install/requirements.txt`.
-
-Une branche Git peut évoluer : utiliser un tag ou un SHA pour figer les sources.
-
-Ansible Core `2.16+` sur le poste de contrôle et systemd sur la cible sont des prérequis, plutôt que
-des composants installés par le playbook.
+Les dépendances Python de Studio suivent son fichier `install/requirements.txt`.
+Pour figer les sources Git, choisir un tag ou un SHA, car le contenu d’une branche
+peut évoluer. Ansible Core `2.16+` doit déjà être disponible sur le poste de
+contrôle, tout comme systemd sur la cible : le playbook ne les installe pas.
 
 Pour les paramètres détaillés, voir [Adapter à son
 environnement](/mviewer-galaxy/guides/ansible/environnement/). En cas d'erreur, consulter le
@@ -589,68 +590,11 @@ automatiquement ; utiliser une sauvegarde antérieure si nécessaire.
 
 ## Configurer HTTPS avec Let's Encrypt
 
-Cette étape est facultative et s'exécute automatiquement à la fin de
-`install.yml`, après le déploiement et le démarrage de nginx, lorsque
-`nginx_https_enabled: true`. Avec `false` (valeur par défaut), elle ne modifie rien.
-Définir les options ci-dessous avant de lancer l'installation complète : aucune
-commande HTTPS supplémentaire n'est alors nécessaire. Le playbook
-`playbooks/configure_https.yml` reste utilisable seul sur une installation existante.
-
-Le playbook vérifie la présence du site Galaxy puis installe via APT les paquets
-`certbot` et `python3-certbot-nginx` s'ils sont absents. Les paquets déjà installés
-sont conservés. Avec l'option à `false`, ces tâches ne sont pas exécutées.
-Faire pointer le DNS vers le serveur et
-rendre les ports 80 et 443 accessibles. Si un AAAA est publié, vérifier aussi
-l'accès IPv6. Dans `site.yml`, sur le poste de contrôle :
-
-```yaml
-nginx_https_enabled: true
-nginx_https_email: admin@example.org # À remplacer par votre adresse.
-galaxy_public_scheme: https
-nginx_http_port: 80
-```
-
-Le lancement activé accepte les conditions Let's Encrypt pour cette adresse.
-Pour relancer HTTPS seul après installation, depuis `ansible/` :
-
-```bash
-ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
-ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
-```
-
-Ajouter `-i` pour un inventaire personnalisé. Aucun secret applicatif n'est
-nécessaire ; charger le Vault si les mots de passe SSH/sudo s'y trouvent.
-La simulation prévoit l'installation des paquets sans les installer ni actualiser
-le cache APT. Elle n'émet aucun certificat et ne teste pas le renouvellement.
-
-Le playbook réutilise ou crée le certificat nommé par `nginx_server_name`.
-Définir `nginx_https_certificate_name` si le certificat porte un autre nom.
-Il configure nginx sur 443 en IPv4/IPv6, redirige HTTP vers HTTPS, active
-`certbot.timer` et un hook qui valide puis recharge nginx après renouvellement.
-Conserver `nginx_https_enabled: true` aux déploiements suivants pour conserver TLS.
-Avant l'émission du premier certificat, le rôle nginx reste en HTTP ;
-l'installation complète enchaîne ensuite avec la configuration HTTPS. Les
-exécutions limitées aux tags `postgres`, `geoserver`, `check` ou `nginx` ne
-lancent pas cette étape ; elle possède le tag `https`.
-
-Depuis le poste de contrôle :
-
-```bash
-curl -4 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
-# Si un AAAA existe :
-curl -6 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
-```
-
-Sur la cible :
-
-```bash
-sudo certbot renew --dry-run
-sudo systemctl status certbot.timer
-```
-
-Avec un terminateur TLS externe, laisser `nginx_https_enabled: false` et définir
-`galaxy_public_scheme: https`. Voir [les options et la désactivation de TLS local](/mviewer-galaxy/guides/ansible/environnement/#configurer-le-certificat-https)
-et [le dépannage HTTPS](/mviewer-galaxy/guides/ansible/depannage/#https-inaccessible-ou-certificat-invalide).
+Pour activer TLS pendant l’installation ou sur un site existant, suivre la section
+[Déploiement Ansible](/mviewer-galaxy/guides/commun/https/#déploiement-ansible)
+du guide commun **Reverse proxy et HTTPS**. Elle regroupe les prérequis DNS et
+réseau, les paramètres de `site.yml`, les commandes et les vérifications du
+certificat et de son renouvellement.
 
 ## Accéder aux applications
 
@@ -694,95 +638,10 @@ L’accueil et le catalogue sont déployés depuis les répertoires locaux `home
 
 ## CORS : accéder à GeoServer depuis une autre origine
 
-Une origine correspond au protocole, au nom d'hôte et au port. Dans le déploiement par défaut,
-Mviewer et GeoServer passent par le même nginx : une carte servie depuis
-`https://cartes.example.org/mviewer/` peut interroger `/geoserver/` sur cette même origine sans
-réglage CORS supplémentaire.
-
-| Application cliente | Service interrogé | CORS à configurer pour les requêtes JavaScript |
-|---|---|---|
-| `https://cartes.example.org/mviewer/` | `https://cartes.example.org/geoserver/` | Non, même origine |
-| `https://sig.example.org/` | `https://cartes.example.org/geoserver/` | Oui, nom d'hôte différent |
-| `http://localhost:4321/` | `http://localhost:8080/geoserver/` | Oui, port différent |
-
-Utiliser l'URL publique de GeoServer, plutôt que son adresse interne `127.0.0.1:8080`, dans les
-cartes. Pour un service hébergé ailleurs, c'est ce service distant qui doit autoriser l'origine de
-la carte.
-
-### Configurer GeoServer
-
-Le playbook ne configure pas automatiquement CORS. Dans l'administration GeoServer **3.0.2**
-installée par défaut, ouvrir **Security > CORS**, activer CORS. Renseigner les options utiles :
-
-| Option | Rôle | Exemple pour un client autorisé |
-|---|---|---|
-| Allowed Origin Patterns | Origines des applications clientes autorisées à lire les réponses | `https://sig.example.org`, sans chemin |
-| Allowed Methods | Méthodes HTTP autorisées pour les requêtes | `GET, HEAD, OPTIONS` ; ajouter `POST` si nécessaire |
-| Allowed Headers | En-têtes que le navigateur pourra envoyer | `Accept, Content-Type` ; ajouter `Authorization` si utilisé |
-| Supports Credentials | Autorise l'envoi de cookies ou d'identifiants par le navigateur | Désactivé pour les données publiques sans identifiants |
-| Max Age | Durée de mise en cache du résultat d'un preflight | `600` secondes |
-
-Enregistrer les paramètres CORS dans GeoServer. Redémarrer GeoServer, comme indiqué dans la
-[documentation
-GeoServer](https://docs.geoserver.org/stable/en/user/production/container/#enable-cors) :
-
-```bash
-sudo systemctl restart geoserver
-```
-
-Cette commande redémarre l’unité systemd `geoserver`.
-
-Pour des requêtes envoyant des cookies ou des identifiants, activer le support correspondant et
-autoriser des origines explicites : une réponse `Access-Control-Allow-Origin: *` est incompatible
-avec les requêtes utilisant des credentials. Voir [l'explication
-MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSNotSupportingCredentials).
-
-Le template nginx actuel relaie les réponses de GeoServer sans ajouter d'en-têtes CORS. Conserver
-cette gestion dans GeoServer : configurer en parallèle les mêmes en-têtes dans nginx peut produire
-des valeurs dupliquées, refusées par le navigateur. Voir [les erreurs
-CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors).
-
-### Vérifier la réponse et le preflight
-
-Tester avec l'origine réelle de l'application cliente :
-
-```bash
-curl -sS -D - -o /dev/null \
-  -H 'Origin: https://sig.example.org' \
-  'https://cartes.example.org/geoserver/donnessig/wms?service=WMS&request=GetCapabilities'
-```
-
-| Élément | Explication |
-|---|---|
-| `-H 'Origin: …'` | Simule l’origine de l’application cliente ; remplacer par son protocole, hôte et port réels. |
-| `/geoserver/donnessig/wms` | Service WMS du workspace `donnessig`, via l’URL publique du serveur. |
-| `service=WMS` | Sélectionne le protocole de service cartographique WMS. |
-| `request=GetCapabilities` | Demande les capacités et les métadonnées du service. |
-
-La réponse doit autoriser `https://sig.example.org` via l'en-tête `Access-Control-Allow-Origin`.
-Vérifier aussi une requête préalable `OPTIONS` pour un client qui envoie l'en-tête `Content-Type` :
-
-```bash
-curl -i -X OPTIONS \
-  -H 'Origin: https://sig.example.org' \
-  -H 'Access-Control-Request-Method: GET' \
-  -H 'Access-Control-Request-Headers: content-type' \
-  'https://cartes.example.org/geoserver/donnessig/wms'
-```
-
-| Élément | Explication |
-|---|---|
-| `-X OPTIONS` | Envoie la requête préalable utilisée pour vérifier les autorisations CORS. |
-| `Origin` | Origine réelle de l’application cliente à autoriser. |
-| `Access-Control-Request-Method: GET` | Indique que la requête réelle utilisera la méthode `GET`. |
-| `Access-Control-Request-Headers: content-type` | Indique que le client souhaite envoyer l’en-tête `Content-Type`. |
-
-Contrôler les en-têtes `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods` et
-`Access-Control-Allow-Headers`. Tester depuis le navigateur. `curl` n'applique pas les restrictions
-CORS du navigateur. Un statut HTTP 200 seul ne suffit pas.
-
-La lecture WMS/WFS publique n'exige pas d'autoriser les méthodes d'administration `PUT` ou `DELETE`.
-Les droits d'accès aux couches et à la base restent gérés séparément de CORS.
+Si les cartes et GeoServer utilisent des origines différentes, suivre le guide
+commun [CORS et accès à GeoServer](/mviewer-galaxy/guides/commun/cors/). Il présente
+les réglages de GeoServer, le redémarrage du service et les contrôles à effectuer
+dans le navigateur. Le playbook Ansible ne configure pas CORS automatiquement.
 
 <div class="ansible-section-anchor" id="install-operations"></div>
 

@@ -3,10 +3,10 @@ title: "Dépannage Ansible"
 description: "Diagnostiquer SSH, sudo, les services systemd, PostgreSQL et GeoServer dans le déploiement Ansible."
 ---
 
-Cette page concerne l'installation native réalisée avec les rôles Ansible.
-
-Exécuter les commandes Ansible depuis `ansible/` sur le poste de contrôle. Exécuter les contrôles
-des services, des journaux et de PostgreSQL sur le serveur cible.
+Pour diagnostiquer l’installation native, commencer par vérifier la cible et
+les prérequis, puis consulter les journaux du service concerné. Les commandes
+Ansible s’exécutent depuis `ansible/` sur le poste de contrôle ; les vérifications
+des services, des journaux et de PostgreSQL se font sur le serveur cible.
 
 Pour un déploiement Compose, consulter le [Dépannage Docker](/mviewer-galaxy/guides/depannage/).
 
@@ -208,7 +208,7 @@ sudo tail -n 80 /var/log/letsencrypt/letsencrypt.log
 L'étape HTTPS est désactivée par défaut. Avec `nginx_https_enabled: true`, elle
 s'exécute à la fin de l'installation complète. `configure_https.yml` permet
 aussi de la relancer seule sur une installation existante.
-Voir [son activation](/mviewer-galaxy/guides/installation-ansible/#configurer-https-avec-lets-encrypt).
+Voir [son activation](/mviewer-galaxy/guides/commun/https/#déploiement-ansible).
 
 ## URL HTTPS ou redirection OIDC incorrecte
 
@@ -224,7 +224,7 @@ ensuite les requêtes `OPTIONS` et les en-têtes de réponse. Vérifier égaleme
 statut HTTP et les éventuelles redirections : le message CORS peut masquer une
 erreur du service.
 
-Suivre la [section CORS de l'installation](/mviewer-galaxy/guides/installation-ansible/#install-cors).
+Suivre le [guide commun CORS et accès à GeoServer](/mviewer-galaxy/guides/commun/cors/).
 
 ## Rotation des journaux
 

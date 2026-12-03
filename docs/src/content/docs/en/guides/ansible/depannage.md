@@ -184,7 +184,7 @@ hostname and port. Then examine `OPTIONS` requests and response headers in the
 browser’s network tools. Also check the HTTP status and any redirects: the CORS
 message may be hiding a service error.
 
-Follow the [installation CORS section](/mviewer-galaxy/en/guides/installation-ansible/#install-cors).
+Follow the [shared CORS and GeoServer access guide](/mviewer-galaxy/en/guides/commun/cors/).
 
 ## Log rotation
 

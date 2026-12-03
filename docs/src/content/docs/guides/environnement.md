@@ -5,9 +5,9 @@ sidebar:
   order: 1
 ---
 
-Pour adapter le déploiement Docker, commencer par repérer le fichier qui porte
-chaque réglage. Les sections suivantes expliquent comment charger ces fichiers,
-puis vérifier la configuration de Studio.
+La configuration Docker se répartit entre les paramètres de Compose et ceux
+propres à chaque service. Le tableau ci-dessous permet de retrouver le fichier
+à modifier avant de vérifier son chargement et la connexion de Studio.
 
 | Fichier | Paramètres |
 |---|---|
@@ -61,9 +61,10 @@ Charger alors ce fichier aussi dans la commande. Depuis la racine du dépôt :
 docker compose --env-file docker/.env.docker --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
 ```
 
-Le premier fichier fournit l'UID/GID ; le second fournit le port. En cas de
-doublon, le dernier fichier indiqué est prioritaire. Le service `proxy` continue
-de charger `.envs-proxy` via son `env_file` pour ses variables internes.
+Dans cette commande, Compose lit l’UID/GID dans le premier fichier et le port
+dans le second. Si une variable figure dans les deux, la valeur du dernier fichier
+l’emporte. Le service `proxy` continue de charger `.envs-proxy` via son `env_file`
+pour recevoir ses propres variables.
 
 Si l'UID/GID par défaut `1000:1000` convient, le fichier du proxy suffit pour
 la commande :
@@ -100,9 +101,10 @@ et le chargement du fichier avant de lancer les services :
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml config --quiet
 ```
 
-Cette commande vérifie la configuration Compose. Les variables applicatives
-sont transmises aux conteneurs ; vérifier ensuite les valeurs requises et le
-parcours de connexion pour contrôler les échanges avec Keycloak.
+Une fois la configuration Compose validée, vérifier les valeurs requises dans
+l’application et tester le parcours de connexion pour contrôler les échanges
+avec Keycloak. La validation Compose porte sur la configuration des services,
+tandis que les variables applicatives sont transmises aux conteneurs.
 
 ## Variables complémentaires
 

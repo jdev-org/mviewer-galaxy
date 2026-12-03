@@ -65,4 +65,4 @@ Update Studio's values, then run the remote mode startup command again. The prof
 
 The browser must be able to reach the sign-in page. Studio must be able to reach the discovery, token and public key endpoints advertised by the realm. HTTPS certificates must be trusted by the container environment.
 
-See the [Reverse proxy and HTTPS guide](/mviewer-galaxy/en/guides/https/).
+See the [Reverse proxy and HTTPS guide](/mviewer-galaxy/en/guides/commun/https/).

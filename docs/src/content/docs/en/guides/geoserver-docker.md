@@ -330,3 +330,8 @@ images does not automatically migrate data.
 References: [GeoServer Docker](https://docs.geoserver.org/3.0.x/en/user/installation/docker/),
 [official image configuration](https://github.com/geoserver/docker#readme),
 [PostGIS image](https://github.com/postgis/docker-postgis).
+
+For maps hosted on another origin, follow the shared
+[CORS and GeoServer access guide](/mviewer-galaxy/en/guides/commun/cors/).
+See [Reverse proxy and HTTPS](/mviewer-galaxy/en/guides/commun/https/) to publish
+the site over HTTPS.

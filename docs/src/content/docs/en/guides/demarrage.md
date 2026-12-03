@@ -102,3 +102,7 @@ return a proxy error; use the existing services’ own URLs.
 | Keycloak administration | [Open the console](http://localhost/keycloak/admin/) | `keycloak` |
 
 These URLs use HTTP port `80`. For a different port, also update the public URLs and the allowed redirects in Keycloak.
+
+For a public HTTPS site or maps that query GeoServer from another origin, follow
+the shared [Reverse proxy and HTTPS](/mviewer-galaxy/en/guides/commun/https/)
+and [CORS and GeoServer access](/mviewer-galaxy/en/guides/commun/cors/) guides.

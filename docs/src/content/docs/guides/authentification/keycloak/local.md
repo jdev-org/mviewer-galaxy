@@ -5,9 +5,9 @@ sidebar:
   order: 2
 ---
 
-Ce guide permet de tester la connexion de Studio avec le realm `mviewer` fourni
-dans le dépôt. Commencer par renseigner les paramètres de Studio, puis démarrer
-les services et vérifier la connexion avec l’un des comptes de test.
+Le profil Docker `keycloak` fournit le realm `mviewer` pour tester la connexion
+de Studio. Après avoir renseigné les paramètres de Studio et du serveur Keycloak,
+démarrer les deux services et vérifier la connexion avec l’un des comptes de test.
 
 ## Configurer Studio
 
@@ -57,11 +57,10 @@ Une fois les deux fichiers renseignés, démarrer avec les profils `keycloak` et
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak --profile studio up -d --build
 ```
 
-Le profil sélectionne les services ; les valeurs Authlib restent celles définies
-dans le fichier d'environnement. Le realm importé est `mviewer`.
-Avec ces profils, Studio et le proxy attendent que la découverte OIDC du realm
-réponde en HTTP 200 avant de démarrer. Ce contrôle tient compte du temps
-d'initialisation et d'import du Keycloak local.
+Ces profils activent les services, qui utilisent les valeurs Authlib du fichier
+d’environnement. Keycloak importe le realm `mviewer`, puis Studio et le proxy
+attendent que sa découverte OIDC réponde en HTTP 200 avant de démarrer. Cette
+attente laisse à Keycloak le temps de s’initialiser et d’importer le realm.
 
 Lorsque les services sont prêts, ouvrir Studio et se connecter avec un compte du tableau :
 
@@ -71,9 +70,9 @@ Lorsque les services sont prêts, ouvrir Studio et se connecter avec un compte d
 | Test | `test` | `test` |
 | Administration | `admin` | `admin` |
 
-Le serveur fonctionne en mode développement ; ses données résident dans le
-conteneur. Sa recréation réimporte le realm et réinitialise les modifications
-faites dans la console.
+Le serveur fonctionne en mode développement et conserve ses données dans le
+conteneur. Recréer ce dernier réimporte le realm : les modifications effectuées
+dans la console sont alors réinitialisées.
 
 ## Client GeoServer
 

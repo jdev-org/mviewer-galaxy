@@ -2,8 +2,46 @@
 title: "Reverse proxy and HTTPS"
 description: "Expose the applications using their public domain name."
 sidebar:
-  order: 5
+  order: 1
 ---
+
+To publish the applications over HTTPS, choose the setup that matches your
+installation: Ansible can manage the certificate on the server, while Docker
+uses an external reverse proxy. In either case, public URLs must match the URLs
+used for OIDC callbacks.
+
+## Ansible deployment
+
+For a systemd installation, `install.yml` runs `playbooks/configure_https.yml`
+after nginx starts when `nginx_https_enabled: true`. With `false`, the default,
+it leaves HTTPS unchanged. The playbook can also run on an existing installation.
+
+Point the public DNS name to the server and make ports 80 and 443 reachable,
+including over IPv6 if you publish an AAAA record. Set these values in `site.yml`:
+
+```yaml
+nginx_https_enabled: true
+nginx_https_email: admin@example.org # Replace with your email address.
+galaxy_public_scheme: https
+nginx_http_port: 80
+```
+
+The full installation then configures HTTPS without a separate command. To run
+only the HTTPS configuration on an existing installation, from `ansible/`:
+
+```bash
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
+```
+
+The playbook checks that Galaxy is installed and installs Certbot and its nginx
+plugin through APT if needed. It configures the certificate, HTTP-to-HTTPS
+redirection and automatic renewal. Keep `nginx_https_enabled: true` for later
+deployments. With an external TLS terminator, leave it set to `false` and use
+`galaxy_public_scheme: https`.
+
+See the [HTTPS settings](/mviewer-galaxy/en/guides/ansible/environnement/)
+and [troubleshooting guide](/mviewer-galaxy/en/guides/ansible/depannage/).
 
 ## Docker deployment with an external reverse proxy
 
@@ -21,7 +59,7 @@ Then allow the same callback URL in the Keycloak client.
 
 Set the published port using `PROXY_HTTP_PORT`; Compose publishes it on the host interfaces. The nginx template resolves the local Keycloak hostname when receiving requests, allowing startup in either mode.
 
-## TLS certificates
+## TLS certificates for the external reverse proxy
 
 ### If you do not have certificates yet
 

@@ -97,7 +97,7 @@ docker/mviewerstudio/render_config.py
 docker/mviewerstudio/templates/config.json.template
 docker/nginx/templates/authlib-keycloak-optional.conf.template : Proxy vers les services optionnels résolus à la demande et accueil sur Mviewer.
 docs/.gitignore
-docs/README.md : Développement, traduction et conventions éditoriales des guides et tableaux de paramètres.
+docs/README.md : Développement, traduction, conventions éditoriales et organisation des guides de documentation.
 docs/astro.config.mjs : Configuration Astro et navigation du site documentaire.
 docs/examples/ansible-docker/Dockerfile
 docs/examples/ansible-docker/mviewerstudio/src/static/config.json
@@ -122,7 +122,8 @@ docs/src/content/docs/en/guides/demarrage.md : Version anglaise : guide de déma
 docs/src/content/docs/en/guides/depannage.md : Version anglaise : diagnostic des services Docker, de Studio et des retours de connexion Keycloak.
 docs/src/content/docs/en/guides/environnement.md : Version anglaise : guide des fichiers d’environnement Docker, du chargement Compose et des paramètres Studio.
 docs/src/content/docs/en/guides/exploitation.md : Version anglaise : guide des volumes partagés, des permissions et du cycle de vie des services Docker.
-docs/src/content/docs/en/guides/https.md : Version anglaise : guide du reverse proxy HTTPS, des en-têtes transmis et des certificats TLS.
+docs/src/content/docs/en/guides/commun/https.md : Version anglaise : configuration HTTPS commune à Docker et Ansible.
+docs/src/content/docs/en/guides/commun/cors.md : Version anglaise : configuration CORS de GeoServer commune à Docker et Ansible.
 docs/src/content/docs/en/guides/installation-ansible.md : Version anglaise : guide pas à pas de l’installation native, des paramètres, du Vault et des vérifications.
 docs/src/content/docs/en/index.mdx
 docs/src/content/docs/en/reference/cookies.md : Version anglaise : guide des cookies de session, de l’information des utilisateurs et des références existantes.
@@ -137,7 +138,8 @@ docs/src/content/docs/guides/demarrage.md : Guide de démarrage Docker, choix de
 docs/src/content/docs/guides/depannage.md : Diagnostic des services Docker, de Studio et des retours de connexion Keycloak.
 docs/src/content/docs/guides/environnement.md : Guide des fichiers d’environnement Docker, du chargement Compose et des paramètres Studio.
 docs/src/content/docs/guides/exploitation.md : Guide des volumes partagés, des permissions et du cycle de vie des services Docker.
-docs/src/content/docs/guides/https.md : Guide du reverse proxy HTTPS, des en-têtes transmis et des certificats TLS.
+docs/src/content/docs/guides/commun/https.md : Configuration HTTPS commune à Docker et Ansible, certificats TLS et reverse proxy.
+docs/src/content/docs/guides/commun/cors.md : Origines autorisées, configuration CORS de GeoServer et vérification des réponses pour Docker et Ansible.
 docs/src/content/docs/guides/installation-ansible.md : Guide pas à pas de l’installation native, des paramètres, du Vault et des vérifications.
 docs/src/content/docs/index.mdx
 docs/src/content/docs/reference/cookies.md : Guide des cookies de session, de l’information des utilisateurs et des références existantes.

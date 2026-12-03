@@ -7,15 +7,16 @@ sidebar:
 
 ## Préparer le dépôt
 
-Ce guide décrit le démarrage avec Docker. Pour une installation native avec
-systemd, PostgreSQL/PostGIS et GeoServer, suivre le guide
-[Installation](/mviewer-galaxy/guides/installation-ansible/).
+Ce guide accompagne le premier démarrage avec Docker, de la préparation des
+fichiers de configuration à l’ouverture des applications. Pour installer les
+services directement sur un serveur avec systemd, PostgreSQL/PostGIS et GeoServer,
+suivre le [guide Ansible](/mviewer-galaxy/guides/installation-ansible/).
 
 Avant de commencer, vérifier que Docker et le plugin Compose sont disponibles.
 Les dossiers `mviewer/` et `mviewerstudio/` fournissent les applications ; Studio
 est construit depuis `mviewerstudio/docker/Dockerfile`.
 
-Configurer les fichiers suivants :
+Préparer ensuite les fichiers de configuration en fonction des services à activer :
 
 | Fichier | Usage |
 |---|---|
@@ -27,8 +28,9 @@ Configurer les fichiers suivants :
 
 ## Choisir les profils
 
-Mviewer et nginx démarrent toujours. Les profils `keycloak`, `geoserver`,
-`postgres` et `studio` sont indépendants et cumulables.
+Mviewer et nginx constituent la base du déploiement et démarrent toujours.
+Les profils `keycloak`, `geoserver`, `postgres` et `studio` permettent d’y ajouter
+les services nécessaires ; ils sont indépendants et peuvent se combiner.
 
 | Installation | Profils |
 |---|---|
@@ -85,8 +87,8 @@ docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
 Il est aussi possible de définir `COMPOSE_PROFILES=keycloak,geoserver,postgres,studio`
 dans `docker/.env.docker`, puis de lancer la commande sans les options `--profile`.
 
-Changer de profils n’arrête pas les conteneurs déjà actifs. Arrêter explicitement
-les services que l’on ne souhaite plus héberger localement.
+Lors d’un changement de profils, les conteneurs déjà actifs continuent à fonctionner.
+Arrêter donc explicitement les services que l’on ne souhaite plus héberger localement.
 
 ## Ouvrir les applications
 
@@ -100,4 +102,8 @@ renvoient une erreur de proxy ; utiliser les URL propres aux services existants.
 | GeoServer | [Ouvrir GeoServer](http://localhost/geoserver/web/) | `geoserver` |
 | Administration Keycloak | [Ouvrir la console](http://localhost/keycloak/admin/) | `keycloak` |
 
-Ces URL correspondent au port HTTP `80`. Pour un autre port, adapter aussi les URL publiques et les redirections autorisées côté Keycloak.
+Ces URL correspondent au port HTTP `80`. Si le port change, adapter les URL
+publiques ainsi que les redirections autorisées dans Keycloak. Pour publier le
+site en HTTPS ou interroger GeoServer depuis une autre origine, poursuivre avec
+les guides communs [Reverse proxy et HTTPS](/mviewer-galaxy/guides/commun/https/)
+et [CORS et accès à GeoServer](/mviewer-galaxy/guides/commun/cors/).

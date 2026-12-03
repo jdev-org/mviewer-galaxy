@@ -18,13 +18,19 @@ Ouvrir `http://localhost:4321/mviewer-galaxy/` pour accéder à la page d’accu
 **Installer avec Ansible** à `/mviewer-galaxy/guides/installation-ansible/`.
 L'accueil présente aussi GeoServer. Le site dispose d'une navigation par rubriques,
 d'un thème clair/sombre et d'une recherche indexée lors du build.
-La navigation comporte quatre entrées à la racine : **Accueil**, **Guide**,
-**Guide Ansible** et **Référence**.
-Les rubriques **Guide** et **Guide Ansible** possèdent chacune leurs pages
-**Adapter à son environnement** et **Dépannage**, adaptées à leur déploiement.
-La rubrique **Installation** contient des liens vers les étapes du guide,
+La navigation distingue **Guide Docker** et **Guide Ansible**, avec, pour chacun,
+des pages **Adapter à son environnement** et **Dépannage** propres au déploiement.
+La rubrique **Installation** du guide Ansible donne accès aux étapes du parcours,
 avec des ancres communes aux versions française et anglaise.
-Les anciennes URL sous `reference/` redirigent vers les pages Docker du guide.
+
+Les sujets qui concernent les deux modes de déploiement se trouvent dans
+**Configuration commune** : **Reverse proxy et HTTPS** et **CORS et accès à GeoServer**.
+Chaque guide renvoie vers ces pages au moment où elles deviennent utiles.
+**Accueil** et **Référence** complètent la navigation. Les anciennes URL HTTPS
+redirigent vers la rubrique commune, tandis que les anciennes URL sous
+`reference/` continuent à rediriger vers les pages Docker correspondantes.
+Les ancres HTTPS et CORS du guide d’installation Ansible restent accessibles et
+renvoient vers les explications communes.
 
 ## Build et aperçu
 
@@ -49,7 +55,8 @@ sélectionner **Pages → Source → GitHub Actions**.
 ## Modifier les pages
 
 - `src/content/docs/index.mdx` : accueil.
-- `src/content/docs/guides/` : parcours de démarrage et exploitation.
+- `src/content/docs/guides/` : parcours de déploiement Docker et Ansible.
+- `src/content/docs/guides/commun/` : configuration HTTPS et CORS partagée entre les deux parcours ; les pages précisent les commandes propres à chaque déploiement.
 - `src/content/docs/guides/demarrage.md` : profils Docker cumulables, Mviewer toujours actif et Studio optionnel.
 - `src/content/docs/guides/geoserver-docker.md` : image officielle GeoServer, extensions montées depuis un dossier ou volume, profil PostgreSQL/PostGIS ou base existante et configuration REST.
 - `docker/.envs-geoserver-oidc.example` : paramètres du client Keycloak GeoServer et modèle du secret partagé à l’import du realm.

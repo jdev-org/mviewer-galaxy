@@ -7,7 +7,10 @@ sidebar:
 
 ## Préparer le client
 
-Dans le realm distant, configurer un client OpenID Connect pour Studio avec authentification du client et flux d'autorisation par code (Standard Flow). Reporter son identifiant et son secret dans la configuration ci-dessous.
+Pour connecter Studio à un Keycloak existant, créer dans le realm distant un
+client OpenID Connect avec authentification du client et flux d’autorisation
+par code (Standard Flow). Son identifiant et son secret serviront ensuite
+à configurer Studio dans le déploiement Docker.
 
 Prévoir les scopes et claims demandés par Studio. Le realm local fourni dans `resources/keycloak/mviewer-realm.json` peut servir de référence pour les mappers.
 
@@ -62,10 +65,17 @@ Si Keycloak fonctionne déjà localement, commencer par l’arrêter :
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak stop keycloak
 ```
 
-Modifier les valeurs de Studio puis relancer la commande de démarrage du mode distant. Le profil contrôle les services ; il ne change pas les URL Authlib et n'arrête pas un conteneur déjà actif.
+Une fois le service local arrêté, renseigner les valeurs du serveur distant
+dans la configuration de Studio, puis relancer la commande de démarrage.
+Ces modifications restent nécessaires lors d’un changement de profil, car
+celui-ci contrôle les services sans modifier les URL Authlib ni arrêter
+les conteneurs déjà actifs.
 
 ## Publier en HTTPS
 
-Le navigateur doit joindre la page de connexion. Studio doit joindre les endpoints de découverte, de jetons et de clés publiques annoncés par le realm. Les certificats HTTPS doivent être reconnus par l'environnement du conteneur.
+Pour que la connexion fonctionne en HTTPS, le navigateur doit pouvoir joindre
+la page de connexion et Studio doit accéder aux endpoints de découverte, de
+jetons et de clés publiques annoncés par le realm. Vérifier également que
+l’environnement du conteneur reconnaît les certificats du serveur.
 
-Voir le guide [Reverse proxy et HTTPS](/mviewer-galaxy/guides/https/).
+Voir le guide [Reverse proxy et HTTPS](/mviewer-galaxy/guides/commun/https/).

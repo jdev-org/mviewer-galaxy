@@ -5,6 +5,8 @@ export default defineConfig({
   site: 'https://jdev-org.github.io',
   base: '/mviewer-galaxy',
   redirects: {
+    '/guides/https/': '/mviewer-galaxy/guides/commun/https/',
+    '/en/guides/https/': '/mviewer-galaxy/en/guides/commun/https/',
     '/guides/keycloak-local/': '/mviewer-galaxy/guides/authentification/keycloak/local/',
     '/guides/keycloak-distant/': '/mviewer-galaxy/guides/authentification/keycloak/distant/',
     '/reference/environnement/': '/mviewer-galaxy/guides/environnement/',
@@ -27,8 +29,8 @@ export default defineConfig({
       sidebar: [
         { label: 'Accueil', translations: { en: 'Home' }, slug: '' },
         {
-          label: 'Guide',
-          translations: { en: 'Guide' },
+          label: 'Guide Docker',
+          translations: { en: 'Docker guide' },
           items: [
             { slug: 'guides/demarrage' },
             { slug: 'guides/environnement' },
@@ -46,7 +48,6 @@ export default defineConfig({
               ],
             },
             { slug: 'guides/exploitation' },
-            { slug: 'guides/https' },
             { slug: 'guides/depannage' },
           ],
         },
@@ -69,7 +70,6 @@ export default defineConfig({
                   ['secrets', 'Vault des applications', 'Application Vault'],
                   ['deployment', 'Vérifier et déployer', 'Check and deploy'],
                   ['applications', 'Accéder aux applications', 'Access the applications'],
-                  ['cors', 'CORS', 'CORS'],
                   ['operations', 'Données, journaux et services', 'Data, logs and services'],
                   ['updates', 'Mettre à jour Mviewer', 'Update Mviewer'],
                 ].map(([section, label, en]) => ({
@@ -87,6 +87,11 @@ export default defineConfig({
               items: [{ slug: 'guides/ansible/developpeur/tester-docker' }],
             },
           ],
+        },
+        {
+          label: 'Configuration commune',
+          translations: { en: 'Shared configuration' },
+          items: [{ slug: 'guides/commun/https' }, { slug: 'guides/commun/cors' }],
         },
         { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { directory: 'reference' } }] },
       ],

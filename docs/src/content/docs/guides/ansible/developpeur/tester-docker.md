@@ -3,9 +3,11 @@ title: "Tester dans un conteneur Docker"
 description: "Utiliser une cible Ubuntu avec systemd et SSH pour tester les rôles Ansible sans VM."
 ---
 
-Ce conteneur remplace une VM pour tester l'installation native avec Ansible : les rôles y installent PostgreSQL, GeoServer, Mviewer, Studio et nginx.
-
-Il partage le noyau de l'hôte ; il ne valide donc pas tous les comportements d'une VM ou d'un serveur physique.
+Ce guide propose une cible Docker pour tester l’installation native avec Ansible
+sans préparer de VM. Les rôles y installent PostgreSQL, GeoServer, Mviewer, Studio
+et nginx, comme sur une cible systemd. Le conteneur partage toutefois le noyau
+de l’hôte : ce test ne couvre donc pas tous les comportements d’une VM ou d’un
+serveur physique.
 
 ## Préparer le poste de contrôle
 

@@ -25,7 +25,9 @@ Le contrôle de disponibilité attend l'import du realm avant de démarrer Studi
 
 ## Invalid redirect uri
 
-Comparer l'URL rejetée dans les journaux Keycloak aux URL autorisées pour le client Studio. Vérifier protocole, nom d'hôte, port et chemin :
+Comparer l’URL rejetée dans les journaux Keycloak aux URL autorisées pour le
+client Studio : le protocole, le nom d’hôte, le port et le chemin doivent
+correspondre aux adresses utilisées par le navigateur.
 
 | Retour | URL locale autorisée |
 |---|---|
@@ -36,13 +38,19 @@ Adapter ces adresses au domaine public pour un déploiement distant. Nginx adapt
 
 ## Erreur 502 sur Studio
 
-Vérifier que Studio est démarré. Une erreur de permission sur `apps/store/register.json` empêche son démarrage. Aligner l'UID/GID du processus sur le propriétaire des dossiers partagés, puis recréer le service.
+Commencer par vérifier que Studio a démarré, puis consulter ses journaux. Si une
+erreur de permission concerne `apps/store/register.json`, aligner l’UID/GID du
+processus sur le propriétaire des dossiers partagés et recréer le service :
+Studio doit pouvoir accéder à ce fichier pour démarrer.
 
 Voir [Volumes et exploitation](/mviewer-galaxy/guides/exploitation/).
 
 ## Erreur 500 après une connexion réussie
 
-Lire la trace Python de Studio. Si elle indique `normalize() argument 2 must be str, not list`, le claim `organization` reçu ne correspond pas au format attendu par l'application. Contrôler les mappers du realm et le format des claims transmis à Studio.
+La trace Python de Studio permet d’identifier la cause de l’erreur. Si elle
+contient `normalize() argument 2 must be str, not list`, le claim `organization`
+reçu ne correspond pas au format attendu par l’application ; contrôler alors
+les mappers du realm et le format des claims transmis à Studio.
 
 ## Accès refusé après connexion
 

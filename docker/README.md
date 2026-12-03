@@ -123,6 +123,6 @@ la base et les erreurs d’accès.
 | Keycloak distant | [Guide](../docs/src/content/docs/guides/authentification/keycloak/distant.md) |
 | Adapter à son environnement | [Guide](../docs/src/content/docs/guides/environnement.md) |
 | Volumes et exploitation | [Guide](../docs/src/content/docs/guides/exploitation.md) |
-| Reverse proxy et HTTPS | [Guide](../docs/src/content/docs/guides/https.md) |
+| Reverse proxy et HTTPS | [Guide](../docs/src/content/docs/guides/commun/https.md) |
 | Dépannage | [Guide](../docs/src/content/docs/guides/depannage.md) |
 | Cookies et confidentialité | [Référence](../docs/src/content/docs/reference/cookies.md) |

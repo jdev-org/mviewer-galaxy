@@ -3,8 +3,10 @@ title: "Adapter à son environnement"
 description: "Personnaliser l'inventaire, les variables, PostgreSQL, GeoServer et les chemins du déploiement Ansible."
 ---
 
-Les commandes s'exécutent depuis `ansible/` pour charger `ansible.cfg` et ses modules locaux. Pour
-la procédure complète, voir [Installation](/mviewer-galaxy/guides/installation-ansible/).
+Pour personnaliser le déploiement, conserver les réglages propres au site dans
+`site.yml` et les secrets dans le Vault. Les commandes de cette page s’exécutent
+depuis `ansible/`, afin de charger `ansible.cfg` et ses modules locaux. Pour suivre
+la procédure de bout en bout, consulter le [guide d’installation](/mviewer-galaxy/guides/installation-ansible/).
 
 ## Choisir le bon fichier
 
@@ -75,11 +77,11 @@ galaxy_public_scheme: http
 | `geoserver_port` | Port interne de Jetty ; `8080` par défaut. |
 | `galaxy_public_scheme` | Schéma public `http` ou `https` transmis aux applications par nginx. |
 
-Nginx sert `/accueil/`, `/header/`, `/catalogue/`, `/mviewer/`, `/mviewerstudio/` et `/geoserver/`.
-Studio et GeoServer écoutent localement par défaut.
-
-Derrière un terminateur TLS, utiliser `galaxy_public_scheme: https`. Cette variable n'installe pas
-de certificat.
+Nginx sert `/accueil/`, `/header/`, `/catalogue/`, `/mviewer/`, `/mviewerstudio/`
+et `/geoserver/`, tandis que Studio et GeoServer écoutent localement par défaut.
+Derrière un terminateur TLS, définir `galaxy_public_scheme: https` pour transmettre
+le schéma public aux applications. La configuration du certificat reste une étape
+distincte, décrite dans le guide commun [Reverse proxy et HTTPS](/mviewer-galaxy/guides/commun/https/).
 
 ## Contrôler le port HTTP avant installation
 
@@ -162,7 +164,7 @@ sans supprimer les certificats ni arrêter leur renouvellement. Avec un
 terminateur TLS externe, laisser l'option à `false` et garder
 `galaxy_public_scheme: https`.
 
-Voir aussi [la procédure d'installation HTTPS](/mviewer-galaxy/guides/installation-ansible/#configurer-https-avec-lets-encrypt)
+Voir aussi [la procédure d'installation HTTPS](/mviewer-galaxy/guides/commun/https/#déploiement-ansible)
 et [le diagnostic HTTPS](/mviewer-galaxy/guides/ansible/depannage/#https-inaccessible-ou-certificat-invalide).
 
 ## Un Vault pour les secrets des applications

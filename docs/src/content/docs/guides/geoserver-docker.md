@@ -5,6 +5,11 @@ sidebar:
   order: 2
 ---
 
+Ce guide décrit la préparation de GeoServer avec Docker, puis sa connexion à
+PostGIS et Keycloak. La base de données peut fonctionner dans la même composition
+ou sur un serveur existant ; les sections suivantes précisent les réglages
+propres à chaque cas.
+
 ## Configurer l’image officielle et les extensions
 
 La composition utilise `docker.osgeo.org/geoserver:3.0.2`. Les extensions sont
@@ -26,17 +31,24 @@ GEOSERVER_EXTENSIONS_PATH=./geoserver/extensions
 | `GEOSERVER_HTTP_PORT` | Port REST publié sur `127.0.0.1`, accessible depuis le poste Docker. |
 | `GEOSERVER_EXTENSIONS_PATH` | Dossier des JAR, relatif à `docker/` ou absolu, ou volume nommé `geoserver_extensions`. |
 
-- Déposer les JAR des extensions et de leurs dépendances directement dans le dossier choisi, sans sous-dossier. Le dossier par défaut est `docker/geoserver/extensions/`.
+Déposer les JAR des extensions et de leurs dépendances directement dans le dossier
+choisi, sans sous-dossier ; le chemin par défaut est `docker/geoserver/extensions/`.
+Chaque extension doit correspondre exactement à la version de l’image. Pour
+retrouver la sélection native, consulter `ansible/group_vars/all/geoserver_extensions.yml` :
+le montage Docker charge les JAR effectivement présents dans le dossier. Pour
+utiliser la sortie WFS DXF sans WPS, écarter `gs-dxf-wps-*.jar`, comme dans la
+sélection Ansible.
 
-- Utiliser des extensions correspondant exactement à la version de l’image. Pour retrouver la sélection native, consulter `ansible/group_vars/all/geoserver_extensions.yml` ; le montage Docker charge les JAR effectivement présents dans le dossier.
+GeoServer lit ce montage en lecture seule avec `INSTALL_EXTENSIONS=false`.
+Avant son démarrage, le service de préparation écrit les JAR `sec-oidc` et leurs
+dépendances dans le dossier ; les autres extensions restent à fournir dans le
+montage. Pour utiliser un volume Docker, définir
+`GEOSERVER_EXTENSIONS_PATH=geoserver_extensions`, puis alimenter le volume déclaré
+par la composition avec les JAR souhaités.
 
-- Pour DXF sans WPS, conserver la sortie WFS et écarter `gs-dxf-wps-*.jar`, comme dans la sélection Ansible.
-
-- GeoServer lit le montage en lecture seule et `INSTALL_EXTENSIONS=false`. Le service de préparation écrit les JAR `sec-oidc` et leurs dépendances dans ce dossier avant le démarrage. Les autres extensions restent fournies par le montage.
-
-- Pour utiliser un volume Docker, définir `GEOSERVER_EXTENSIONS_PATH=geoserver_extensions` et alimenter le volume déclaré par la composition avec les JAR souhaités.
-
-- Pour des extensions nécessitant les outils natifs GDAL, choisir la variante officielle `-gdal` adaptée à la version de GeoServer ; les JAR seuls ne fournissent pas ces outils.
+Si une extension nécessite les outils natifs GDAL, choisir la variante officielle
+`-gdal` adaptée à la version de GeoServer, car les JAR seuls ne fournissent pas
+ces outils.
 
 Après ajout, remplacement ou retrait de JAR, recréer le conteneur pour repartir
 des bibliothèques de l’image et du contenu actuel du montage :
@@ -145,15 +157,20 @@ après pour inclure Mviewer Studio.
 
 ## Utiliser une base existante
 
-- Démarrer avec `--profile geoserver` et sans `--profile postgres` ; le conteneur PostgreSQL n’est alors pas requis.
+Pour raccorder GeoServer à une base existante, démarrer avec `--profile geoserver`
+et sans `--profile postgres`. Préparer une base PostgreSQL avec PostGIS et un
+compte disposant des droits nécessaires ; le conteneur PostgreSQL local n’est
+alors pas requis.
 
-- Préparer une base PostgreSQL avec PostGIS et un compte disposant des droits nécessaires.
+Dans le fichier de configuration du catalogue ci-dessous, renseigner
+`geoserver_postgres_host` avec l’adresse accessible **depuis le conteneur GeoServer**,
+puis adapter le port, la base et le compte. Si la base se trouve sur l’hôte Docker,
+utiliser `host.docker.internal`, car `127.0.0.1` désigne le conteneur GeoServer
+lui-même. Configurer également les interfaces PostgreSQL et `pg_hba.conf` pour
+autoriser le réseau Docker.
 
-- Dans le fichier de configuration du catalogue ci-dessous, renseigner `geoserver_postgres_host` avec l’adresse accessible **depuis le conteneur GeoServer**, puis adapter port, base et compte.
-
-- Pour une base sur l’hôte Docker, utiliser `host.docker.internal` ; `127.0.0.1` désigne le conteneur GeoServer lui-même. Configurer les interfaces PostgreSQL et `pg_hba.conf` pour autoriser le réseau Docker.
-
-- Pour passer d’un PostgreSQL Docker déjà démarré à une base externe, arrêter explicitement le service `postgres` ; retirer le profil ne l’arrête pas.
+Si le service `postgres` fonctionne déjà dans Docker, l’arrêter explicitement
+avant de passer à la base externe : retirer son profil ne l’arrête pas.
 
 ## Keycloak et OIDC par défaut
 
@@ -313,6 +330,10 @@ docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
 Cette commande suppose GeoServer et PostgreSQL déjà démarrés. Vérifier le résultat
 avec `docker compose --env-file docker/.env.docker -f docker/docker-compose.yml logs geoserver-postgis` ;
 une exécution réussie termine par `GeoServer PostGIS datastore configured and connection verified.`
+
+Pour autoriser des cartes hébergées sur une autre origine à interroger GeoServer,
+consulter le guide commun [CORS et accès à GeoServer](/mviewer-galaxy/guides/commun/cors/).
+La publication en HTTPS est décrite dans [Reverse proxy et HTTPS](/mviewer-galaxy/guides/commun/https/).
 
 ## Vérifier et conserver les données
 
