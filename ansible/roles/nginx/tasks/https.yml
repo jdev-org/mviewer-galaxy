@@ -22,11 +22,14 @@
     state: present
     update_cache: "{{ not ansible_check_mode }}"
     cache_valid_time: 3600
+  when: nginx_https_manage_certificate | bool
 
 - name: Valider nginx avant la demande du certificat
   ansible.builtin.command: /usr/sbin/nginx -t
   changed_when: false
-  when: not ansible_check_mode
+  when:
+    - not ansible_check_mode
+    - nginx_https_manage_certificate | bool
 
 - name: Obtenir ou conserver le certificat Let's Encrypt
   ansible.builtin.command:
@@ -45,7 +48,9 @@
       - --keep-until-expiring
   register: nginx_https_certbot
   changed_when: "'Certificate not yet due for renewal' not in (nginx_https_certbot.stdout ~ nginx_https_certbot.stderr)"
-  when: not ansible_check_mode
+  when:
+    - not ansible_check_mode
+    - nginx_https_manage_certificate | bool
 
 - name: Déployer le site avec son certificat
   ansible.builtin.import_tasks: site.yml
@@ -64,7 +69,9 @@
     owner: root
     group: root
     mode: '0755'
-  when: not ansible_check_mode
+  when:
+    - not ansible_check_mode
+    - nginx_https_manage_certificate | bool
 
 - name: Installer le rechargement nginx après renouvellement
   ansible.builtin.copy:
@@ -77,11 +84,15 @@
       set -eu
       /usr/sbin/nginx -t
       /usr/bin/systemctl reload nginx
-  when: not ansible_check_mode
+  when:
+    - not ansible_check_mode
+    - nginx_https_manage_certificate | bool
 
 - name: Activer le renouvellement automatique
   ansible.builtin.systemd_service:
     name: certbot.timer
     enabled: true
     state: started
-  when: not ansible_check_mode
+  when:
+    - not ansible_check_mode
+    - nginx_https_manage_certificate | bool

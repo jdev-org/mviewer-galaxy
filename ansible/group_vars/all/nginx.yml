@@ -6,3 +6,7 @@ nginx_http_port: 80
 nginx_https_enabled: false
 nginx_https_email: ""
 nginx_https_certificate_name: "{{ nginx_server_name }}"
+# false : utiliser les fichiers existants sans installer ni lancer Certbot.
+nginx_https_manage_certificate: true
+nginx_https_certificate_path: "/etc/letsencrypt/live/{{ nginx_https_certificate_name }}/fullchain.pem"
+nginx_https_private_key_path: "/etc/letsencrypt/live/{{ nginx_https_certificate_name }}/privkey.pem"

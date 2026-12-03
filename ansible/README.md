@@ -715,8 +715,11 @@ ne lancent pas l'émission du certificat.
 | Variable | Valeur par défaut | Utilité |
 |---|---|---|
 | `nginx_https_enabled` | `false` | `true` active le playbook et la gestion TLS locale par le template nginx. |
-| `nginx_https_email` | Chaîne vide | Adresse de contact Let's Encrypt, obligatoire à l'activation. |
+| `nginx_https_email` | Chaîne vide | Adresse de contact obligatoire si Certbot gère le certificat. |
 | `nginx_https_certificate_name` | `nginx_server_name` | Nom du certificat sous `/etc/letsencrypt/live/`. |
+| `nginx_https_manage_certificate` | `true` | `false` réutilise un certificat existant sans installer ni lancer Certbot, ni modifier le renouvellement. |
+| `nginx_https_certificate_path` | `/etc/letsencrypt/live/{{ nginx_https_certificate_name }}/fullchain.pem` | Chemin du certificat sur le serveur. |
+| `nginx_https_private_key_path` | `/etc/letsencrypt/live/{{ nginx_https_certificate_name }}/privkey.pem` | Chemin de la clé privée sur le serveur. |
 | `galaxy_public_scheme` | `http` | Doit valoir `https` pour ce playbook. |
 | `nginx_http_port` | `80` | Doit rester à `80` pour la validation HTTP. |
 
@@ -728,6 +731,21 @@ aucune vérification distante ni installation de paquet n'est effectuée.
 Le DNS doit pointer vers la cible et les ports 80/443 doivent être accessibles.
 Si un AAAA existe, l'IPv6 doit aussi joindre la cible. Le lancement activé accepte
 les conditions Let's Encrypt.
+
+Pour terminer TLS directement dans nginx avec un certificat déjà installé :
+
+```yaml
+nginx_https_enabled: true
+nginx_https_manage_certificate: false
+galaxy_public_scheme: https
+nginx_https_certificate_path: /etc/letsencrypt/live/cartes.example.org/fullchain.pem
+nginx_https_private_key_path: /etc/letsencrypt/live/cartes.example.org/privkey.pem
+```
+
+Adapter les deux chemins à la VM. Nginx écoute sur 443 et redirige HTTP vers HTTPS.
+Dans ce mode, aucune adresse de contact n'est requise. L'installation vérifie les
+fichiers avant de modifier le site et échoue s'ils sont absents. Le renouvellement
+reste géré par le mécanisme existant sur le serveur.
 
 Pour conserver un terminateur TLS externe, laisser `nginx_https_enabled: false`
 et définir uniquement `galaxy_public_scheme: https`.

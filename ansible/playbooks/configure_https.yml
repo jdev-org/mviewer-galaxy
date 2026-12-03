@@ -24,10 +24,10 @@
         that:
           - nginx_server_name is match('^[a-zA-Z0-9][a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$')
           - nginx_https_certificate_name is match('^[a-zA-Z0-9][a-zA-Z0-9_.-]*$')
-          - nginx_https_email is match('^[^ @]+@[^ @]+[.][^ @]+$')
+          - not (nginx_https_manage_certificate | bool) or nginx_https_email is match('^[^ @]+@[^ @]+[.][^ @]+$')
           - galaxy_public_scheme == 'https'
-          - nginx_http_port | int == 80
-        fail_msg: Renseigner le domaine, nginx_https_email et galaxy_public_scheme=https ; le challenge HTTP exige le port 80.
+          - not (nginx_https_manage_certificate | bool) or nginx_http_port | int == 80
+        fail_msg: Vérifier le domaine et galaxy_public_scheme=https ; avec Certbot, renseigner nginx_https_email et utiliser le port HTTP 80.
   tasks:
     - name: Configurer HTTPS sur le site existant
       ansible.builtin.include_role:
