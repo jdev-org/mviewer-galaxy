@@ -1,0 +1,45 @@
+---
+- name: Vérifier le port HTTP demandé pour Galaxy
+  ansible.builtin.assert:
+    that:
+      - nginx_http_port | int > 0
+      - nginx_http_port | int < 65536
+      - nginx_http_port | int != mviewerstudio_port | default(5007) | int
+      - nginx_http_port | int != geoserver_port | default(8080) | int
+    fail_msg: Modifier nginx_http_port dans le fichier site.yml chargé pour ce déploiement ; choisir un port valide distinct des ports internes Studio et GeoServer.
+
+# raw permet le contrôle avant l'installation de Python et de nginx.
+- name: Contrôler la disponibilité du port HTTP avant installation
+  ansible.builtin.raw: |
+    set -eu
+    galaxy_nginx_port={{ nginx_http_port | int }}
+    if ! command -v ss >/dev/null 2>&1; then
+      printf 'Commande ss absente : installer iproute2 sur la cible pour vérifier le port HTTP.\n' >&2
+      exit 1
+    fi
+    galaxy_nginx_listeners=$(ss -H -ltnp "sport = :$galaxy_nginx_port")
+    if [ -z "$galaxy_nginx_listeners" ]; then
+      printf 'Port HTTP %s disponible.\n' "$galaxy_nginx_port"
+      exit 0
+    fi
+    # Autoriser une relance sur le port déjà utilisé par notre site nginx.
+    if ! printf '%s\n' "$galaxy_nginx_listeners" | grep -v '"nginx"' >/dev/null; then
+      for galaxy_nginx_site in /etc/nginx/sites-enabled/mviewergalaxy /etc/nginx/sites-enabled/mviewer-galaxy; do
+        if [ -f "$galaxy_nginx_site" ] \
+          && grep -q '^# Géré par Ansible\.' "$galaxy_nginx_site" \
+          && grep -Eq "^[[:space:]]*listen[[:space:]]+(\\[::\\]:)?$galaxy_nginx_port([[:space:];])" "$galaxy_nginx_site"; then
+          printf 'Port HTTP %s déjà utilisé par le site Galaxy ; réutilisation.\n' "$galaxy_nginx_port"
+          exit 0
+        fi
+      done
+    fi
+    printf 'Port HTTP %s déjà utilisé. Modifier nginx_http_port dans le fichier site.yml chargé (exemple : 8081), puis relancer le déploiement. Aucun port alternatif n’est choisi automatiquement.\n' "$galaxy_nginx_port" >&2
+    printf '%s\n' "$galaxy_nginx_listeners" >&2
+    exit 1
+  register: nginx_http_port_check
+  changed_when: false
+  check_mode: false
+
+- name: Retenir le port HTTP contrôlé pour cette installation
+  ansible.builtin.set_fact:
+    nginx_http_port_checked: "{{ nginx_http_port | int }}"

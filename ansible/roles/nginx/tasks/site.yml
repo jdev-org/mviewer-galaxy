@@ -1,0 +1,33 @@
+---
+- name: Rechercher le certificat HTTPS existant
+  ansible.builtin.stat:
+    path: "/etc/letsencrypt/live/{{ nginx_https_certificate_name }}/fullchain.pem"
+  register: nginx_https_certificate
+  when: nginx_https_enabled | bool
+
+- name: Rechercher la clé privée HTTPS existante
+  ansible.builtin.stat:
+    path: "/etc/letsencrypt/live/{{ nginx_https_certificate_name }}/privkey.pem"
+  register: nginx_https_private_key
+  when: nginx_https_enabled | bool
+
+- name: Installer le site nginx
+  ansible.builtin.template:
+    src: galaxy.conf.j2
+    dest: /etc/nginx/sites-available/mviewergalaxy
+    owner: root
+    group: root
+    mode: '0644'
+    backup: true
+  notify: Validate and reload nginx
+
+- name: Activer le site nginx Galaxy
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/mviewergalaxy
+    dest: /etc/nginx/sites-enabled/mviewergalaxy
+    state: link
+    force: "{{ ansible_check_mode }}"
+  notify: Validate and reload nginx
+
+- name: Migrer l'ancien nom du site Galaxy
+  ansible.builtin.import_tasks: migrate_site.yml

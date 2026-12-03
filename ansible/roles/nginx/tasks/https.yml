@@ -1,0 +1,87 @@
+---
+- name: Vérifier la présence du site Galaxy
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - /etc/nginx/sites-enabled/mviewergalaxy
+    - /etc/nginx/sites-enabled/mviewer-galaxy
+  register: nginx_https_galaxy_sites
+
+- name: Exiger une installation Galaxy existante
+  ansible.builtin.assert:
+    that: nginx_https_galaxy_sites.results | selectattr('stat.exists') | list | length > 0
+    fail_msg: Le site /etc/nginx/sites-enabled/mviewergalaxy est absent. Exécuter playbooks/install.yml pour installer et activer le site avant une relance HTTPS seule.
+  # La première installation en simulation ne crée pas encore le site nginx.
+  when: not (ansible_check_mode and nginx_https_from_install | default(false) | bool)
+
+- name: Installer Certbot et son plugin nginx si nécessaire
+  ansible.builtin.apt:
+    name:
+      - certbot
+      - python3-certbot-nginx
+    state: present
+    update_cache: "{{ not ansible_check_mode }}"
+    cache_valid_time: 3600
+
+- name: Valider nginx avant la demande du certificat
+  ansible.builtin.command: /usr/sbin/nginx -t
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Obtenir ou conserver le certificat Let's Encrypt
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/certbot
+      - certonly
+      - --nginx
+      - --non-interactive
+      - --agree-tos
+      - --email
+      - "{{ nginx_https_email }}"
+      - --cert-name
+      - "{{ nginx_https_certificate_name }}"
+      - --domain
+      - "{{ nginx_server_name }}"
+      - --keep-until-expiring
+  register: nginx_https_certbot
+  changed_when: "'Certificate not yet due for renewal' not in (nginx_https_certbot.stdout ~ nginx_https_certbot.stderr)"
+  when: not ansible_check_mode
+
+- name: Déployer le site avec son certificat
+  ansible.builtin.import_tasks: site.yml
+
+- name: Exiger le certificat après émission
+  ansible.builtin.assert:
+    that:
+      - nginx_https_certificate.stat.exists
+      - nginx_https_private_key.stat.exists
+  when: not ansible_check_mode
+
+- name: Créer le répertoire des hooks de renouvellement
+  ansible.builtin.file:
+    path: /etc/letsencrypt/renewal-hooks/deploy
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  when: not ansible_check_mode
+
+- name: Installer le rechargement nginx après renouvellement
+  ansible.builtin.copy:
+    dest: /etc/letsencrypt/renewal-hooks/deploy/reload-nginx
+    owner: root
+    group: root
+    mode: '0755'
+    content: |
+      #!/bin/sh
+      set -eu
+      /usr/sbin/nginx -t
+      /usr/bin/systemctl reload nginx
+  when: not ansible_check_mode
+
+- name: Activer le renouvellement automatique
+  ansible.builtin.systemd_service:
+    name: certbot.timer
+    enabled: true
+    state: started
+  when: not ansible_check_mode

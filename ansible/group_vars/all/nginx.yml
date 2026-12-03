@@ -1,0 +1,8 @@
+---
+nginx_log_dir: "{{ galaxy_logs_dir }}/nginx"
+nginx_server_name: localhost
+nginx_http_port: 80
+# Gestion TLS locale facultative ; indépendante d'un terminateur TLS externe.
+nginx_https_enabled: false
+nginx_https_email: ""
+nginx_https_certificate_name: "{{ nginx_server_name }}"

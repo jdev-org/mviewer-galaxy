@@ -1,0 +1,90 @@
+---
+- name: Vérifier si le client PostgreSQL est installé
+  ansible.builtin.stat:
+    path: /usr/bin/psql
+  register: postgres_uninstall_client
+
+- name: Supprimer uniquement la base et le compte SQL Galaxy
+  galaxy_postgres_remove:
+    database: "{{ postgres_database }}"
+    username: "{{ postgres_username }}"
+    port: "{{ postgres_port }}"
+    socket_dir: "{{ postgres_socket_dir }}"
+  register: postgres_uninstall_result
+  when: postgres_uninstall_client.stat.exists
+
+# PostgreSQL reste installé : ses journaux doivent sortir des répertoires Galaxy
+# avant de supprimer ces derniers. Ne modifier que le lien créé par notre rôle.
+- name: Rechercher le lien des journaux du cluster conservé
+  ansible.builtin.stat:
+    path: "{{ postgres_uninstall_result.config_file | dirname }}/log"
+    follow: false
+  register: postgres_uninstall_log
+  when: postgres_uninstall_result.config_file is defined
+
+- name: Rétablir les journaux PostgreSQL hors de Galaxy
+  when:
+    - postgres_uninstall_log.stat.islnk | default(false)
+    - (postgres_uninstall_log.stat.lnk_source | default('')).startswith(postgres_log_dir ~ '/')
+  block:
+    - name: Vérifier le répertoire standard des journaux PostgreSQL
+      ansible.builtin.stat:
+        path: /var/log/postgresql
+      register: postgres_uninstall_standard_log_dir
+
+    - name: Préparer le répertoire standard des journaux PostgreSQL
+      ansible.builtin.file:
+        path: /var/log/postgresql
+        state: directory
+        owner: postgres
+        group: adm
+        mode: '0775'
+      when: not postgres_uninstall_standard_log_dir.stat.exists
+
+    - name: Préparer le fichier standard des journaux PostgreSQL
+      ansible.builtin.file:
+        path: "/var/log/postgresql/postgresql-{{ postgres_uninstall_result.version }}-{{ postgres_uninstall_result.cluster }}.log"
+        state: touch
+        owner: postgres
+        group: adm
+        mode: '0640'
+        modification_time: preserve
+        access_time: preserve
+
+    - name: Rétablir le lien des journaux du cluster conservé
+      ansible.builtin.file:
+        src: "/var/log/postgresql/postgresql-{{ postgres_uninstall_result.version }}-{{ postgres_uninstall_result.cluster }}.log"
+        dest: "{{ postgres_uninstall_result.config_file | dirname }}/log"
+        state: link
+        force: true
+        follow: false
+        owner: postgres
+        group: postgres
+      register: postgres_uninstall_log_link
+
+    - name: Rechercher l'ancienne rotation des journaux PostgreSQL
+      ansible.builtin.stat:
+        path: /etc/logrotate.d/postgresql-common
+      register: postgres_uninstall_rotation
+
+    - name: Lire uniquement la rotation PostgreSQL existante
+      ansible.builtin.slurp:
+        src: /etc/logrotate.d/postgresql-common
+      register: postgres_uninstall_rotation_content
+      when: postgres_uninstall_rotation.stat.isreg | default(false)
+
+    - name: Adapter l'ancienne rotation Galaxy au répertoire standard
+      ansible.builtin.replace:
+        path: /etc/logrotate.d/postgresql-common
+        regexp: '{{ postgres_log_dir | regex_escape }}'
+        replace: /var/log/postgresql
+      when:
+        - postgres_uninstall_rotation.stat.isreg | default(false)
+        - (postgres_uninstall_rotation_content.content | default('') | b64decode).startswith('# Géré par Ansible.')
+
+    - name: Redémarrer le cluster pour rouvrir ses journaux
+      ansible.builtin.command:
+        argv: [pg_ctlcluster, "{{ postgres_uninstall_result.version }}", "{{ postgres_uninstall_result.cluster }}", restart]
+      when:
+        - not ansible_check_mode
+        - postgres_uninstall_log_link.changed

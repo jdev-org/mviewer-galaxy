@@ -1,0 +1,7 @@
+*.vault.yml
+.env
+.env.*
+!.env.example
+__pycache__/
+artifacts/
+configuration/

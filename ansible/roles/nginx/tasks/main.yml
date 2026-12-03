@@ -1,0 +1,40 @@
+---
+- name: Contrôler le port HTTP si les prérequis ont été ignorés
+  ansible.builtin.import_tasks: check_port.yml
+  when: nginx_http_port_checked | default(-1) | int != nginx_http_port | int
+
+- name: Configurer les journaux et leur rotation pour nginx
+  ansible.builtin.include_role:
+    name: logging
+    apply:
+      tags: [nginx]
+  vars:
+    logging_application: nginx
+    logging_directory: "{{ nginx_log_dir }}"
+    logging_owner: root
+    logging_group: adm
+    logging_config_name: mviewergalaxy-nginx
+    logging_files: [access.log, error.log]
+
+- name: Déployer les sources de l'accueil, de l'en-tête et du catalogue
+  ansible.builtin.import_tasks: static.yml
+  when: galaxy_home_enabled | bool
+
+- name: Préparer la carte de repli de l'accueil
+  ansible.builtin.import_tasks: default_map.yml
+  when: galaxy_home_enabled | bool
+
+- name: Configurer le site HTTP ou HTTPS
+  ansible.builtin.import_tasks: site.yml
+
+- name: Valider la configuration avant le démarrage
+  ansible.builtin.command: /usr/sbin/nginx -t
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Activer et démarrer nginx
+  ansible.builtin.service:
+    name: nginx
+    enabled: true
+    state: started
+  when: not ansible_check_mode

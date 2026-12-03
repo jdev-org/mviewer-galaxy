@@ -5,10 +5,14 @@ OIDC gérée par Authlib et Keycloak.
 
 ## Organisation
 
+- `home/` : page d’accueil et ressources spécifiques.
+- `header/` : en-tête et thème partagés.
+- `catalogue/` : catalogue des cartes et favoris.
 - `mviewer/` : sous-module Mviewer.
 - `mviewerstudio/` : sous-module Mviewer Studio, utilisé pour construire l'image Docker.
 - [docs/](docs/README.md) : site de documentation Astro Starlight.
 - [docker/](docker/README.md) : accès rapide à la composition et aux guides.
+- [ansible/](ansible/README.md) : installation native Debian/Ubuntu avec nginx et systemd.
 - `resources/keycloak/mviewer-realm.json` : realm de test importé par le Keycloak local.
 - `resources/mviewer/` : dossiers partagés entre Studio, Mviewer et nginx.
 
@@ -35,6 +39,17 @@ docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --prof
 
 Le profil `keycloak` ajoute le serveur local. Les URL et identifiants Authlib
 se configurent dans `docker/envs/.envs-mviewerstudio` pour le mode choisi.
+
+## Installation native avec Ansible
+
+Le [guide Ansible](ansible/README.md) décrit l’installation de PostgreSQL/PostGIS,
+GeoServer, Mviewer, Studio et nginx avec systemd.
+
+Les variables se trouvent dans `ansible/group_vars/all/` : `common.yml` pour les
+paramètres partagés et un fichier par application. Les adaptations du site se
+chargent avec `-e @site.yml`. Les secrets sont regroupés dans un Vault, préparé
+à partir de `ansible/secrets.example.yml`, chiffré puis chargé avec
+`-e @secrets.vault.yml --ask-vault-pass` depuis `ansible/`.
 
 ## Accès
 

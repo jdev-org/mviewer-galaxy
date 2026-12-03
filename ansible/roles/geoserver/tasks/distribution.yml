@@ -1,0 +1,44 @@
+---
+- name: Détecter la distribution GeoServer déjà installée
+  ansible.builtin.stat:
+    path: "{{ geoserver_install_dir }}/start.jar"
+  register: geoserver_existing_distribution
+
+- name: Retenir une éventuelle archive explicitement fournie
+  ansible.builtin.set_fact:
+    geoserver_distribution_archive: "{{ geoserver_local_archive }}"
+
+- name: Préparer automatiquement la distribution de la première installation
+  when:
+    - not ansible_check_mode
+    - not geoserver_existing_distribution.stat.exists
+    - geoserver_prepare_archive | bool
+    - geoserver_local_archive | length == 0
+  block:
+    - name: Isoler les fichiers de préparation de chaque cible sur le contrôleur
+      ansible.builtin.set_fact:
+        geoserver_auto_bundle_directory: "{{ geoserver_bundle_dir }}/{{ inventory_hostname | hash('sha256') }}"
+
+    - name: Préparer GeoServer et ses extensions sur le poste de contrôle
+      ansible.builtin.include_role:
+        name: geoserver_extensions
+        tasks_from: prepare
+        apply:
+          delegate_to: localhost
+          become: false
+          tags: [geoserver]
+      vars:
+        geoserver_bundle_cache_dir: "{{ geoserver_auto_bundle_directory }}/cache"
+        geoserver_bundle_archive: "{{ geoserver_auto_bundle_directory }}/geoserver-{{ geoserver_version }}-bundle.zip"
+
+    - name: Utiliser l'archive automatiquement préparée
+      ansible.builtin.set_fact:
+        geoserver_distribution_archive: "{{ geoserver_prepared_bundle.archive }}"
+
+- name: Vérifier l'archive préparée sur le poste de contrôle
+  ansible.builtin.include_role:
+    name: geoserver_extensions
+    tasks_from: inspect_bundle
+    apply:
+      tags: [geoserver]
+  when: geoserver_distribution_archive | length > 0
