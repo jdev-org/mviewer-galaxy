@@ -104,6 +104,64 @@ class PostgresDeploymentTests(unittest.TestCase):
         container = self.deploy()
         self.verify_owner(container, 'donneessig', 'usersig')
 
+    def remote_connection(self, container):
+        address = docker('inspect', '-f', '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}', container)
+        return docker(
+            'run', '--rm', '-e', 'PGPASSWORD=owner-test',
+            '--entrypoint', 'psql', 'postgis/postgis:17-3.7',
+            '-h', address, '-U', 'usersig', '-d', 'donneessig', '-At', '-c', 'SELECT 1',
+        )
+
+    def test_network_variables_apply_to_existing_volume(self):
+        first = self.deploy()
+        self.assertEqual(self.remote_connection(first), '1')
+        volume = docker('inspect', '-f', '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql/data"}}{{.Name}}{{end}}{{end}}', first)
+        docker('stop', first)
+        second = self.deploy(allowed_clients='192.0.2.10,2001:db8::/64', volume=volume)
+        self.verify_owner(second, 'donneessig', 'usersig')
+        rules = docker(
+            'exec', '--user', 'postgres', second, 'psql', '-U', 'postgres', '-At', '-c',
+            "SELECT count(*) FROM pg_hba_file_rules WHERE error IS NOT NULL; "
+            "SELECT address FROM pg_hba_file_rules WHERE auth_method = 'scram-sha-256';",
+        ).splitlines()
+        self.assertEqual(rules[0], '0')
+        self.assertIn('192.0.2.10', rules)
+        self.assertIn('2001:db8::', rules)
+        with self.assertRaises(subprocess.CalledProcessError) as error:
+            self.remote_connection(second)
+        self.assertIn('pg_hba.conf rejects connection', error.exception.stderr)
+
+    def test_listen_addresses_and_empty_client_list(self):
+        container = self.deploy(allowed_clients='', listen_addresses='127.0.0.1,::1')
+        self.verify_owner(container, 'donneessig', 'usersig')
+        settings = docker(
+            'exec', '--user', 'postgres', container, 'psql', '-U', 'postgres', '-At', '-c',
+            'SHOW listen_addresses; SHOW config_file; SHOW hba_file;',
+        ).splitlines()
+        self.assertEqual(settings, [
+            '127.0.0.1,::1', '/etc/galaxy-postgres/postgresql.conf',
+            '/etc/galaxy-postgres/pg_hba.conf',
+        ])
+        with self.assertRaises(subprocess.CalledProcessError) as error:
+            self.remote_connection(container)
+        self.assertIn('Connection refused', error.exception.stderr)
+
+    def test_invalid_network_variable_is_rejected(self):
+        for variable, value in (
+            ('POSTGRES_ALLOWED_CLIENTS', '192.0.2.10 trust'),
+            ('POSTGRES_LISTEN_ADDRESSES', "localhost'"),
+            ('POSTGRES_ALLOWED_CLIENTS', '127.0.0.1\nhost all all all trust'),
+        ):
+            with self.subTest(variable=variable, value=value):
+                with self.assertRaises(subprocess.CalledProcessError) as error:
+                    docker(
+                        'run', '--rm', '-e', f'{variable}={value}',
+                        '-v', f'{DOCKER_DIR / "postgres/configure-network.sh"}:/opt/galaxy/configure-network.sh:ro',
+                        '--entrypoint', 'bash', 'postgis/postgis:17-3.7',
+                        '/opt/galaxy/configure-network.sh', 'postgres',
+                    )
+                self.assertRegex(error.exception.stderr, 'Invalid POSTGRES_|must contain a single line')
+
 
 if __name__ == '__main__':
     unittest.main()
