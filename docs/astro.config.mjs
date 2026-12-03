@@ -32,6 +32,7 @@ export default defineConfig({
           items: [
             { slug: 'guides/demarrage' },
             { slug: 'guides/environnement' },
+            { slug: 'guides/geoserver-docker' },
             {
               label: 'Authentification',
               translations: { en: 'Authentication' },

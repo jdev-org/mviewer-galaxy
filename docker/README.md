@@ -1,4 +1,4 @@
-# Docker : Mviewer et Mviewer Studio
+# Docker : Mviewer, Mviewer Studio et GeoServer
 
 La documentation détaillée se trouve dans le [site Astro Starlight](../docs/README.md).
 Pour la consulter en local, depuis la racine du dépôt :
@@ -14,29 +14,62 @@ Ouvrir `http://localhost:4321`.
 ## Démarrer la stack
 
 Ces commandes s'exécutent depuis la racine du dépôt après configuration de
-`docker/.env.docker` et des fichiers de `docker/envs/`.
+`docker/.env.docker` et des fichiers `.envs-*` à la racine de `docker/`.
 
-Avec Keycloak local :
+Pour le profil `geoserver`, renseigner le répertoire ou volume des extensions selon le
+[guide GeoServer et PostGIS](../docs/src/content/docs/guides/geoserver-docker.md).
+Ce guide décrit aussi le profil `postgres` pour créer une base PostgreSQL/PostGIS,
+ou le raccordement à une base existante, et la configuration du catalogue par REST.
+
+Le remplacement du compte GeoServer `admin` est une tâche dédiée : renseigner
+`docker/.envs-geoserver` à partir du modèle voisin, puis lancer depuis `ansible/`
+`ansible-playbook playbooks/geoserver_admin.yml`. Le nouveau compte est créé et
+ses accès sont validés avant la suppression de l’ancien.
+
+Mviewer et nginx démarrent toujours. Les autres services sont activés par des
+profils indépendants et cumulables :
+
+| Installation souhaitée | Profils |
+|---|---|
+| Keycloak + GeoServer + PostgreSQL/PostGIS locaux | `keycloak,geoserver,postgres` |
+| GeoServer + PostgreSQL/PostGIS locaux, Keycloak existant | `geoserver,postgres` |
+| Keycloak local, GeoServer et PostgreSQL existants | `keycloak` |
+| Tous les services complémentaires existants | Aucun |
+| Ajouter Mviewer Studio à l’un des cas ci-dessus | Ajouter `studio` |
+
+Exemple avec les trois services locaux :
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak --profile geoserver --profile postgres up -d
 ```
 
-Avec Keycloak distant :
+Avec GeoServer et PostgreSQL locaux, Keycloak existant et Studio activé :
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile geoserver --profile postgres --profile studio up -d --build
 ```
+
+Les mêmes listes peuvent être définies par `COMPOSE_PROFILES` dans
+`docker/.env.docker`. Configurer Authlib dans `.envs-mviewerstudio` uniquement
+si Studio est activé. Les services existants conservent leurs propres URL et
+accès : issuer Keycloak dans Authlib, URL GeoServer dans les cartes et Studio,
+connexion PostgreSQL dans le catalogue GeoServer.
+
+L’URL `/` mène à `/mviewer/`. Les routes locales `/mviewerstudio/`, `/geoserver/`
+et `/keycloak/` nécessitent leurs profils respectifs ; elles ne sont pas reliées
+automatiquement aux services existants. Pour retirer un service déjà lancé,
+l’arrêter explicitement : changer de profil ne l’arrête pas.
 
 ## Guides
 
 | Sujet | Source Markdown |
 |---|---|
 | Démarrage | [Guide](../docs/src/content/docs/guides/demarrage.md) |
+| GeoServer et PostGIS | [Guide](../docs/src/content/docs/guides/geoserver-docker.md) |
 | Keycloak local | [Guide](../docs/src/content/docs/guides/authentification/keycloak/local.md) |
 | Keycloak distant | [Guide](../docs/src/content/docs/guides/authentification/keycloak/distant.md) |
-| Adapter à son environnement | [Référence](../docs/src/content/docs/reference/environnement.md) |
+| Adapter à son environnement | [Guide](../docs/src/content/docs/guides/environnement.md) |
 | Volumes et exploitation | [Guide](../docs/src/content/docs/guides/exploitation.md) |
 | Reverse proxy et HTTPS | [Guide](../docs/src/content/docs/guides/https.md) |
-| Dépannage | [Référence](../docs/src/content/docs/reference/depannage.md) |
+| Dépannage | [Guide](../docs/src/content/docs/guides/depannage.md) |
 | Cookies et confidentialité | [Référence](../docs/src/content/docs/reference/cookies.md) |

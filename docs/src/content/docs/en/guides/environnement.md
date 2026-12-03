@@ -10,9 +10,9 @@ You can adapt the installation to your environment using the variables in these 
 | File | Settings |
 |---|---|
 | `docker/.env.docker` | `PROXY_HTTP_PORT`, `MVIEWERSTUDIO_UID`, `MVIEWERSTUDIO_GID` |
-| `docker/envs/.envs-proxy` | `NGINX_HOST`, `MVIEWERSTUDIO_URL_PATH_PREFIX` |
-| `docker/envs/.envs-mviewerstudio` | Authlib, session, organization and application paths |
-| `docker/envs/.envs-keycloak` | Local server `KC_*` variables |
+| `docker/.envs-proxy` | `NGINX_HOST`, `MVIEWERSTUDIO_URL_PATH_PREFIX` |
+| `docker/.envs-mviewerstudio` | Authlib, session, organization and application paths |
+| `docker/.envs-keycloak` | Local server `KC_*` variables |
 
 Keep the same `MVIEWERSTUDIO_URL_PATH_PREFIX` in the proxy and Studio files.
 
@@ -22,7 +22,7 @@ The `env_file` setting in a service provides variables to the **container**. For
 
 ```yaml
 env_file:
-  - ./envs/.envs-proxy
+  - ./.envs-proxy
 ```
 
 The `--env-file` option provides variables to **Docker Compose**, which uses them to replace `${…}` expressions before creating containers. For example:
@@ -38,7 +38,7 @@ Compose defaults are `80` for the port and `1000:1000` for Studio's UID/GID. Var
 
 ### Put the port in the proxy file
 
-To group the port with the nginx settings, move `PROXY_HTTP_PORT` from `docker/.env.docker` to `docker/envs/.envs-proxy`:
+To group the port with the nginx settings, move `PROXY_HTTP_PORT` from `docker/.env.docker` to `docker/.envs-proxy`:
 
 ```bash
 PROXY_HTTP_PORT=80
@@ -49,7 +49,7 @@ MVIEWERSTUDIO_URL_PATH_PREFIX=mviewerstudio
 Then load this file in the command as well. From the repository root:
 
 ```bash
-docker compose --env-file docker/.env.docker --env-file docker/envs/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
 ```
 
 The first file provides the UID/GID; the second provides the port. When a variable appears in both, the last file specified takes precedence. The `proxy` service continues to load `.envs-proxy` through its `env_file` for its internal variables.
@@ -57,13 +57,13 @@ The first file provides the UID/GID; the second provides the port. When a variab
 If the default UID/GID `1000:1000` suits your setup, the proxy file is enough for the command:
 
 ```bash
-docker compose --env-file docker/envs/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
 ```
 
 From `docker/`, the same command becomes:
 
 ```bash
-docker compose --env-file envs/.envs-proxy --profile keycloak up -d --build
+docker compose --env-file .envs-proxy --profile keycloak up -d --build
 ```
 
 To use remote Keycloak, run the chosen command without `--profile keycloak`, after configuring Studio for that server.
@@ -79,7 +79,7 @@ These three variables must be set and non-empty in both modes:
 | `MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET` | OIDC client secret |
 | `SECRET_KEY` | Studio session key |
 
-Enter these values in `docker/envs/.envs-mviewerstudio`. Check the Compose syntax and file loading before starting services:
+Enter these values in `docker/.envs-mviewerstudio`. Check the Compose syntax and file loading before starting services:
 
 ```bash
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml config --quiet

@@ -13,7 +13,7 @@ Provide the scopes and claims requested by Studio. The local realm supplied in `
 
 ## Configure Studio
 
-In `docker/envs/.envs-mviewerstudio`, enter the remote server values:
+In `docker/.envs-mviewerstudio`, enter the remote server values:
 
 ```bash
 MVIEWERSTUDIO_AUTHLIB_ISSUER=https://sso.example.org/realms/mviewer
@@ -33,7 +33,7 @@ Claims must match the access control configured by `MVIEWERSTUDIO_AUTHLIB_ALLOWE
 Start:
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile studio up -d --build
 ```
 
 ## Switch from the local server to the remote server

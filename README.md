@@ -18,27 +18,33 @@ OIDC gérée par Authlib et Keycloak.
 
 ## Démarrage
 
-Configurer `docker/.env.docker` et les fichiers de `docker/envs/` selon le
+Configurer `docker/.env.docker` et les fichiers `.envs-*` à la racine de `docker/` selon le
 [guide Docker](docker/README.md).
+Mviewer et nginx démarrent toujours. Les profils `keycloak`, `geoserver`,
+`postgres` et `studio` activent les services locaux correspondants.
+Les [combinaisons de profils](docker/README.md#démarrer-la-stack) couvrent les
+services locaux ou existants ; Studio peut être ajouté à chaque combinaison.
 Le guide explique la différence entre `env_file` (variables des conteneurs)
 et `--env-file` (paramètres Compose), ainsi que le chargement de `.envs-proxy`
 pour configurer le port publié.
 Toutes les commandes ci-dessous s'exécutent depuis la racine du dépôt.
 
-Avec un Keycloak externe :
+Avec les services complémentaires existants, démarrer Mviewer et nginx :
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml up -d
 ```
 
-Avec le Keycloak local de test :
+Avec Keycloak, GeoServer et PostgreSQL/PostGIS locaux :
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak --profile geoserver --profile postgres up -d
 ```
 
-Le profil `keycloak` ajoute le serveur local. Les URL et identifiants Authlib
-se configurent dans `docker/envs/.envs-mviewerstudio` pour le mode choisi.
+Pour ajouter Studio, ajouter `--profile studio` avant `up` et `--build` après.
+Configurer alors les URL et identifiants Authlib dans `docker/.envs-mviewerstudio`.
+Pour GeoServer et PostgreSQL locaux, préparer les extensions et les mots de passe
+selon le [guide GeoServer et PostGIS](docs/src/content/docs/guides/geoserver-docker.md).
 
 ## Installation native avec Ansible
 
@@ -53,8 +59,9 @@ chargent avec `-e @site.yml`. Les secrets sont regroupés dans un Vault, prépar
 
 ## Accès
 
-- [Mviewer Studio](http://localhost/mviewerstudio/)
+- [Mviewer Studio](http://localhost/mviewerstudio/) avec le profil `studio`.
 - [Mviewer](http://localhost/mviewer/)
+- [GeoServer](http://localhost/geoserver/web/) avec le profil `geoserver`.
 - [Administration Keycloak locale](http://localhost/keycloak/admin/) avec le profil `keycloak`.
 
 Studio utilise le callback `/mviewerstudio/auth/callback`.

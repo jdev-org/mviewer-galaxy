@@ -18,40 +18,74 @@ Configure the following files:
 | File | Purpose |
 |---|---|
 | `docker/.env.docker` | Published port and UID/GID |
-| `docker/envs/.envs-proxy` | nginx server name and Studio prefix |
-| `docker/envs/.envs-mviewerstudio` | Authlib, session and application paths |
-| `docker/envs/.envs-keycloak` | Local Keycloak server |
+| `docker/.envs-proxy` | nginx server name and Studio prefix |
+| `docker/.envs-mviewerstudio` | Authlib, session and application paths |
+| `docker/.envs-keycloak` | Local Keycloak server |
 
-## Choose your Keycloak server
+## Choose the profiles
 
-Choose the [local server](/mviewer-galaxy/en/guides/authentification/keycloak/local/) or the [remote server](/mviewer-galaxy/en/guides/authentification/keycloak/distant/) before starting.
+Mviewer and nginx always start. The `keycloak`, `geoserver`, `postgres` and
+`studio` profiles are independent and can be combined.
 
-## Check the configuration
+| Deployment | Profiles |
+|---|---|
+| Local Keycloak, GeoServer and PostgreSQL/PostGIS | `keycloak,geoserver,postgres` |
+| Local GeoServer and PostgreSQL/PostGIS, existing Keycloak | `geoserver,postgres` |
+| Local Keycloak, existing GeoServer and PostgreSQL | `keycloak` |
+| Existing Keycloak, GeoServer and PostgreSQL | None |
+| Add Mviewer Studio to any deployment | Add `studio` |
+
+- For local GeoServer, follow the [GeoServer and PostGIS guide](/mviewer-galaxy/en/guides/geoserver-docker/) to configure the extension mount and database credentials.
+
+- If Studio is enabled, configure Authlib for [local Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/local/) or [existing Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/distant/).
+
+- Existing services keep their own URLs: set the Keycloak issuer in Authlib, GeoServer service URLs in maps and Studio, and database access in the GeoServer catalogue.
+
+## Start the services
+
+With local Keycloak, GeoServer and PostgreSQL/PostGIS:
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml config --quiet
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile keycloak --profile geoserver --profile postgres up -d
 ```
 
-This command checks the Compose configuration and the loaded files. Signing in through the browser then lets you check credentials and OIDC exchanges.
-
-## Start with local Keycloak
+With local GeoServer and PostgreSQL/PostGIS and existing Keycloak:
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile geoserver --profile postgres up -d
 ```
 
-Studio and the proxy wait for the local realm's OIDC discovery endpoint to return HTTP 200.
-
-## Start with remote Keycloak
+With local Keycloak and existing GeoServer and PostgreSQL:
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile keycloak up -d
 ```
+
+To add Studio to any command, add `--profile studio` before `up` and `--build`
+after it. For example, with existing services:
+
+```bash
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile studio up -d --build
+```
+
+Alternatively, set `COMPOSE_PROFILES=keycloak,geoserver,postgres,studio` in
+`docker/.env.docker` and run the command without `--profile` flags.
+
+Changing profiles does not stop existing containers. Explicitly stop services
+you no longer want to run locally.
 
 ## Open the applications
 
-- [Studio](http://localhost/mviewerstudio/)
+The root URL `/` redirects to `/mviewer/`. Routes for disabled local services
+return a proxy error; use the existing services’ own URLs.
+
+- [Studio](http://localhost/mviewerstudio/) with the `studio` profile
 - [Mviewer](http://localhost/mviewer/)
-- [Local Keycloak administration](http://localhost/keycloak/admin/)
+- [GeoServer](http://localhost/geoserver/web/) with the `geoserver` profile
+- [Local Keycloak administration](http://localhost/keycloak/admin/) with the `keycloak` profile
 
 These URLs use HTTP port `80`. For a different port, also update the public URLs and the allowed redirects in Keycloak.

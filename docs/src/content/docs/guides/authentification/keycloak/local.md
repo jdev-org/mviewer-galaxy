@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Dans `docker/envs/.envs-mviewerstudio`, configurer les valeurs du realm de test :
+Dans `docker/.envs-mviewerstudio`, configurer les valeurs du realm de test :
 
 ```bash
 MVIEWERSTUDIO_AUTHLIB_ISSUER=http://localhost/keycloak/realms/mviewer
@@ -15,7 +15,7 @@ MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET=mviewerstudio-local-secret
 SECRET_KEY=remplacer-par-un-secret-aleatoire-long
 ```
 
-Dans `docker/envs/.envs-keycloak`, conserver les paramètres du serveur local,
+Dans `docker/.envs-keycloak`, conserver les paramètres du serveur local,
 notamment :
 
 ```bash
@@ -24,15 +24,15 @@ KC_BOOTSTRAP_ADMIN_USERNAME=admin
 KC_BOOTSTRAP_ADMIN_PASSWORD=admin
 ```
 
-Démarrer avec le profil :
+Démarrer avec les profils `keycloak` et `studio` :
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak --profile studio up -d --build
 ```
 
 Le profil sélectionne les services ; les valeurs Authlib restent celles définies
 dans le fichier d'environnement. Le realm importé est `mviewer`.
-Avec ce profil, Studio et le proxy attendent que la découverte OIDC du realm
+Avec ces profils, Studio et le proxy attendent que la découverte OIDC du realm
 réponde en HTTP 200 avant de démarrer. Ce contrôle tient compte du temps
 d'initialisation et d'import du Keycloak local.
 
@@ -42,7 +42,7 @@ d'initialisation et d'import du Keycloak local.
 | Test | `test` | `test` |
 | Administration | `admin` | `admin` |
 
-Dans `docker/envs/.envs-keycloak`, le compte administrateur se configure avec `KC_BOOTSTRAP_ADMIN_USERNAME` et
+Dans `docker/.envs-keycloak`, le compte administrateur se configure avec `KC_BOOTSTRAP_ADMIN_USERNAME` et
 `KC_BOOTSTRAP_ADMIN_PASSWORD`.
 Le serveur fonctionne en mode développement ; ses données résident dans le
 conteneur. Sa recréation réimporte le realm et réinitialise les modifications

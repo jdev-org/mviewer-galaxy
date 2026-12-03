@@ -13,7 +13,7 @@ Prévoir les scopes et claims demandés par Studio. Le realm local fourni dans `
 
 ## Configurer Studio
 
-Dans `docker/envs/.envs-mviewerstudio`, renseigner les valeurs du serveur distant :
+Dans `docker/.envs-mviewerstudio`, renseigner les valeurs du serveur distant :
 
 ```bash
 MVIEWERSTUDIO_AUTHLIB_ISSUER=https://sso.example.org/realms/mviewer
@@ -39,7 +39,7 @@ Les claims doivent correspondre au contrôle d'accès configuré par
 Démarrer :
 
 ```bash
-docker compose --env-file docker/.env.docker -f docker/docker-compose.yml up -d --build
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile studio up -d --build
 ```
 
 ## Passer du serveur local au serveur distant

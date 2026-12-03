@@ -784,6 +784,16 @@ commencé : vérifier l'écoute nginx et le pare-feu avant le certificat.
 
 ## Ajouter ou mettre à jour les extensions GeoServer
 
+La composition Docker utilise l’image officielle avec des extensions montées
+depuis un dossier ou volume et réutilise les modules de configuration REST :
+voir le [guide GeoServer et PostGIS avec Docker](../docs/src/content/docs/guides/geoserver-docker.md).
+Le playbook `playbooks/configure_geoserver.yml` configure uniquement les
+administrateurs et le catalogue d’un serveur Docker ou distant, sans systemd.
+Pour remplacer uniquement le compte par défaut sans configurer PostGIS, lancer
+`ansible-playbook playbooks/geoserver_admin.yml` après avoir renseigné
+`docker/.envs-geoserver` depuis son modèle. Ce playbook réutilise la même tâche
+de création, de validation des nouveaux accès et de suppression de l’ancien compte.
+
 ### Préparer l’archive GeoServer avec ses extensions
 
 La première installation prépare automatiquement l’archive sur le poste de
