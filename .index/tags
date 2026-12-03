@@ -3811,84 +3811,93 @@ A 500 error after successful sign-in	docs/src/content/docs/en/guides/depannage.m
 AGENTS.md	AGENTS.md	/^# AGENTS.md$/;"	c	line:1
 Accept	header/header.js	/^      headers: { Accept: "application\/json" },$/;"	p	line:47	property:refreshSession.anonymousObjecta842b8510205.headers
 Access denied after sign-in	docs/src/content/docs/en/guides/depannage.md	/^## Access denied after sign-in$/;"	s	line:46
-Access the applications	docs/src/content/docs/en/guides/installation-ansible.md	/^## Access the applications$/;"	s	line:561
-Accueil, en-tête et catalogue	docs/src/content/docs/guides/ansible/environnement.md	/^## Accueil, en-tête et catalogue$/;"	s	line:315
+Access the applications	docs/src/content/docs/en/guides/installation-ansible.md	/^## Access the applications$/;"	s	line:564
+Accueil, en-tête et catalogue	docs/src/content/docs/guides/ansible/environnement.md	/^## Accueil, en-tête et catalogue$/;"	s	line:318
 Accès	README.md	/^## Accès$/;"	s	line:61	chapter:mviewer-galaxy
+Accès public	docs/src/content/docs/guides/commun/authentification-studio.md	/^### Accès public$/;"	S	line:116	section:Configuration Docker
+Accès public	docs/src/content/docs/guides/commun/authentification-studio.md	/^### Accès public$/;"	S	line:32	section:Configuration Ansible
 Accès refusé après connexion	docs/src/content/docs/guides/depannage.md	/^## Accès refusé après connexion$/;"	s	line:55
 Accès réseau	docs/src/content/docs/guides/geoserver-docker.md	/^### Accès réseau$/;"	S	line:115	section:Utiliser le PostgreSQL/PostGIS de la composition
-Accéder aux applications	docs/src/content/docs/guides/installation-ansible.md	/^## Accéder aux applications$/;"	s	line:598
+Accéder aux applications	docs/src/content/docs/guides/installation-ansible.md	/^## Accéder aux applications$/;"	s	line:601
 Activer et démarrer Studio	ansible/roles/mviewerstudio/tasks/main.yml	/^- name: Activer et démarrer Studio$/;"	p	line:114
 Activer et démarrer nginx	ansible/roles/nginx/tasks/main.yml	/^- name: Activer et démarrer nginx$/;"	p	line:35
 Activer et démarrer uniquement le cluster PostgreSQL sélectionné	ansible/roles/postgres/tasks/main.yml	/^- name: Activer et démarrer uniquement le cluster PostgreSQL sélectionné$/;"	p	line:78
 Activer la rotation quotidienne des journaux	ansible/roles/logging/tasks/main.yml	/^- name: Activer la rotation quotidienne des journaux$/;"	p	line:44
 Activer le renouvellement automatique	ansible/roles/nginx/tasks/https.yml	/^- name: Activer le renouvellement automatique$/;"	p	line:82
 Activer le site nginx Galaxy	ansible/roles/nginx/tasks/site.yml	/^- name: Activer le site nginx Galaxy$/;"	p	line:24
-Activer les composants optionnels et appliquer les paramètres	docs/src/content/docs/guides/installation-ansible.md	/^### Activer les composants optionnels et appliquer les paramètres$/;"	S	line:350	section:Personnalisation de l’installation
+Activer les composants optionnels et appliquer les paramètres	docs/src/content/docs/guides/installation-ansible.md	/^### Activer les composants optionnels et appliquer les paramètres$/;"	S	line:353	section:Personnalisation de l’installation
 Adapter les chemins du front sans modifier les sources Git de Studio	ansible/roles/mviewerstudio/tasks/main.yml	/^- name: Adapter les chemins du front sans modifier les sources Git de Studio$/;"	p	line:66
-Add or update GeoServer extensions	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Add or update GeoServer extensions$/;"	s	line:308
+Add or update GeoServer extensions	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Add or update GeoServer extensions$/;"	s	line:311
 Additional variables	docs/src/content/docs/en/guides/environnement.md	/^## Additional variables$/;"	s	line:96
 Adresse du client et proxys de confiance	docs/src/content/docs/guides/commun/https.md	/^### Adresse du client et proxys de confiance$/;"	S	line:101	section:Déploiement Docker avec un reverse proxy externe
 Ajouter ou mettre à jour les extensions GeoServer	ansible/README.md	/^## Ajouter ou mettre à jour les extensions GeoServer$/;"	s	line:790	chapter:Installer Mviewer Galaxy avec Ansible
-Ajouter ou mettre à jour les extensions GeoServer	docs/src/content/docs/guides/ansible/environnement.md	/^## Ajouter ou mettre à jour les extensions GeoServer$/;"	s	line:350
+Ajouter ou mettre à jour les extensions GeoServer	docs/src/content/docs/guides/ansible/environnement.md	/^## Ajouter ou mettre à jour les extensions GeoServer$/;"	s	line:353
+Ansible configuration	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^## Ansible configuration$/;"	s	line:24
 Ansible deployment	docs/src/content/docs/en/guides/commun/https.md	/^## Ansible deployment$/;"	s	line:13
 Ansible deployment scope	docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md	/^## Ansible deployment scope$/;"	s	line:31
 Appliquer le déploiement	ansible/README.md	/^### Appliquer le déploiement$/;"	S	line:449	section:Installer Mviewer Galaxy avec Ansible""8. Simuler puis déployer
 Appliquer les changements sur un GeoServer installé	ansible/README.md	/^### Appliquer les changements sur un GeoServer installé$/;"	S	line:905	section:Installer Mviewer Galaxy avec Ansible""Ajouter ou mettre à jour les extensions GeoServer
-Appliquer les changements sur un GeoServer installé	docs/src/content/docs/guides/ansible/environnement.md	/^### Appliquer les changements sur un GeoServer installé$/;"	S	line:455	section:Ajouter ou mettre à jour les extensions GeoServer
-Apply changes to an installed GeoServer	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Apply changes to an installed GeoServer$/;"	S	line:409	section:Add or update GeoServer extensions
+Appliquer les changements sur un GeoServer installé	docs/src/content/docs/guides/ansible/environnement.md	/^### Appliquer les changements sur un GeoServer installé$/;"	S	line:458	section:Ajouter ou mettre à jour les extensions GeoServer
+Appliquer un changement de mode	docs/src/content/docs/guides/commun/authentification-studio.md	/^### Appliquer un changement de mode$/;"	S	line:96	section:Configuration Ansible
+Apply a mode change	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^### Apply a mode change$/;"	S	line:94	section:Ansible configuration
+Apply changes to an installed GeoServer	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Apply changes to an installed GeoServer$/;"	S	line:412	section:Add or update GeoServer extensions
 Arrêter GeoServer avant de modifier ses bibliothèques	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Arrêter GeoServer avant de modifier ses bibliothèques$/;"	p	line:57
 Assembler la distribution GeoServer	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Assembler la distribution GeoServer$/;"	p	line:47
 Attendre le retour de l'interface GeoServer après redémarrage	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Attendre le retour de l'interface GeoServer après redémarrage$/;"	p	line:85
 Automatic Docker PostGIS connection	docs/src/content/docs/en/guides/geoserver-docker.md	/^### Automatic Docker PostGIS connection$/;"	S	line:288	section:Configure the catalogue
-Automatically replace the GeoServer administrator	docs/src/content/docs/en/guides/installation-ansible.md	/^#### Automatically replace the GeoServer administrator$/;"	t	line:298	subsection:Customize the installation""Customize service and application accounts
-Base SIG et accès réseau	docs/src/content/docs/guides/ansible/environnement.md	/^## Base SIG et accès réseau$/;"	s	line:194
+Automatically replace the GeoServer administrator	docs/src/content/docs/en/guides/installation-ansible.md	/^#### Automatically replace the GeoServer administrator$/;"	t	line:301	subsection:Customize the installation""Customize service and application accounts
+Base SIG et accès réseau	docs/src/content/docs/guides/ansible/environnement.md	/^## Base SIG et accès réseau$/;"	s	line:197
 Browse the index	docs/src/content/docs/en/reference/indexation.md	/^## Browse the index$/;"	s	line:63
 Build and start the target	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Build and start the target$/;"	s	line:21
-Build et aperçu	docs/README.md	/^## Build et aperçu$/;"	s	line:35	chapter:Documentation Mviewer Galaxy
-CORS : accéder à GeoServer depuis une autre origine	docs/src/content/docs/guides/installation-ansible.md	/^## CORS : accéder à GeoServer depuis une autre origine$/;"	s	line:643
-CORS: access GeoServer from another origin	docs/src/content/docs/en/guides/installation-ansible.md	/^## CORS: access GeoServer from another origin$/;"	s	line:603
+Build et aperçu	docs/README.md	/^## Build et aperçu$/;"	s	line:36	chapter:Documentation Mviewer Galaxy
+CORS : accéder à GeoServer depuis une autre origine	docs/src/content/docs/guides/installation-ansible.md	/^## CORS : accéder à GeoServer depuis une autre origine$/;"	s	line:646
+CORS: access GeoServer from another origin	docs/src/content/docs/en/guides/installation-ansible.md	/^## CORS: access GeoServer from another origin$/;"	s	line:606
 Cartes à la une	home/index.html	/^          <div><p class="eyebrow">À DÉCOUVRIR<\/p><h2 id="featured-title">Cartes à la une<\/h/;"	i	line:51
 Catalogue des cartes	catalogue/index.html	/^            <h1>Catalogue des cartes<\/h1>$/;"	h	line:54
 Catalogue des cartes Mviewer Galaxy	catalogue/README.md	/^# Catalogue des cartes Mviewer Galaxy$/;"	c	line:1
 Certificats TLS du reverse proxy externe	docs/src/content/docs/guides/commun/https.md	/^## Certificats TLS du reverse proxy externe$/;"	s	line:174
 Changer de version GeoServer	ansible/README.md	/^### Changer de version GeoServer$/;"	S	line:995	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
-Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:128	chapter:Documentation Mviewer Galaxy
-Check and deploy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Check and deploy$/;"	s	line:484
+Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:129	chapter:Documentation Mviewer Galaxy
+Check and deploy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Check and deploy$/;"	s	line:487
 Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:339
 Check applications	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Check applications$/;"	s	line:196
-Check prerequisites	docs/src/content/docs/en/guides/installation-ansible.md	/^### Check prerequisites$/;"	S	line:80	section:Prerequisites
+Check prerequisites	docs/src/content/docs/en/guides/installation-ansible.md	/^### Check prerequisites$/;"	S	line:83	section:Prerequisites
 Check services and logs	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Check services and logs$/;"	s	line:69
-Check the HTTP port before installation	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Check the HTTP port before installation$/;"	s	line:85
+Check the HTTP port before installation	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Check the HTTP port before installation$/;"	s	line:88
 Check the logs	docs/src/content/docs/en/guides/depannage.md	/^## Check the logs$/;"	s	line:12
 Check the response and preflight	docs/src/content/docs/en/guides/commun/cors.md	/^### Check the response and preflight$/;"	S	line:69	section:Understand origins
 Check the target and prerequisites	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Check the target and prerequisites$/;"	s	line:13
-Chemins et versions	docs/src/content/docs/guides/ansible/environnement.md	/^## Chemins et versions$/;"	s	line:488
+Chemins et versions	docs/src/content/docs/guides/ansible/environnement.md	/^## Chemins et versions$/;"	s	line:491
 Chiffrer le fichier complété	ansible/README.md	/^### Chiffrer le fichier complété$/;"	S	line:335	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
-Choisir le bon fichier	docs/src/content/docs/guides/ansible/environnement.md	/^## Choisir le bon fichier$/;"	s	line:11
-Choisir le host et le compte SSH	docs/src/content/docs/guides/installation-ansible.md	/^### Choisir le host et le compte SSH$/;"	S	line:165	section:Personnalisation de l’installation
+Choisir le bon fichier	docs/src/content/docs/guides/ansible/environnement.md	/^## Choisir le bon fichier$/;"	s	line:14
+Choisir le host et le compte SSH	docs/src/content/docs/guides/installation-ansible.md	/^### Choisir le host et le compte SSH$/;"	S	line:168	section:Personnalisation de l’installation
+Choisir le mode	docs/src/content/docs/guides/commun/authentification-studio.md	/^## Choisir le mode$/;"	s	line:13
 Choisir les profils	docs/src/content/docs/guides/demarrage.md	/^## Choisir les profils$/;"	s	line:38
-Choose the host and SSH account	docs/src/content/docs/en/guides/installation-ansible.md	/^### Choose the host and SSH account$/;"	S	line:162	section:Customize the installation
+Choose the host and SSH account	docs/src/content/docs/en/guides/installation-ansible.md	/^### Choose the host and SSH account$/;"	S	line:165	section:Customize the installation
+Choose the mode	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^## Choose the mode$/;"	s	line:12
 Choose the profiles	docs/src/content/docs/en/guides/demarrage.md	/^## Choose the profiles$/;"	s	line:37
-Choose the right file	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Choose the right file$/;"	s	line:9
+Choose the right file	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Choose the right file$/;"	s	line:12
 Client	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^class Client:$/;"	c	line:20
 Client GeoServer	docs/src/content/docs/guides/authentification/keycloak/local.md	/^## Client GeoServer$/;"	s	line:83
 Client addresses and trusted proxies	docs/src/content/docs/en/guides/commun/https.md	/^### Client addresses and trusted proxies$/;"	S	line:64	section:Docker deployment with an external reverse proxy
 Cloner ou mettre à jour le dépôt des cartes Mviewer	ansible/playbooks/update_apps.yml	/^- name: Cloner ou mettre à jour le dépôt des cartes Mviewer$/;"	p	line:2
 Collecter les informations du système après préparation de Python	ansible/roles/common/tasks/main.yml	/^- name: Collecter les informations du système après préparation de Python$/;"	p	line:21
-Complete and encrypt the application Vault	docs/src/content/docs/en/guides/installation-ansible.md	/^## Complete and encrypt the application Vault$/;"	s	line:438
-Compléter et chiffrer le Vault des applications	docs/src/content/docs/guides/installation-ansible.md	/^## Compléter et chiffrer le Vault des applications$/;"	s	line:452
+Complete and encrypt the application Vault	docs/src/content/docs/en/guides/installation-ansible.md	/^## Complete and encrypt the application Vault$/;"	s	line:441
+Compléter et chiffrer le Vault des applications	docs/src/content/docs/guides/installation-ansible.md	/^## Compléter et chiffrer le Vault des applications$/;"	s	line:455
 Comprendre les deux chargements	docs/src/content/docs/guides/environnement.md	/^## Comprendre les deux chargements$/;"	s	line:21
 Comprendre les origines	docs/src/content/docs/guides/commun/cors.md	/^## Comprendre les origines$/;"	s	line:12
+Configuration Ansible	docs/src/content/docs/guides/commun/authentification-studio.md	/^## Configuration Ansible$/;"	s	line:25
+Configuration Docker	docs/src/content/docs/guides/commun/authentification-studio.md	/^## Configuration Docker$/;"	s	line:110
 Configuration nginx dédiée à Galaxy	ansible/README.md	/^## Configuration nginx dédiée à Galaxy$/;"	s	line:658	chapter:Installer Mviewer Galaxy avec Ansible
 Configure GeoServer	docs/src/content/docs/en/guides/commun/cors.md	/^### Configure GeoServer$/;"	S	line:27	section:Understand origins
-Configure HTTPS with Let's Encrypt	docs/src/content/docs/en/guides/installation-ansible.md	/^## Configure HTTPS with Let's Encrypt$/;"	s	line:555
+Configure HTTPS with Let's Encrypt	docs/src/content/docs/en/guides/installation-ansible.md	/^## Configure HTTPS with Let's Encrypt$/;"	s	line:558
 Configure Keycloak	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## Configure Keycloak$/;"	s	line:40
 Configure SSH	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure SSH$/;"	s	line:49
 Configure Studio	docs/src/content/docs/en/guides/authentification/keycloak/distant.md	/^## Configure Studio$/;"	s	line:19
 Configure Studio	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## Configure Studio$/;"	s	line:17
-Configure the HTTPS certificate	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Configure the HTTPS certificate$/;"	s	line:108
+Configure the HTTPS certificate	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Configure the HTTPS certificate$/;"	s	line:111
 Configure the Studio front end	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure the Studio front end$/;"	s	line:161
-Configure the applications	docs/src/content/docs/en/reference/oidc.md	/^## Configure the applications$/;"	s	line:102
+Configure the applications	docs/src/content/docs/en/reference/oidc.md	/^## Configure the applications$/;"	s	line:105
 Configure the catalogue	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the catalogue$/;"	s	line:286
 Configure the official image and extensions	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the official image and extensions$/;"	s	line:31
 ConfigureOidc	docker/geoserver/ConfigureOidc.java	/^class ConfigureOidc {$/;"	c	line:22
@@ -3896,7 +3905,7 @@ ConfigurePostgis	docker/geoserver/ConfigurePostgis.java	/^class ConfigurePostgis
 Configurer GeoServer	docs/src/content/docs/guides/commun/cors.md	/^### Configurer GeoServer$/;"	S	line:29	section:Comprendre les origines
 Configurer HTTPS après l'installation de Galaxy	ansible/playbooks/install.yml	/^- name: Configurer HTTPS après l'installation de Galaxy$/;"	p	line:54
 Configurer HTTPS avec Let's Encrypt	ansible/README.md	/^## Configurer HTTPS avec Let's Encrypt$/;"	s	line:703	chapter:Installer Mviewer Galaxy avec Ansible
-Configurer HTTPS avec Let's Encrypt	docs/src/content/docs/guides/installation-ansible.md	/^## Configurer HTTPS avec Let's Encrypt$/;"	s	line:590
+Configurer HTTPS avec Let's Encrypt	docs/src/content/docs/guides/installation-ansible.md	/^## Configurer HTTPS avec Let's Encrypt$/;"	s	line:593
 Configurer Keycloak	docs/src/content/docs/guides/authentification/keycloak/local.md	/^## Configurer Keycloak$/;"	s	line:40
 Configurer Studio	docs/src/content/docs/guides/authentification/keycloak/distant.md	/^## Configurer Studio$/;"	s	line:22
 Configurer Studio	docs/src/content/docs/guides/authentification/keycloak/local.md	/^## Configurer Studio$/;"	s	line:17
@@ -3905,7 +3914,7 @@ Configurer la connexion SSH	docs/src/content/docs/guides/ansible/developpeur/tes
 Configurer la rotation des journaux de l'application	ansible/roles/logging/tasks/main.yml	/^- name: Configurer la rotation des journaux de l'application$/;"	p	line:36
 Configurer le catalogue	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer le catalogue$/;"	s	line:310
 Configurer le catalogue d'un GeoServer Docker ou distant	ansible/playbooks/configure_geoserver.yml	/^- name: Configurer le catalogue d'un GeoServer Docker ou distant$/;"	p	line:2
-Configurer le certificat HTTPS	docs/src/content/docs/guides/ansible/environnement.md	/^## Configurer le certificat HTTPS$/;"	s	line:116
+Configurer le certificat HTTPS	docs/src/content/docs/guides/ansible/environnement.md	/^## Configurer le certificat HTTPS$/;"	s	line:119
 Configurer le certificat Let's Encrypt et HTTPS	ansible/playbooks/configure_https.yml	/^- name: Configurer le certificat Let's Encrypt et HTTPS$/;"	p	line:2
 Configurer le front de Studio	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Configurer le front de Studio$/;"	s	line:164
 Configurer le site HTTP ou HTTPS	ansible/roles/nginx/tasks/main.yml	/^- name: Configurer le site HTTP ou HTTPS$/;"	p	line:27
@@ -3918,9 +3927,11 @@ Configurer les journaux et leur rotation pour nginx	ansible/roles/nginx/tasks/ma
 Configurer l’image officielle et les extensions	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer l’image officielle et les extensions$/;"	s	line:37
 Confirmer les droits administrateur effectifs	ansible/roles/check/tasks/main.yml	/^- name: Confirmer les droits administrateur effectifs$/;"	p	line:10
 Connection to Keycloak refused	docs/src/content/docs/en/guides/depannage.md	/^## Connection to Keycloak refused$/;"	s	line:19
+Connexion OIDC avec Authlib	docs/src/content/docs/guides/commun/authentification-studio.md	/^### Connexion OIDC avec Authlib$/;"	S	line:127	section:Configuration Docker
+Connexion OIDC avec Authlib	docs/src/content/docs/guides/commun/authentification-studio.md	/^### Connexion OIDC avec Authlib$/;"	S	line:46	section:Configuration Ansible
 Connexion PostGIS automatique avec Docker	docs/src/content/docs/guides/geoserver-docker.md	/^### Connexion PostGIS automatique avec Docker$/;"	S	line:312	section:Configurer le catalogue
 Connexion PostgreSQL refusée	docs/src/content/docs/guides/ansible/depannage.md	/^## Connexion PostgreSQL refusée$/;"	s	line:127
-Connexion SSH et domaine public	docs/src/content/docs/guides/ansible/environnement.md	/^## Connexion SSH et domaine public$/;"	s	line:43
+Connexion SSH et domaine public	docs/src/content/docs/guides/ansible/environnement.md	/^## Connexion SSH et domaine public$/;"	s	line:46
 Connexion refusée vers Keycloak	docs/src/content/docs/guides/depannage.md	/^## Connexion refusée vers Keycloak$/;"	s	line:20
 Construire et démarrer la cible	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Construire et démarrer la cible$/;"	s	line:23
 Consult the official references	docs/src/content/docs/en/reference/cookies.md	/^## Consult the official references$/;"	s	line:64
@@ -3929,7 +3940,7 @@ Consulter les références officielles	docs/src/content/docs/reference/cookies.m
 Consulter les services et les journaux	docs/src/content/docs/guides/ansible/depannage.md	/^## Consulter les services et les journaux$/;"	s	line:70
 Consulter l’index	docs/src/content/docs/reference/indexation.md	/^## Consulter l’index$/;"	s	line:63
 Contrôler la disponibilité du port HTTP avant installation	ansible/roles/nginx/tasks/check_port.yml	/^- name: Contrôler la disponibilité du port HTTP avant installation$/;"	p	line:12
-Contrôler le port HTTP avant installation	docs/src/content/docs/guides/ansible/environnement.md	/^## Contrôler le port HTTP avant installation$/;"	s	line:87
+Contrôler le port HTTP avant installation	docs/src/content/docs/guides/ansible/environnement.md	/^## Contrôler le port HTTP avant installation$/;"	s	line:90
 Contrôler le port HTTP avant toute installation	ansible/roles/check/tasks/main.yml	/^- name: Contrôler le port HTTP avant toute installation$/;"	p	line:36
 Contrôler le port HTTP si les prérequis ont été ignorés	ansible/roles/nginx/tasks/main.yml	/^- name: Contrôler le port HTTP si les prérequis ont été ignorés$/;"	p	line:2
 Copier les fichiers statiques depuis le poste de contrôle	ansible/roles/nginx/tasks/static.yml	/^- name: Copier les fichiers statiques depuis le poste de contrôle$/;"	p	line:33
@@ -3954,31 +3965,32 @@ Créer les répertoires persistants de GeoServer	ansible/roles/geoserver/tasks/m
 Créer les répertoires racines du site et des données partagées	ansible/roles/common/tasks/main.yml	/^- name: Créer les répertoires racines du site et des données partagées$/;"	p	line:53
 Créer les répertoires statiques du site	ansible/roles/nginx/tasks/static.yml	/^- name: Créer les répertoires statiques du site$/;"	p	line:21
 Créer un espace temporaire de préparation	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Créer un espace temporaire de préparation$/;"	p	line:40
-Customize service and application accounts	docs/src/content/docs/en/guides/installation-ansible.md	/^### Customize service and application accounts$/;"	S	line:272	section:Customize the installation
-Customize the installation	docs/src/content/docs/en/guides/installation-ansible.md	/^## Customize the installation$/;"	s	line:140
+Customize service and application accounts	docs/src/content/docs/en/guides/installation-ansible.md	/^### Customize service and application accounts$/;"	S	line:275	section:Customize the installation
+Customize the installation	docs/src/content/docs/en/guides/installation-ansible.md	/^## Customize the installation$/;"	s	line:143
 DOCKER_DIR	docker/tests/test_geoserver_postgis.py	/^DOCKER_DIR = Path(__file__).resolve().parents[1]$/;"	v	line:16
 DOCKER_DIR	docker/tests/test_postgres.py	/^DOCKER_DIR = Path(__file__).resolve().parents[1]$/;"	v	line:15
-Data, logs and services	docs/src/content/docs/en/guides/installation-ansible.md	/^## Data, logs and services$/;"	s	line:612
-Dedicated Galaxy nginx site	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Dedicated Galaxy nginx site$/;"	s	line:100
-Dedicated nginx site	docs/src/content/docs/en/guides/installation-ansible.md	/^## Dedicated nginx site$/;"	s	line:543
+Data, logs and services	docs/src/content/docs/en/guides/installation-ansible.md	/^## Data, logs and services$/;"	s	line:615
+Dedicated Galaxy nginx site	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Dedicated Galaxy nginx site$/;"	s	line:103
+Dedicated nginx site	docs/src/content/docs/en/guides/installation-ansible.md	/^## Dedicated nginx site$/;"	s	line:546
 Default Keycloak and OIDC configuration	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Default Keycloak and OIDC configuration$/;"	s	line:179
-Dependencies and versions	docs/src/content/docs/en/guides/installation-ansible.md	/^## Dependencies and versions$/;"	s	line:34
+Dependencies and versions	docs/src/content/docs/en/guides/installation-ansible.md	/^## Dependencies and versions$/;"	s	line:37
 Diriger la sortie des clusters vers leur journal géré par Debian	ansible/roles/postgres/tasks/main.yml	/^- name: Diriger la sortie des clusters vers leur journal géré par Debian$/;"	p	line:50
 Diriger les journaux des clusters vers le répertoire partagé	ansible/roles/postgres/tasks/main.yml	/^- name: Diriger les journaux des clusters vers le répertoire partagé$/;"	p	line:63
 Docker : Mviewer, Mviewer Studio et GeoServer	docker/README.md	/^# Docker : Mviewer, Mviewer Studio et GeoServer$/;"	c	line:1
+Docker configuration	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^## Docker configuration$/;"	s	line:107
 Docker deployment with an external reverse proxy	docs/src/content/docs/en/guides/commun/https.md	/^## Docker deployment with an external reverse proxy$/;"	s	line:48
 Documentation Mviewer Galaxy	docs/README.md	/^# Documentation Mviewer Galaxy$/;"	c	line:1
 Documentation locale	README.md	/^## Documentation locale$/;"	s	line:72	chapter:mviewer-galaxy
-Données, journaux et services	docs/src/content/docs/guides/installation-ansible.md	/^## Données, journaux et services$/;"	s	line:652
+Données, journaux et services	docs/src/content/docs/guides/installation-ansible.md	/^## Données, journaux et services$/;"	s	line:655
 Définir les exclusions des données partagées	ansible/roles/mviewer/tasks/main.yml	/^- name: Définir les exclusions des données partagées$/;"	p	line:59
-Définir les paramètres du site	docs/src/content/docs/guides/installation-ansible.md	/^### Définir les paramètres du site$/;"	S	line:226	section:Personnalisation de l’installation
+Définir les paramètres du site	docs/src/content/docs/guides/installation-ansible.md	/^### Définir les paramètres du site$/;"	S	line:229	section:Personnalisation de l’installation
 Démarrage	README.md	/^## Démarrage$/;"	s	line:19	chapter:mviewer-galaxy
 Démarrer GeoServer après la mise à jour des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Démarrer GeoServer après la mise à jour des extensions$/;"	p	line:76
 Démarrer et vérifier la connexion	docs/src/content/docs/guides/authentification/keycloak/local.md	/^## Démarrer et vérifier la connexion$/;"	s	line:58
 Démarrer la stack	docker/README.md	/^## Démarrer la stack$/;"	s	line:19	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
-Démarrer les services	docs/src/content/docs/guides/demarrage.md	/^## Démarrer les services$/;"	s	line:69
+Démarrer les services	docs/src/content/docs/guides/demarrage.md	/^## Démarrer les services$/;"	s	line:70
 Dépanner la cible	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Dépanner la cible$/;"	s	line:227
-Dépendances et versions	docs/src/content/docs/guides/installation-ansible.md	/^## Dépendances et versions$/;"	s	line:37
+Dépendances et versions	docs/src/content/docs/guides/installation-ansible.md	/^## Dépendances et versions$/;"	s	line:40
 Déploiement Ansible	docs/src/content/docs/guides/commun/https.md	/^## Déploiement Ansible$/;"	s	line:13
 Déploiement Docker avec un reverse proxy externe	docs/src/content/docs/guides/commun/https.md	/^## Déploiement Docker avec un reverse proxy externe$/;"	s	line:83
 Déployer et configurer GeoServer avec son Jetty embarqué	ansible/roles/geoserver/tasks/main.yml	/^- name: Déployer et configurer GeoServer avec son Jetty embarqué$/;"	p	line:99
@@ -3988,7 +4000,7 @@ Déployer les modifications	catalogue/README.md	/^## Déployer les modifications
 Déployer les sources de l'accueil, de l'en-tête et du catalogue	ansible/roles/nginx/tasks/main.yml	/^- name: Déployer les sources de l'accueil, de l'en-tête et du catalogue$/;"	p	line:19
 Déployer une autre version de Mviewer	ansible/README.md	/^### Déployer une autre version de Mviewer$/;"	S	line:940	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
 Désinstaller Galaxy	ansible/README.md	/^## Désinstaller Galaxy$/;"	s	line:1046	chapter:Installer Mviewer Galaxy avec Ansible
-Désinstaller Galaxy	docs/src/content/docs/guides/installation-ansible.md	/^## Désinstaller Galaxy$/;"	s	line:735
+Désinstaller Galaxy	docs/src/content/docs/guides/installation-ansible.md	/^## Désinstaller Galaxy$/;"	s	line:738
 Désinstaller Mviewer Galaxy	ansible/playbooks/uninstall.yml	/^- name: Désinstaller Mviewer Galaxy$/;"	p	line:2
 Détecter Git sur la cible	ansible/roles/check/tasks/main.yml	/^- name: Détecter Git sur la cible$/;"	p	line:101
 Détecter PostgreSQL avant toute installation	ansible/roles/postgres/tasks/main.yml	/^- name: Détecter PostgreSQL avant toute installation$/;"	p	line:16
@@ -4001,8 +4013,8 @@ Déterminer si le type de checkout doit changer	ansible/roles/upgrade_mviewer/ta
 Développement	docs/README.md	/^## Développement$/;"	s	line:5	chapter:Documentation Mviewer Galaxy
 ET	ansible/roles/geoserver/library/galaxy_geoserver.py	/^import xml.etree.ElementTree as ET$/;"	I	line:17	nameref:module:xml.etree.ElementTree
 ET	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^import xml.etree.ElementTree as ET$/;"	I	line:10	nameref:module:xml.etree.ElementTree
-Edit the extension list	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Edit the extension list$/;"	S	line:364	section:Add or update GeoServer extensions
-Enable optional components and deploy your settings	docs/src/content/docs/en/guides/installation-ansible.md	/^### Enable optional components and deploy your settings$/;"	S	line:341	section:Customize the installation
+Edit the extension list	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Edit the extension list$/;"	S	line:367	section:Add or update GeoServer extensions
+Enable optional components and deploy your settings	docs/src/content/docs/en/guides/installation-ansible.md	/^### Enable optional components and deploy your settings$/;"	S	line:344	section:Customize the installation
 Erreur 500 après une connexion réussie	docs/src/content/docs/guides/depannage.md	/^## Erreur 500 après une connexion réussie$/;"	s	line:48
 Erreur 502 sur Studio	docs/src/content/docs/guides/depannage.md	/^## Erreur 502 sur Studio$/;"	s	line:39
 Examiner les dossiers partagés sans suivre les liens	ansible/roles/mviewer/tasks/main.yml	/^- name: Examiner les dossiers partagés sans suivre les liens$/;"	p	line:33
@@ -4016,18 +4028,18 @@ Exiger une distribution GeoServer déjà extraite	ansible/roles/geoserver_extens
 Exiger une installation Galaxy existante	ansible/roles/nginx/tasks/https.yml	/^- name: Exiger une installation Galaxy existante$/;"	p	line:10
 Exiger une préparation réelle et une version GeoServer valide	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Exiger une préparation réelle et une version GeoServer valide$/;"	p	line:5
 Exécuter le déploiement	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Exécuter le déploiement$/;"	s	line:120
-Exécuter un rôle seul ou une mise à jour	docs/src/content/docs/guides/ansible/environnement.md	/^## Exécuter un rôle seul ou une mise à jour$/;"	s	line:510
+Exécuter un rôle seul ou une mise à jour	docs/src/content/docs/guides/ansible/environnement.md	/^## Exécuter un rôle seul ou une mise à jour$/;"	s	line:513
 Exécuter uniquement PostgreSQL ou GeoServer	ansible/README.md	/^## Exécuter uniquement PostgreSQL ou GeoServer$/;"	s	line:1016	chapter:Installer Mviewer Galaxy avec Ansible
 Faire écouter PostgreSQL sur les interfaces configurées	ansible/roles/postgres/tasks/access.yml	/^- name: Faire écouter PostgreSQL sur les interfaces configurées$/;"	p	line:18
 Fichier Vault ou secrets manquants	docs/src/content/docs/guides/ansible/depannage.md	/^## Fichier Vault ou secrets manquants$/;"	s	line:45
-Find Studio settings	docs/src/content/docs/en/reference/oidc.md	/^## Find Studio settings$/;"	s	line:42
+Find Studio settings	docs/src/content/docs/en/reference/oidc.md	/^## Find Studio settings$/;"	s	line:45
 Footer	docs/astro.config.mjs	/^        Footer: '.\/src\/components\/DocumentationFooter.astro',$/;"	p	line:30	property:anonymousObject752077c20105.anonymousObject752077c20205.components
-GIS database and network access	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GIS database and network access$/;"	s	line:154
+GIS database and network access	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GIS database and network access$/;"	s	line:157
 Generate test settings	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Generate test settings$/;"	s	line:82
 Generate the index	docs/src/content/docs/en/reference/indexation.md	/^## Generate the index$/;"	s	line:28
-GeoServer and Studio	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GeoServer and Studio$/;"	s	line:218
+GeoServer and Studio	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GeoServer and Studio$/;"	s	line:221
 GeoServer client	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## GeoServer client$/;"	s	line:79
-GeoServer et Studio	docs/src/content/docs/guides/ansible/environnement.md	/^## GeoServer et Studio$/;"	s	line:260
+GeoServer et Studio	docs/src/content/docs/guides/ansible/environnement.md	/^## GeoServer et Studio$/;"	s	line:263
 GeoServer request blocked by CORS	docs/src/content/docs/en/guides/ansible/depannage.md	/^## GeoServer request blocked by CORS$/;"	s	line:207
 GeoServer workspace or store not configured	docs/src/content/docs/en/guides/ansible/depannage.md	/^## GeoServer workspace or store not configured$/;"	s	line:159
 GeoServerPostgisTests	docker/tests/test_geoserver_postgis.py	/^class GeoServerPostgisTests(unittest.TestCase):$/;"	c	line:21
@@ -4040,8 +4052,8 @@ HTTP	docker/geoserver/ConfigureOidc.java	/^    private static final HttpClient H
 HTTP	docker/geoserver/ConfigurePostgis.java	/^    private static final HttpClient HTTP = HttpClient.newBuilder()$/;"	f	line:24	class:ConfigurePostgis	file:
 HTTPS inaccessible ou certificat invalide	docs/src/content/docs/guides/ansible/depannage.md	/^## HTTPS inaccessible ou certificat invalide$/;"	s	line:177
 HTTPS unreachable or invalid certificate	docs/src/content/docs/en/guides/ansible/depannage.md	/^## HTTPS unreachable or invalid certificate$/;"	s	line:174
-Home page, header and catalogue	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Home page, header and catalogue$/;"	s	line:274
-How sign-in works	docs/src/content/docs/en/reference/oidc.md	/^## How sign-in works$/;"	s	line:27
+Home page, header and catalogue	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Home page, header and catalogue$/;"	s	line:277
+How sign-in works	docs/src/content/docs/en/reference/oidc.md	/^## How sign-in works$/;"	s	line:30
 IMAGE	docker/tests/test_geoserver_postgis.py	/^IMAGE = 'docker.osgeo.org\/geoserver:3.0.2'$/;"	v	line:17
 Identifier l'ancien fichier géré par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancien fichier géré par Galaxy$/;"	p	line:7
 Identifier l'ancienne rotation gérée par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancienne rotation gérée par Galaxy$/;"	p	line:45
@@ -4049,10 +4061,12 @@ Identifier le cluster créé lors d'une première installation	ansible/roles/pos
 Identifier les cookies de session	docs/src/content/docs/reference/cookies.md	/^## Identifier les cookies de session$/;"	s	line:8
 Identify session cookies	docs/src/content/docs/en/reference/cookies.md	/^## Identify session cookies$/;"	s	line:8
 Identity forwarded by the Gateway	docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md	/^## Identity forwarded by the Gateway$/;"	s	line:10
+Identity supplied by a proxy	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^### Identity supplied by a proxy$/;"	S	line:152	section:Docker configuration
+Identité fournie par un proxy	docs/src/content/docs/guides/commun/authentification-studio.md	/^### Identité fournie par un proxy$/;"	S	line:157	section:Configuration Docker
 Identité transmise par la Gateway	docs/src/content/docs/guides/authentification/georchestra-gateway/index.md	/^## Identité transmise par la Gateway$/;"	s	line:10
 If you do not have certificates yet	docs/src/content/docs/en/guides/commun/https.md	/^### If you do not have certificates yet$/;"	S	line:136	section:TLS certificates for the external reverse proxy
 Incorrect HTTPS URL or OIDC redirect	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Incorrect HTTPS URL or OIDC redirect$/;"	s	line:201
-Install without the home portal	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Install without the home portal$/;"	s	line:256
+Install without the home portal	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Install without the home portal$/;"	s	line:259
 Installation native avec Ansible	README.md	/^## Installation native avec Ansible$/;"	s	line:50	chapter:mviewer-galaxy
 Installer Certbot et son plugin nginx si nécessaire	ansible/roles/nginx/tasks/https.yml	/^- name: Installer Certbot et son plugin nginx si nécessaire$/;"	p	line:17
 Installer Java 21 et les outils de déploiement GeoServer	ansible/roles/geoserver/tasks/main.yml	/^- name: Installer Java 21 et les outils de déploiement GeoServer$/;"	p	line:32
@@ -4074,18 +4088,18 @@ Installer les sources de Mviewer si absentes	ansible/roles/mviewer/tasks/main.ym
 Installer logrotate	ansible/roles/logging/tasks/main.yml	/^- name: Installer logrotate$/;"	p	line:2
 Installer ou mettre à jour les extensions d'un GeoServer existant	ansible/playbooks/geoserver_extensions.yml	/^- name: Installer ou mettre à jour les extensions d'un GeoServer existant$/;"	p	line:2
 Installer sans page d’accueil	ansible/README.md	/^## Installer sans page d’accueil$/;"	s	line:561	chapter:Installer Mviewer Galaxy avec Ansible
-Installer sans portail d’accueil	docs/src/content/docs/guides/ansible/environnement.md	/^## Installer sans portail d’accueil$/;"	s	line:297
+Installer sans portail d’accueil	docs/src/content/docs/guides/ansible/environnement.md	/^## Installer sans portail d’accueil$/;"	s	line:300
 Installer uniquement les bibliothèques nouvelles ou modifiées	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Installer uniquement les bibliothèques nouvelles ou modifiées$/;"	p	line:66
 Invalid redirect uri	docs/src/content/docs/en/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:25
 Invalid redirect uri	docs/src/content/docs/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:26
 Inventaire à relever sur le déploiement	docs/src/content/docs/reference/cookies.md	/^## Inventaire à relever sur le déploiement$/;"	s	line:19
-Isoler le site nginx Galaxy	docs/src/content/docs/guides/ansible/environnement.md	/^## Isoler le site nginx Galaxy$/;"	s	line:104
-Key terms	docs/src/content/docs/en/reference/oidc.md	/^## Key terms$/;"	s	line:13
+Isoler le site nginx Galaxy	docs/src/content/docs/guides/ansible/environnement.md	/^## Isoler le site nginx Galaxy$/;"	s	line:107
+Key terms	docs/src/content/docs/en/reference/oidc.md	/^## Key terms$/;"	s	line:16
 Keycloak et OIDC par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Keycloak et OIDC par défaut$/;"	s	line:201
 Le dossier `.index`	docs/src/content/docs/reference/indexation.md	/^## Le dossier `.index`$/;"	s	line:8
-Le parcours de connexion	docs/src/content/docs/reference/oidc.md	/^## Le parcours de connexion$/;"	s	line:28
+Le parcours de connexion	docs/src/content/docs/reference/oidc.md	/^## Le parcours de connexion$/;"	s	line:31
 Le port configuré ne change pas	docs/src/content/docs/guides/depannage.md	/^## Le port configuré ne change pas$/;"	s	line:59
-Les termes à connaître	docs/src/content/docs/reference/oidc.md	/^## Les termes à connaître$/;"	s	line:14
+Les termes à connaître	docs/src/content/docs/reference/oidc.md	/^## Les termes à connaître$/;"	s	line:17
 Lier les répertoires partagés dans Mviewer	ansible/roles/mviewer/tasks/main.yml	/^- name: Lier les répertoires partagés dans Mviewer$/;"	p	line:72
 Limites de la configuration fournie	docs/src/content/docs/guides/authentification/geonode/index.md	/^## Limites de la configuration fournie$/;"	s	line:26
 Limits of the supplied configuration	docs/src/content/docs/en/guides/authentification/geonode/index.md	/^## Limits of the supplied configuration$/;"	s	line:26
@@ -4098,7 +4112,7 @@ Log rotation	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Log rotat
 MANIFEST	ansible/roles/geoserver_extensions/library/galaxy_geoserver_bundle.py	/^MANIFEST = '.galaxy-bundle.json'$/;"	v	line:16
 Manage services	docs/src/content/docs/en/guides/exploitation.md	/^## Manage services$/;"	s	line:36
 Mettre à jour Mviewer	ansible/playbooks/upgrade_mviewer.yml	/^- name: Mettre à jour Mviewer$/;"	p	line:2
-Mettre à jour Mviewer	docs/src/content/docs/guides/installation-ansible.md	/^## Mettre à jour Mviewer$/;"	s	line:714
+Mettre à jour Mviewer	docs/src/content/docs/guides/installation-ansible.md	/^## Mettre à jour Mviewer$/;"	s	line:717
 Mettre à jour Mviewer en préservant les liens partagés	ansible/roles/upgrade_mviewer/tasks/main.yml	/^- name: Mettre à jour Mviewer en préservant les liens partagés$/;"	p	line:63
 Mettre à jour et conserver l’index localement	docs/src/content/docs/reference/indexation.md	/^## Mettre à jour et conserver l’index localement$/;"	s	line:91
 Mettre à jour l'accueil et ses ressources partagées	ansible/playbooks/update_home.yml	/^- name: Mettre à jour l'accueil et ses ressources partagées$/;"	p	line:2
@@ -4108,63 +4122,67 @@ Mettre à jour une installation	ansible/README.md	/^## Mettre à jour une instal
 Migrer l'ancien nom du site Galaxy	ansible/roles/nginx/tasks/site.yml	/^- name: Migrer l'ancien nom du site Galaxy$/;"	p	line:32
 Missing Vault or secrets	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Missing Vault or secrets$/;"	s	line:45
 Modifier la liste des extensions	ansible/README.md	/^### Modifier la liste des extensions$/;"	S	line:857	section:Installer Mviewer Galaxy avec Ansible""Ajouter ou mettre à jour les extensions GeoServer
-Modifier la liste des extensions	docs/src/content/docs/guides/ansible/environnement.md	/^### Modifier la liste des extensions$/;"	S	line:407	section:Ajouter ou mettre à jour les extensions GeoServer
+Modifier la liste des extensions	docs/src/content/docs/guides/ansible/environnement.md	/^### Modifier la liste des extensions$/;"	S	line:410	section:Ajouter ou mettre à jour les extensions GeoServer
 Modifier les identifiants PostgreSQL	ansible/README.md	/^### Modifier les identifiants PostgreSQL$/;"	S	line:979	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
-Modifier les pages	docs/README.md	/^## Modifier les pages$/;"	s	line:61	chapter:Documentation Mviewer Galaxy
+Modifier les pages	docs/README.md	/^## Modifier les pages$/;"	s	line:62	chapter:Documentation Mviewer Galaxy
 Mviewer Galaxy — Votre territoire, de nouvelles perspectives	home/index.html	/^    <title>Mviewer Galaxy — Votre territoire, de nouvelles perspectives<\/title>$/;"	j	line:8
 Mviewer | Catalogue des cartes	catalogue/index.html	/^    <title>Mviewer | Catalogue des cartes<\/title>$/;"	j	line:6
 Network access	docs/src/content/docs/en/guides/geoserver-docker.md	/^### Network access$/;"	S	line:102	section:Use the Compose PostgreSQL/PostGIS service
 NoRedirect	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^class NoRedirect(urllib.request.HTTPRedirectHandler):$/;"	c	line:15
+OIDC sign-in with Authlib	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^### OIDC sign-in with Authlib$/;"	S	line:123	section:Docker configuration
+OIDC sign-in with Authlib	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^### OIDC sign-in with Authlib$/;"	S	line:44	section:Ansible configuration
 Obtenir ou conserver le certificat Let's Encrypt	ansible/roles/nginx/tasks/https.yml	/^- name: Obtenir ou conserver le certificat Let's Encrypt$/;"	p	line:31
-One Vault for application secrets	docs/src/content/docs/en/guides/ansible/environnement.md	/^## One Vault for application secrets$/;"	s	line:132
-Open the applications	docs/src/content/docs/en/guides/demarrage.md	/^## Open the applications$/;"	s	line:105
+One Vault for application secrets	docs/src/content/docs/en/guides/ansible/environnement.md	/^## One Vault for application secrets$/;"	s	line:135
+Open the applications	docs/src/content/docs/en/guides/demarrage.md	/^## Open the applications$/;"	s	line:106
 Organisation	README.md	/^## Organisation$/;"	s	line:6	chapter:mviewer-galaxy
 Organisation	catalogue/README.md	/^## Organisation$/;"	s	line:7	chapter:Catalogue des cartes Mviewer Galaxy
-Organisation Studio	docs/src/content/docs/reference/oidc.md	/^## Organisation Studio$/;"	s	line:66
-Ouvrir les applications	docs/src/content/docs/guides/demarrage.md	/^## Ouvrir les applications$/;"	s	line:106
-Overall installation plan	docs/src/content/docs/en/guides/installation-ansible.md	/^## Overall installation plan$/;"	s	line:17
+Organisation Studio	docs/src/content/docs/reference/oidc.md	/^## Organisation Studio$/;"	s	line:69
+Ouvrir les applications	docs/src/content/docs/guides/demarrage.md	/^## Ouvrir les applications$/;"	s	line:107
+Overall installation plan	docs/src/content/docs/en/guides/installation-ansible.md	/^## Overall installation plan$/;"	s	line:20
 Paramètres de connexion Studio	docs/src/content/docs/guides/environnement.md	/^## Paramètres de connexion Studio$/;"	s	line:92
 Passer du serveur local au serveur distant	docs/src/content/docs/guides/authentification/keycloak/distant.md	/^## Passer du serveur local au serveur distant$/;"	s	line:66
-Passer à la configuration	docs/src/content/docs/reference/oidc.md	/^## Passer à la configuration$/;"	s	line:104
-Paths and versions	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Paths and versions$/;"	s	line:440
-Personnalisation de l’installation	docs/src/content/docs/guides/installation-ansible.md	/^## Personnalisation de l’installation$/;"	s	line:142
+Passer à la configuration	docs/src/content/docs/reference/oidc.md	/^## Passer à la configuration$/;"	s	line:107
+Paths and versions	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Paths and versions$/;"	s	line:443
+Personnalisation de l’installation	docs/src/content/docs/guides/installation-ansible.md	/^## Personnalisation de l’installation$/;"	s	line:145
 Personnaliser et redéployer l’accueil	ansible/README.md	/^## Personnaliser et redéployer l’accueil$/;"	s	line:581	chapter:Installer Mviewer Galaxy avec Ansible
-Personnaliser les comptes de service et applicatifs	docs/src/content/docs/guides/installation-ansible.md	/^### Personnaliser les comptes de service et applicatifs$/;"	S	line:279	section:Personnalisation de l’installation
+Personnaliser les comptes de service et applicatifs	docs/src/content/docs/guides/installation-ansible.md	/^### Personnaliser les comptes de service et applicatifs$/;"	S	line:282	section:Personnalisation de l’installation
 Placer le port dans le fichier du proxy	docs/src/content/docs/guides/environnement.md	/^## Placer le port dans le fichier du proxy$/;"	s	line:51
-Plan général des étapes d'installation	docs/src/content/docs/guides/installation-ansible.md	/^## Plan général des étapes d'installation$/;"	s	line:20
+Plan général des étapes d'installation	docs/src/content/docs/guides/installation-ansible.md	/^## Plan général des étapes d'installation$/;"	s	line:23
 PostgreSQL connection refused	docs/src/content/docs/en/guides/ansible/depannage.md	/^## PostgreSQL connection refused$/;"	s	line:126
 PostgresDeploymentTests	docker/tests/test_postgres.py	/^class PostgresDeploymentTests(unittest.TestCase):$/;"	c	line:24
 Prepare an OIDC connection	docs/src/content/docs/en/guides/authentification/geonode/index.md	/^## Prepare an OIDC connection$/;"	s	line:10
 Prepare credentials before startup	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Prepare credentials before startup$/;"	s	line:8
 Prepare information for users	docs/src/content/docs/en/reference/cookies.md	/^## Prepare information for users$/;"	s	line:41
-Prepare network access before installation	docs/src/content/docs/en/guides/installation-ansible.md	/^### Prepare network access before installation$/;"	S	line:416	section:Prepare the GIS database
-Prepare the GIS database	docs/src/content/docs/en/guides/installation-ansible.md	/^## Prepare the GIS database$/;"	s	line:367
-Prepare the GeoServer archive with extensions	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Prepare the GeoServer archive with extensions$/;"	S	line:310	section:Add or update GeoServer extensions
+Prepare network access before installation	docs/src/content/docs/en/guides/installation-ansible.md	/^### Prepare network access before installation$/;"	S	line:419	section:Prepare the GIS database
+Prepare the GIS database	docs/src/content/docs/en/guides/installation-ansible.md	/^## Prepare the GIS database$/;"	s	line:370
+Prepare the GeoServer archive with extensions	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Prepare the GeoServer archive with extensions$/;"	S	line:313	section:Add or update GeoServer extensions
 Prepare the client	docs/src/content/docs/en/guides/authentification/keycloak/distant.md	/^## Prepare the client$/;"	s	line:8
 Prepare the control machine	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Prepare the control machine$/;"	s	line:10
 Prepare the repository	docs/src/content/docs/en/guides/demarrage.md	/^## Prepare the repository$/;"	s	line:8
-Prerequisites	docs/src/content/docs/en/guides/installation-ansible.md	/^## Prerequisites$/;"	s	line:67
+Prerequisites	docs/src/content/docs/en/guides/installation-ansible.md	/^## Prerequisites$/;"	s	line:70
 Préparer automatiquement la distribution de la première installation	ansible/roles/geoserver/tasks/distribution.yml	/^- name: Préparer automatiquement la distribution de la première installation$/;"	p	line:11
 Préparer et vérifier la distribution GeoServer	ansible/roles/geoserver/tasks/main.yml	/^- name: Préparer et vérifier la distribution GeoServer$/;"	p	line:29
-Préparer la base de données SIG	docs/src/content/docs/guides/installation-ansible.md	/^## Préparer la base de données SIG$/;"	s	line:378
+Préparer la base de données SIG	docs/src/content/docs/guides/installation-ansible.md	/^## Préparer la base de données SIG$/;"	s	line:381
 Préparer la carte de repli de l'accueil	ansible/roles/nginx/tasks/main.yml	/^- name: Préparer la carte de repli de l'accueil$/;"	p	line:23
 Préparer le cache local et le répertoire de sortie	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Préparer le cache local et le répertoire de sortie$/;"	p	line:12
 Préparer le client	docs/src/content/docs/guides/authentification/keycloak/distant.md	/^## Préparer le client$/;"	s	line:8
 Préparer le dépôt	docs/src/content/docs/guides/demarrage.md	/^## Préparer le dépôt$/;"	s	line:8
 Préparer le poste de contrôle	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Préparer le poste de contrôle$/;"	s	line:12
 Préparer les accès avant le démarrage	docs/src/content/docs/guides/geoserver-docker.md	/^## Préparer les accès avant le démarrage$/;"	s	line:13
-Préparer les accès réseau avant l'installation	docs/src/content/docs/guides/installation-ansible.md	/^### Préparer les accès réseau avant l'installation$/;"	S	line:430	section:Préparer la base de données SIG
+Préparer les accès réseau avant l'installation	docs/src/content/docs/guides/installation-ansible.md	/^### Préparer les accès réseau avant l'installation$/;"	S	line:433	section:Préparer la base de données SIG
 Préparer les journaux sans modifier leurs dates	ansible/roles/logging/tasks/main.yml	/^- name: Préparer les journaux sans modifier leurs dates$/;"	p	line:25
 Préparer localement GeoServer avec ses extensions	ansible/playbooks/prepare_geoserver.yml	/^- name: Préparer localement GeoServer avec ses extensions$/;"	p	line:2
 Préparer l’archive GeoServer avec ses extensions	ansible/README.md	/^### Préparer l’archive GeoServer avec ses extensions$/;"	S	line:802	section:Installer Mviewer Galaxy avec Ansible""Ajouter ou mettre à jour les extensions GeoServer
-Préparer l’archive GeoServer avec ses extensions	docs/src/content/docs/guides/ansible/environnement.md	/^### Préparer l’archive GeoServer avec ses extensions$/;"	S	line:352	section:Ajouter ou mettre à jour les extensions GeoServer
+Préparer l’archive GeoServer avec ses extensions	docs/src/content/docs/guides/ansible/environnement.md	/^### Préparer l’archive GeoServer avec ses extensions$/;"	S	line:355	section:Ajouter ou mettre à jour les extensions GeoServer
 Préparer l’information des utilisateurs	docs/src/content/docs/reference/cookies.md	/^## Préparer l’information des utilisateurs$/;"	s	line:43
 Préparer une connexion OIDC	docs/src/content/docs/guides/authentification/geonode/index.md	/^## Préparer une connexion OIDC$/;"	s	line:10
-Prérequis	docs/src/content/docs/guides/installation-ansible.md	/^## Prérequis$/;"	s	line:69
+Prérequis	docs/src/content/docs/guides/installation-ansible.md	/^## Prérequis$/;"	s	line:72
 Présenter la base PostgreSQL retenue	ansible/roles/postgres/tasks/main.yml	/^- name: Présenter la base PostgreSQL retenue$/;"	p	line:98
 Préserver les dossiers existants avant leur remplacement	ansible/roles/mviewer/tasks/main.yml	/^- name: Préserver les dossiers existants avant leur remplacement$/;"	p	line:42
 Prévoir le déploiement de la version Mviewer demandée	ansible/roles/upgrade_mviewer/tasks/main.yml	/^- name: Prévoir le déploiement de la version Mviewer demandée$/;"	p	line:20
 Prévoir les changements des bibliothèques sans modifier GeoServer	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Prévoir les changements des bibliothèques sans modifier GeoServer$/;"	p	line:43
+Public access	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^### Public access$/;"	S	line:113	section:Docker configuration
+Public access	docs/src/content/docs/en/guides/commun/authentification-studio.md	/^### Public access$/;"	S	line:31	section:Ansible configuration
 Publier en HTTPS	docs/src/content/docs/guides/authentification/keycloak/distant.md	/^## Publier en HTTPS$/;"	s	line:80
 Publish over HTTPS	docs/src/content/docs/en/guides/authentification/keycloak/distant.md	/^## Publish over HTTPS$/;"	s	line:70
 Put the port in the proxy file	docs/src/content/docs/en/guides/environnement.md	/^## Put the port in the proxy file$/;"	s	line:45
@@ -4183,7 +4201,7 @@ Redémarrer uniquement le cluster actif dont la configuration a changé	ansible/
 Reload postgresql access	ansible/roles/postgres/handlers/main.yml	/^- name: Reload postgresql access$/;"	p	line:14
 Remove the test environment	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Remove the test environment$/;"	s	line:244
 Remplacer automatiquement l’administrateur GeoServer	ansible/README.md	/^### Remplacer automatiquement l’administrateur GeoServer$/;"	S	line:292	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
-Remplacer automatiquement l’administrateur GeoServer	docs/src/content/docs/guides/installation-ansible.md	/^#### Remplacer automatiquement l’administrateur GeoServer$/;"	t	line:306	subsection:Personnalisation de l’installation""Personnaliser les comptes de service et applicatifs
+Remplacer automatiquement l’administrateur GeoServer	docs/src/content/docs/guides/installation-ansible.md	/^#### Remplacer automatiquement l’administrateur GeoServer$/;"	t	line:309	subsection:Personnalisation de l’installation""Personnaliser les comptes de service et applicatifs
 Remplacer l'administrateur GeoServer par défaut	ansible/playbooks/geoserver_admin.yml	/^- name: Remplacer l'administrateur GeoServer par défaut$/;"	p	line:2
 Remplacer l’administrateur par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Remplacer l’administrateur par défaut$/;"	s	line:280
 Renewal	docs/src/content/docs/en/guides/commun/https.md	/^### Renewal$/;"	S	line:175	section:TLS certificates for the external reverse proxy
@@ -4203,29 +4221,29 @@ Retirer l'ancien site Galaxy après activation du nouveau	ansible/roles/nginx/ta
 Retirer les anciens marqueurs réseau Galaxy	ansible/roles/postgres/tasks/access.yml	/^- name: Retirer les anciens marqueurs réseau Galaxy$/;"	p	line:2
 Retirer uniquement l'ancienne rotation Galaxy identifiée	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Retirer uniquement l'ancienne rotation Galaxy identifiée$/;"	p	line:69
 Retrouver les données et consulter les journaux	ansible/README.md	/^## Retrouver les données et consulter les journaux$/;"	s	line:1123	chapter:Installer Mviewer Galaxy avec Ansible
-Retrouver les paramètres de Studio	docs/src/content/docs/reference/oidc.md	/^## Retrouver les paramètres de Studio$/;"	s	line:43
+Retrouver les paramètres de Studio	docs/src/content/docs/reference/oidc.md	/^## Retrouver les paramètres de Studio$/;"	s	line:46
 Review cookies when adding a service	docs/src/content/docs/en/reference/cookies.md	/^## Review cookies when adding a service$/;"	s	line:52
 Rotation des journaux	docs/src/content/docs/guides/ansible/depannage.md	/^## Rotation des journaux$/;"	s	line:229
-Run a single role or upgrade	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Run a single role or upgrade$/;"	s	line:461
+Run a single role or upgrade	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Run a single role or upgrade$/;"	s	line:464
 Run the deployment	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Run the deployment$/;"	s	line:118
 Réexaminer les cookies lors d’un ajout de service	docs/src/content/docs/reference/cookies.md	/^## Réexaminer les cookies lors d’un ajout de service$/;"	s	line:55
 Rétablir les journaux PostgreSQL hors de Galaxy	ansible/roles/postgres/tasks/uninstall.yml	/^- name: Rétablir les journaux PostgreSQL hors de Galaxy$/;"	p	line:25
 Réutiliser la base SIG existante ou la créer si absente	ansible/roles/postgres/tasks/main.yml	/^- name: Réutiliser la base SIG existante ou la créer si absente$/;"	p	line:85
 SQL	docker/postgres/20-galaxy.sh	/^    --set galaxy_password="$GALAXY_PASSWORD" <<'SQL'$/;"	h	line:10
-SSH connection and public domain	docs/src/content/docs/en/guides/ansible/environnement.md	/^## SSH connection and public domain$/;"	s	line:41
+SSH connection and public domain	docs/src/content/docs/en/guides/ansible/environnement.md	/^## SSH connection and public domain$/;"	s	line:44
 Sauvegarder l'ancien fichier avant migration	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Sauvegarder l'ancien fichier avant migration$/;"	p	line:17
 Sauvegarder l'ancienne rotation hors du répertoire actif	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Sauvegarder l'ancienne rotation hors du répertoire actif$/;"	p	line:58
 Sauvegarder le dossier hors du dépôt sans supprimer son contenu	ansible/roles/mviewer/tasks/preserve_directory.yml	/^- name: Sauvegarder le dossier hors du dépôt sans supprimer son contenu$/;"	p	line:21
-Set the site parameters	docs/src/content/docs/en/guides/installation-ansible.md	/^### Set the site parameters$/;"	S	line:223	section:Customize the installation
+Set the site parameters	docs/src/content/docs/en/guides/installation-ansible.md	/^### Set the site parameters$/;"	S	line:226	section:Customize the installation
 Si vous n'avez pas encore de certificats	docs/src/content/docs/guides/commun/https.md	/^### Si vous n'avez pas encore de certificats$/;"	S	line:176	section:Certificats TLS du reverse proxy externe
 Signaler le contrôle Git différé	ansible/roles/check/tasks/main.yml	/^- name: Signaler le contrôle Git différé$/;"	p	line:112
 Signaler les limites de la simulation des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Signaler les limites de la simulation des extensions$/;"	p	line:101
 Simuler les changements	ansible/README.md	/^### Simuler les changements$/;"	S	line:433	section:Installer Mviewer Galaxy avec Ansible""8. Simuler puis déployer
-Site nginx dédié	docs/src/content/docs/guides/installation-ansible.md	/^## Site nginx dédié$/;"	s	line:570
+Site nginx dédié	docs/src/content/docs/guides/installation-ansible.md	/^## Site nginx dédié$/;"	s	line:573
 Start and test sign-in	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## Start and test sign-in$/;"	s	line:58
-Start the services	docs/src/content/docs/en/guides/demarrage.md	/^## Start the services$/;"	s	line:68
+Start the services	docs/src/content/docs/en/guides/demarrage.md	/^## Start the services$/;"	s	line:69
 Studio connection settings	docs/src/content/docs/en/guides/environnement.md	/^## Studio connection settings$/;"	s	line:78
-Studio organization	docs/src/content/docs/en/reference/oidc.md	/^## Studio organization$/;"	s	line:65
+Studio organization	docs/src/content/docs/en/reference/oidc.md	/^## Studio organization$/;"	s	line:68
 Studio returns a 502 error	docs/src/content/docs/en/guides/depannage.md	/^## Studio returns a 502 error$/;"	s	line:36
 Supprimer l'ancienne sauvegarde si le remplacement est autorisé	ansible/roles/mviewer/tasks/preserve_directory.yml	/^- name: Supprimer l'ancienne sauvegarde si le remplacement est autorisé$/;"	p	line:13
 Supprimer l'environnement de test	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Supprimer l'environnement de test$/;"	s	line:247
@@ -4236,17 +4254,17 @@ Sélectionner le cluster du port configuré	ansible/roles/postgres/tasks/detect_
 TLS certificates for the external reverse proxy	docs/src/content/docs/en/guides/commun/https.md	/^## TLS certificates for the external reverse proxy$/;"	s	line:134
 The `.index` directory	docs/src/content/docs/en/reference/indexation.md	/^## The `.index` directory$/;"	s	line:8
 The configured port does not change	docs/src/content/docs/en/guides/depannage.md	/^## The configured port does not change$/;"	s	line:50
-Traductions	docs/README.md	/^## Traductions$/;"	s	line:109	chapter:Documentation Mviewer Galaxy
+Traductions	docs/README.md	/^## Traductions$/;"	s	line:110	chapter:Documentation Mviewer Galaxy
 Troubleshoot the target	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Troubleshoot the target$/;"	s	line:224
 Télécharger et vérifier les archives des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Télécharger et vérifier les archives des extensions$/;"	p	line:31
 Télécharger la distribution officielle sur le poste de contrôle	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Télécharger la distribution officielle sur le poste de contrôle$/;"	p	line:21
 Télécharger les extensions vérifiées sur le poste de contrôle	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Télécharger les extensions vérifiées sur le poste de contrôle$/;"	p	line:29
 URL HTTPS ou redirection OIDC incorrecte	docs/src/content/docs/guides/ansible/depannage.md	/^## URL HTTPS ou redirection OIDC incorrecte$/;"	s	line:213
-Un Vault pour les secrets des applications	docs/src/content/docs/guides/ansible/environnement.md	/^## Un Vault pour les secrets des applications$/;"	s	line:171
+Un Vault pour les secrets des applications	docs/src/content/docs/guides/ansible/environnement.md	/^## Un Vault pour les secrets des applications$/;"	s	line:174
 Understand origins	docs/src/content/docs/en/guides/commun/cors.md	/^## Understand origins$/;"	s	line:12
 Understand the two loading mechanisms	docs/src/content/docs/en/guides/environnement.md	/^## Understand the two loading mechanisms$/;"	s	line:21
-Uninstall Galaxy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Uninstall Galaxy$/;"	s	line:695
-Update Mviewer	docs/src/content/docs/en/guides/installation-ansible.md	/^## Update Mviewer$/;"	s	line:673
+Uninstall Galaxy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Uninstall Galaxy$/;"	s	line:698
+Update Mviewer	docs/src/content/docs/en/guides/installation-ansible.md	/^## Update Mviewer$/;"	s	line:676
 Update and keep the index locally	docs/src/content/docs/en/reference/indexation.md	/^## Update and keep the index locally$/;"	s	line:90
 Update the home-page colors and image	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Update the home-page colors and image$/;"	s	line:148
 Use an existing database	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Use an existing database$/;"	s	line:167
@@ -4260,10 +4278,10 @@ Valider les URL et empreintes des extensions	ansible/roles/geoserver_extensions/
 Valider nginx	ansible/roles/nginx/handlers/main.yml	/^- name: Valider nginx$/;"	p	line:2
 Valider nginx avant la demande du certificat	ansible/roles/nginx/tasks/https.yml	/^- name: Valider nginx avant la demande du certificat$/;"	p	line:26
 Valider postgresql.conf sans démarrer ni modifier le serveur	ansible/roles/postgres/tasks/access.yml	/^- name: Valider postgresql.conf sans démarrer ni modifier le serveur$/;"	p	line:37
-Variables by application	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Variables by application$/;"	s	line:22
+Variables by application	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Variables by application$/;"	s	line:25
 Variables complémentaires	docs/src/content/docs/guides/environnement.md	/^## Variables complémentaires$/;"	s	line:114
-Variables par application	docs/src/content/docs/guides/ansible/environnement.md	/^## Variables par application$/;"	s	line:24
-Verify installation	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Verify installation$/;"	S	line:434	section:Add or update GeoServer extensions
+Variables par application	docs/src/content/docs/guides/ansible/environnement.md	/^## Variables par application$/;"	s	line:27
+Verify installation	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Verify installation$/;"	S	line:437	section:Add or update GeoServer extensions
 Volumes and permissions	docs/src/content/docs/en/guides/exploitation.md	/^## Volumes and permissions$/;"	s	line:8
 Volumes et permissions	docs/src/content/docs/guides/exploitation.md	/^## Volumes et permissions$/;"	s	line:8
 Votre territoire.De nouvellesperspectives.	home/index.html	/^          <h1 id="hero-title">Votre territoire.<br>De nouvelles<br><em>perspectives.<\/em><\/h1>$/;"	h	line:42
@@ -4276,7 +4294,7 @@ Vérifier l'archive locale avant toute installation	ansible/roles/geoserver_exte
 Vérifier l'archive préparée sur le poste de contrôle	ansible/roles/geoserver/tasks/distribution.yml	/^- name: Vérifier l'archive préparée sur le poste de contrôle$/;"	p	line:38
 Vérifier l'emplacement de sauvegarde du dossier	ansible/roles/mviewer/tasks/preserve_directory.yml	/^- name: Vérifier l'emplacement de sauvegarde du dossier$/;"	p	line:2
 Vérifier l'installation	ansible/README.md	/^### Vérifier l'installation$/;"	S	line:931	section:Installer Mviewer Galaxy avec Ansible""Ajouter ou mettre à jour les extensions GeoServer
-Vérifier l'installation	docs/src/content/docs/guides/ansible/environnement.md	/^### Vérifier l'installation$/;"	S	line:481	section:Ajouter ou mettre à jour les extensions GeoServer
+Vérifier l'installation	docs/src/content/docs/guides/ansible/environnement.md	/^### Vérifier l'installation$/;"	S	line:484	section:Ajouter ou mettre à jour les extensions GeoServer
 Vérifier la cible et les prérequis	docs/src/content/docs/guides/ansible/depannage.md	/^## Vérifier la cible et les prérequis$/;"	s	line:13
 Vérifier la présence du répertoire des bibliothèques GeoServer	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Vérifier la présence du répertoire des bibliothèques GeoServer$/;"	p	line:5
 Vérifier la présence du site Galaxy	ansible/roles/nginx/tasks/https.yml	/^- name: Vérifier la présence du site Galaxy$/;"	p	line:2
@@ -4299,10 +4317,10 @@ Vérifier les liens des répertoires partagés avant la mise à jour	ansible/rol
 Vérifier les noms des répertoires partagés	ansible/roles/mviewer/tasks/main.yml	/^- name: Vérifier les noms des répertoires partagés$/;"	p	line:17
 Vérifier les paramètres GeoServer	ansible/roles/geoserver/tasks/main.yml	/^- name: Vérifier les paramètres GeoServer$/;"	p	line:11
 Vérifier les paramètres réseau PostgreSQL	ansible/roles/postgres/tasks/main.yml	/^- name: Vérifier les paramètres réseau PostgreSQL$/;"	p	line:2
-Vérifier les prérequis	docs/src/content/docs/guides/installation-ansible.md	/^### Vérifier les prérequis$/;"	S	line:82	section:Prérequis
+Vérifier les prérequis	docs/src/content/docs/guides/installation-ansible.md	/^### Vérifier les prérequis$/;"	S	line:85	section:Prérequis
 Vérifier les sources statiques sur le poste de contrôle	ansible/roles/nginx/tasks/static.yml	/^- name: Vérifier les sources statiques sur le poste de contrôle$/;"	p	line:2
 Vérifier les variables PostgreSQL et leur mot de passe obligatoire	ansible/roles/postgres/tasks/main.yml	/^- name: Vérifier les variables PostgreSQL et leur mot de passe obligatoire$/;"	p	line:5
-Vérifier puis déployer	docs/src/content/docs/guides/installation-ansible.md	/^## Vérifier puis déployer$/;"	s	line:504
+Vérifier puis déployer	docs/src/content/docs/guides/installation-ansible.md	/^## Vérifier puis déployer$/;"	s	line:507
 Vérifier que le mode simulation dispose déjà de Python	ansible/roles/common/tasks/main.yml	/^- name: Vérifier que le mode simulation dispose déjà de Python$/;"	p	line:2
 Vérifier que le nouvel administrateur est distinct du compte à supprimer	ansible/roles/geoserver/tasks/main.yml	/^- name: Vérifier que le nouvel administrateur est distinct du compte à supprimer$/;"	p	line:22
 Vérifier que les noms partagés sont distincts	ansible/roles/mviewer/tasks/main.yml	/^- name: Vérifier que les noms partagés sont distincts$/;"	p	line:28
@@ -4476,10 +4494,11 @@ anonymousObject752077c21405	docs/astro.config.mjs	/^            { slug: 'guides\
 anonymousObject752077c21505	docs/astro.config.mjs	/^            {$/;"	v	line:87	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
 anonymousObject752077c21605	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	v	line:90	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
 anonymousObject752077c21705	docs/astro.config.mjs	/^        {$/;"	v	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c21805	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	v	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-anonymousObject752077c21905	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	v	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-anonymousObject752077c21a05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c21b05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+anonymousObject752077c21805	docs/astro.config.mjs	/^            { slug: 'guides\/commun\/authentification-studio' },$/;"	v	line:98	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+anonymousObject752077c21905	docs/astro.config.mjs	/^            { slug: 'guides\/commun\/https' },$/;"	v	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+anonymousObject752077c21a05	docs/astro.config.mjs	/^            { slug: 'guides\/commun\/cors' },$/;"	v	line:100	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+anonymousObject752077c21b05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:103	variable:anonymousObject752077c20105.anonymousObject752077c20205
+anonymousObject752077c21c05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:103	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05
 anonymousObject8a0894fe0105	header/config.js	/^    { label: "Explorer", href: "\/catalogue\/" },$/;"	v	line:12	property:window.HEADER_CONFIG
 anonymousObject8a0894fe0205	header/config.js	/^    { label: "Mviewer", href: "\/mviewer\/" },$/;"	v	line:13	property:window.HEADER_CONFIG
 anonymousObject8a0894fe0305	header/config.js	/^    { label: "Studio", href: "\/mviewerstudio\/" },$/;"	v	line:14	property:window.HEADER_CONFIG
@@ -4540,7 +4559,7 @@ authLink	header/header.js	/^const authLink = document.getElementById("auth-link"
 authorization	docker/geoserver/ConfigureOidc.java	/^    private static String authorization;$/;"	f	line:26	class:ConfigureOidc	file:
 authorization	docker/geoserver/ConfigurePostgis.java	/^    private static String authorization;$/;"	f	line:27	class:ConfigurePostgis	file:
 autogenerate	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:47	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05
-autogenerate	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.anonymousObject752077c21b05
+autogenerate	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:103	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05.anonymousObject752077c21c05
 aws4fetch	docs/package-lock.json	/^        "aws4fetch": "^1.0.20",$/;"	s	line:6572	object:packages.node_modules/unstorage.peerDependencies
 aws4fetch	docs/package-lock.json	/^        "aws4fetch": {$/;"	o	line:6621	object:packages.node_modules/unstorage.peerDependenciesMeta
 axobject-query	docs/package-lock.json	/^        "axobject-query": "^4.1.0",$/;"	s	line:2407	object:packages.node_modules/astro.dependencies
@@ -5210,7 +5229,7 @@ directAccessGrantsEnabled	resources/keycloak/mviewer-realm.json	/^      "directA
 direction	docs/package-lock.json	/^        "direction": "^2.0.0",$/;"	s	line:3535	object:packages.node_modules/hast-util-select.dependencies
 direction	docs/package-lock.json	/^        "direction": "cli.js"$/;"	s	line:2908	object:packages.node_modules/direction.bin
 directory	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:47	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05.autogenerate
-directory	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.anonymousObject752077c21b05.autogenerate
+directory	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:103	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05.anonymousObject752077c21c05.autogenerate
 display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:311	object:clientScopes.2.attributes
 display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:363	object:clientScopes.3.attributes
 display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:52	object:clientScopes.0.attributes
@@ -5248,7 +5267,7 @@ en	docs/astro.config.mjs	/^          translations: { en: 'Docker guide' },$/;"	p
 en	docs/astro.config.mjs	/^          translations: { en: 'Shared configuration' },$/;"	p	line:96	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.translations
 en	docs/astro.config.mjs	/^        en: { label: 'English', lang: 'en' },$/;"	p	line:26	property:anonymousObject752077c20105.anonymousObject752077c20205.locales
 en	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305.translations
-en	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.translations
+en	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:103	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05.translations
 enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:401	object:clients.0
 enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:457	object:clients.1
 enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:621	object:users.0
@@ -6497,8 +6516,8 @@ items	docs/astro.config.mjs	/^              items: [$/;"	p	line:64	variable:anon
 items	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	p	line:90	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
 items	docs/astro.config.mjs	/^          items: [$/;"	p	line:37	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
 items	docs/astro.config.mjs	/^          items: [$/;"	p	line:60	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-items	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-items	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+items	docs/astro.config.mjs	/^          items: [$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+items	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:103	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05
 jiti	docs/package-lock.json	/^        "jiti": ">=1.21.0",$/;"	s	line:6726	object:packages.node_modules/vite.peerDependencies
 jiti	docs/package-lock.json	/^        "jiti": {$/;"	o	line:6746	object:packages.node_modules/vite.peerDependenciesMeta
 js-yaml	docs/package-lock.json	/^        "js-yaml": "^4.1.1",$/;"	s	line:381	object:packages.node_modules/@astrojs/starlight.dependencies
@@ -6550,7 +6569,7 @@ label	docs/astro.config.mjs	/^          label: 'Guide Docker',$/;"	p	line:35	var
 label	docs/astro.config.mjs	/^        en: { label: 'English', lang: 'en' },$/;"	p	line:26	property:anonymousObject752077c20105.anonymousObject752077c20205.locales.en
 label	docs/astro.config.mjs	/^        root: { label: 'Français', lang: 'fr' },$/;"	p	line:25	property:anonymousObject752077c20105.anonymousObject752077c20205.locales.root
 label	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
-label	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+label	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:103	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05
 label	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "label": "OpenStreetMap classique",$/;"	s	line:40	object:app_conf.baselayers.osm
 label	header/config.js	/^    { label: "Explorer", href: "\/catalogue\/" },$/;"	p	line:12	variable:window.HEADER_CONFIG.anonymousObject8a0894fe0105
 label	header/config.js	/^    { label: "Mviewer", href: "\/mviewer\/" },$/;"	p	line:13	variable:window.HEADER_CONFIG.anonymousObject8a0894fe0205
@@ -9151,13 +9170,14 @@ slug	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/
 slug	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	p	line:90	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505.anonymousObject752077c21605
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/depannage' },$/;"	p	line:86	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21405
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/environnement' },$/;"	p	line:85	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21305
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/commun\/authentification-studio' },$/;"	p	line:98	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21805
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/commun\/cors' },$/;"	p	line:100	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21a05
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/commun\/https' },$/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21905
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/demarrage' },$/;"	p	line:38	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20505
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/depannage' },$/;"	p	line:54	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20e05
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/environnement' },$/;"	p	line:39	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20605
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/exploitation' },$/;"	p	line:53	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20d05
 slug	docs/astro.config.mjs	/^            { slug: 'guides\/geoserver-docker' },$/;"	p	line:40	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20705
-slug	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21805
-slug	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21905
 slug	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
 small	catalogue/css/bootstrap.css	/^small {$/;"	s	line:121
 small	catalogue/css/bootstrap.css	/^small,$/;"	s	line:354
@@ -9298,7 +9318,7 @@ translations	docs/astro.config.mjs	/^          translations: { en: 'Ansible guid
 translations	docs/astro.config.mjs	/^          translations: { en: 'Docker guide' },$/;"	p	line:36	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
 translations	docs/astro.config.mjs	/^          translations: { en: 'Shared configuration' },$/;"	p	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
 translations	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
-translations	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+translations	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:103	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21b05
 trim-lines	docs/package-lock.json	/^        "trim-lines": "^3.0.0",$/;"	s	line:4479	object:packages.node_modules/mdast-util-to-hast.dependencies
 trough	docs/package-lock.json	/^        "trough": "^2.0.0",$/;"	s	line:6387	object:packages.node_modules/unified.dependencies
 tslib	docs/package-lock.json	/^        "tslib": "^2.4.0"$/;"	s	line:2192	object:packages.node_modules/@tybys/wasm-util.dependencies

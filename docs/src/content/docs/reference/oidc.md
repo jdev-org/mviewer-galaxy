@@ -11,6 +11,9 @@ Studio utilise Authlib pour cette connexion, tandis que GeoServer dispose de
 son propre client et du connecteur `sec-oidc`. Les deux applications peuvent
 s’appuyer sur le même realm, avec des clients et des secrets distincts.
 
+Pour les exemples complets `site.yml`, Vault et Docker selon le mode choisi,
+consulter [Authentification de Studio](/mviewer-galaxy/guides/commun/authentification-studio/).
+
 ## Les termes à connaître
 
 | Terme | Rôle dans la connexion |

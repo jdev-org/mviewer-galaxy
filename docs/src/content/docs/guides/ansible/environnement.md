@@ -8,6 +8,9 @@ Pour personnaliser le déploiement, conserver les réglages propres au site dans
 depuis `ansible/`, afin de charger `ansible.cfg` et ses modules locaux. Pour suivre
 la procédure de bout en bout, consulter le [guide d’installation](/mviewer-galaxy/guides/installation-ansible/).
 
+Pour choisir le mode public, OIDC ou proxy et retrouver les paramètres propres
+à chaque déploiement, consulter [Authentification de Studio](/mviewer-galaxy/guides/commun/authentification-studio/).
+
 ## Choisir le bon fichier
 
 | Fichier | Usage |

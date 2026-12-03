@@ -24,7 +24,8 @@ La rubrique **Installation** du guide Ansible donne accès aux étapes du parcou
 avec des ancres communes aux versions française et anglaise.
 
 Les sujets qui concernent les deux modes de déploiement se trouvent dans
-**Configuration commune** : **Reverse proxy et HTTPS** et **CORS et accès à GeoServer**.
+**Configuration commune** : **Authentification de Studio**, **Reverse proxy et HTTPS**
+et **CORS et accès à GeoServer**.
 Chaque guide renvoie vers ces pages au moment où elles deviennent utiles.
 **Accueil** et **Référence** complètent la navigation. Les anciennes URL HTTPS
 redirigent vers la rubrique commune, tandis que les anciennes URL sous
@@ -62,7 +63,7 @@ et conserve le pied de page Starlight.
 
 - `src/content/docs/index.mdx` : accueil.
 - `src/content/docs/guides/` : parcours de déploiement Docker et Ansible.
-- `src/content/docs/guides/commun/` : configuration HTTPS et CORS partagée entre les deux parcours ; les pages précisent les commandes propres à chaque déploiement.
+- `src/content/docs/guides/commun/` : modes d’authentification Studio, configuration HTTPS et CORS partagés entre les deux parcours ; les pages précisent les commandes propres à chaque déploiement.
 - `src/content/docs/guides/demarrage.md` : profils Docker cumulables, Mviewer toujours actif et Studio optionnel.
 - `src/content/docs/guides/geoserver-docker.md` : image officielle GeoServer, extensions montées depuis un dossier ou volume, profil PostgreSQL/PostGIS ou base existante et configuration REST.
 - `docker/.envs-geoserver-oidc.example` : paramètres du client Keycloak GeoServer et modèle du secret partagé à l’import du realm.

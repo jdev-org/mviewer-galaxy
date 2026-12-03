@@ -58,7 +58,8 @@ est hébergé localement, en suivant le [guide GeoServer et PostGIS](/mviewer-ga
 Le profil prépare automatiquement `sec-oidc` dans le montage et configure le
 filtre Keycloak après le démarrage.
 
-Si Studio est également activé, configurer Authlib pour le
+Si Studio est également activé, choisir son mode dans
+[Authentification de Studio](/mviewer-galaxy/guides/commun/authentification-studio/). Pour OIDC, configurer Authlib pour le
 [Keycloak local](/mviewer-galaxy/guides/authentification/keycloak/local/) ou
 [existant](/mviewer-galaxy/guides/authentification/keycloak/distant/).
 

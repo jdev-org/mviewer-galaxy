@@ -6,6 +6,9 @@ description: "Customize the inventory, variables, PostgreSQL, GeoServer and path
 Run commands from `ansible/` to load `ansible.cfg` and its local modules. For the full procedure,
 see [Installation](/mviewer-galaxy/en/guides/installation-ansible/).
 
+To choose public, OIDC or proxy mode and find deployment-specific settings,
+see [Studio authentication](/mviewer-galaxy/en/guides/commun/authentification-studio/).
+
 ## Choose the right file
 
 | File | Purpose |

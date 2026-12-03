@@ -191,3 +191,5 @@ docs/src/content/docs/reference/oidc.md : Notions OIDC, parcours de connexion et
 docs/src/content/docs/en/reference/oidc.md : Version anglaise : notions OIDC et paramètres Studio Docker et Ansible.
 docs/src/components/DocumentationFooter.astro : Pied de page commun avec mention de rédaction assistée par IA en français et en anglais.
 docker/docker-compose.proxy.example.yml : Surcharge Compose facultative transmettant les proxys de confiance à GeoServer.
+docs/src/content/docs/guides/commun/authentification-studio.md : Choix et configuration des modes public, Authlib OIDC et proxy de Studio pour Ansible et Docker.
+docs/src/content/docs/en/guides/commun/authentification-studio.md : Version anglaise : configuration des modes d’authentification Studio pour Ansible et Docker.

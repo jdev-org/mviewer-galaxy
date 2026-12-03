@@ -17,6 +17,9 @@ Par défaut, Studio est accessible sans authentification. Pour en contrôler
 l’accès, préparer un fournisseur d’identité externe, puis activer OIDC lors
 de la configuration décrite ci-dessous.
 
+Pour choisir le mode public, OIDC ou proxy et retrouver les paramètres propres
+à chaque déploiement, consulter [Authentification de Studio](/mviewer-galaxy/guides/commun/authentification-studio/).
+
 ## Plan général des étapes d'installation
 
 | Étape | Action | Résultat attendu |

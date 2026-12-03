@@ -14,6 +14,9 @@ Java 21, nginx and logrotate. Applications run as systemd services.
 Studio allows public access by default. To control access, enable OIDC with an
 external identity provider as described in the steps below.
 
+To choose public, OIDC or proxy mode and find deployment-specific settings,
+see [Studio authentication](/mviewer-galaxy/en/guides/commun/authentification-studio/).
+
 ## Overall installation plan
 
 | Step | Action | Expected result |

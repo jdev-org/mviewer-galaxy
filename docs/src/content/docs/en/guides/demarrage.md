@@ -57,7 +57,8 @@ secret for local GeoServer by following the
 The profile automatically prepares `sec-oidc` in the mount and configures the
 Keycloak filter after startup.
 
-If Studio is also enabled, configure Authlib for
+If Studio is also enabled, choose its mode in
+[Studio authentication](/mviewer-galaxy/en/guides/commun/authentification-studio/). For OIDC, configure Authlib for
 [local Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/local/) or
 [existing Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/distant/).
 

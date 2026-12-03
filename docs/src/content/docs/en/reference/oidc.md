@@ -10,6 +10,9 @@ provider such as Keycloak. In Mviewer Galaxy, Studio uses Authlib for this
 connection, while GeoServer uses its own client and the `sec-oidc` connector.
 Both applications can use the same realm, with separate clients and secrets.
 
+For complete `site.yml`, Vault and Docker examples for each mode,
+see [Studio authentication](/mviewer-galaxy/en/guides/commun/authentification-studio/).
+
 ## Key terms
 
 | Term | Role in sign-in |

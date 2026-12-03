@@ -94,7 +94,11 @@ export default defineConfig({
         {
           label: 'Configuration commune',
           translations: { en: 'Shared configuration' },
-          items: [{ slug: 'guides/commun/https' }, { slug: 'guides/commun/cors' }],
+          items: [
+            { slug: 'guides/commun/authentification-studio' },
+            { slug: 'guides/commun/https' },
+            { slug: 'guides/commun/cors' },
+          ],
         },
         { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { directory: 'reference' } }] },
       ],
