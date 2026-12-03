@@ -187,3 +187,5 @@ docker/geoserver/ConfigurePostgis.java : Création ou mise à jour REST de l’e
 docker/tests/test_geoserver_postgis.py : Tests Docker isolés du catalogue GeoServer et de sa connexion au propriétaire PostGIS.
 docs/src/content/docs/en/reference/indexation.md : Version anglaise : guide de génération, consultation et actualisation de l’index Universal Ctags.
 docs/src/content/docs/reference/indexation.md : Guide de génération, consultation et actualisation de l’index Universal Ctags.
+docs/src/content/docs/reference/oidc.md : Notions OIDC, parcours de connexion et correspondance des paramètres Studio Docker et Ansible.
+docs/src/content/docs/en/reference/oidc.md : Version anglaise : notions OIDC et paramètres Studio Docker et Ansible.

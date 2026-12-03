@@ -3884,6 +3884,7 @@ Configure SSH	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.
 Configure Studio	docs/src/content/docs/en/guides/authentification/keycloak/distant.md	/^## Configure Studio$/;"	s	line:14
 Configure Studio	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## Configure Studio$/;"	s	line:12
 Configure the Studio front end	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure the Studio front end$/;"	s	line:159
+Configure the applications	docs/src/content/docs/en/reference/oidc.md	/^## Configure the applications$/;"	s	line:64
 Configure the catalogue	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the catalogue$/;"	s	line:259
 Configure the official image and extensions	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the official image and extensions$/;"	s	line:8
 ConfigureOidc	docker/geoserver/ConfigureOidc.java	/^class ConfigureOidc {$/;"	c	line:22
@@ -4011,6 +4012,7 @@ Exécuter un rôle seul ou une mise à jour	docs/src/content/docs/guides/ansible
 Exécuter uniquement PostgreSQL ou GeoServer	ansible/README.md	/^## Exécuter uniquement PostgreSQL ou GeoServer$/;"	s	line:1011	chapter:Installer Mviewer Galaxy avec Ansible
 Faire écouter PostgreSQL sur les interfaces configurées	ansible/roles/postgres/tasks/access.yml	/^- name: Faire écouter PostgreSQL sur les interfaces configurées$/;"	p	line:18
 Fichier Vault ou secrets manquants	docs/src/content/docs/guides/ansible/depannage.md	/^## Fichier Vault ou secrets manquants$/;"	s	line:45
+Find Studio settings	docs/src/content/docs/en/reference/oidc.md	/^## Find Studio settings$/;"	s	line:42
 GIS database and network access	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GIS database and network access$/;"	s	line:106
 Generate test settings	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Generate test settings$/;"	s	line:82
 Generate the index	docs/src/content/docs/en/reference/indexation.md	/^## Generate the index$/;"	s	line:28
@@ -4029,6 +4031,7 @@ HTTP	docker/geoserver/ConfigureOidc.java	/^    private static final HttpClient H
 HTTP	docker/geoserver/ConfigurePostgis.java	/^    private static final HttpClient HTTP = HttpClient.newBuilder()$/;"	f	line:24	class:ConfigurePostgis	file:
 HTTPS inaccessible ou certificat invalide	docs/src/content/docs/guides/ansible/depannage.md	/^## HTTPS inaccessible ou certificat invalide$/;"	s	line:177
 Home page, header and catalogue	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Home page, header and catalogue$/;"	s	line:221
+How sign-in works	docs/src/content/docs/en/reference/oidc.md	/^## How sign-in works$/;"	s	line:27
 IMAGE	docker/tests/test_geoserver_postgis.py	/^IMAGE = 'docker.osgeo.org\/geoserver:3.0.2'$/;"	v	line:17
 Identifier l'ancien fichier géré par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancien fichier géré par Galaxy$/;"	p	line:7
 Identifier l'ancienne rotation gérée par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancienne rotation gérée par Galaxy$/;"	p	line:45
@@ -4064,9 +4067,12 @@ Installer uniquement les bibliothèques nouvelles ou modifiées	ansible/roles/ge
 Invalid redirect uri	docs/src/content/docs/en/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:25
 Invalid redirect uri	docs/src/content/docs/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:26
 Isoler le site nginx Galaxy	docs/src/content/docs/guides/ansible/environnement.md	/^## Isoler le site nginx Galaxy$/;"	s	line:103
+Key terms	docs/src/content/docs/en/reference/oidc.md	/^## Key terms$/;"	s	line:13
 Keycloak et OIDC par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Keycloak et OIDC par défaut$/;"	s	line:175
 Le dossier `.index`	docs/src/content/docs/reference/indexation.md	/^## Le dossier `.index`$/;"	s	line:8
+Le parcours de connexion	docs/src/content/docs/reference/oidc.md	/^## Le parcours de connexion$/;"	s	line:28
 Le port configuré ne change pas	docs/src/content/docs/guides/depannage.md	/^## Le port configuré ne change pas$/;"	s	line:59
+Les termes à connaître	docs/src/content/docs/reference/oidc.md	/^## Les termes à connaître$/;"	s	line:14
 Lier les répertoires partagés dans Mviewer	ansible/roles/mviewer/tasks/main.yml	/^- name: Lier les répertoires partagés dans Mviewer$/;"	p	line:72
 Lire la branche actuellement extraite	ansible/roles/upgrade_mviewer/tasks/main.yml	/^- name: Lire la branche actuellement extraite$/;"	p	line:32
 Lire la configuration front fournie par Studio	ansible/roles/mviewerstudio/tasks/main.yml	/^- name: Lire la configuration front fournie par Studio$/;"	p	line:60
@@ -4102,6 +4108,7 @@ Ouvrir les applications	docs/src/content/docs/guides/demarrage.md	/^## Ouvrir le
 Overall installation plan	docs/src/content/docs/en/guides/installation-ansible.md	/^## Overall installation plan$/;"	s	line:17
 Paramètres de connexion Studio	docs/src/content/docs/guides/environnement.md	/^## Paramètres de connexion Studio$/;"	s	line:87
 Passer du serveur local au serveur distant	docs/src/content/docs/guides/authentification/keycloak/distant.md	/^## Passer du serveur local au serveur distant$/;"	s	line:60
+Passer à la configuration	docs/src/content/docs/reference/oidc.md	/^## Passer à la configuration$/;"	s	line:65
 Paths and versions	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Paths and versions$/;"	s	line:387
 Personnalisation de l’installation	docs/src/content/docs/guides/installation-ansible.md	/^## Personnalisation de l’installation$/;"	s	line:142
 Personnaliser et redéployer l’accueil	ansible/README.md	/^## Personnaliser et redéployer l’accueil$/;"	s	line:577	chapter:Installer Mviewer Galaxy avec Ansible
@@ -4173,6 +4180,7 @@ Retirer l'ancien site Galaxy après activation du nouveau	ansible/roles/nginx/ta
 Retirer les anciens marqueurs réseau Galaxy	ansible/roles/postgres/tasks/access.yml	/^- name: Retirer les anciens marqueurs réseau Galaxy$/;"	p	line:2
 Retirer uniquement l'ancienne rotation Galaxy identifiée	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Retirer uniquement l'ancienne rotation Galaxy identifiée$/;"	p	line:69
 Retrouver les données et consulter les journaux	ansible/README.md	/^## Retrouver les données et consulter les journaux$/;"	s	line:1118	chapter:Installer Mviewer Galaxy avec Ansible
+Retrouver les paramètres de Studio	docs/src/content/docs/reference/oidc.md	/^## Retrouver les paramètres de Studio$/;"	s	line:43
 Review cookies when adding a service	docs/src/content/docs/en/reference/cookies.md	/^## Review cookies when adding a service$/;"	s	line:30
 Rotation des journaux	docs/src/content/docs/guides/ansible/depannage.md	/^## Rotation des journaux$/;"	s	line:229
 Run a single role or upgrade	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Run a single role or upgrade$/;"	s	line:408
