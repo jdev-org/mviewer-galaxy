@@ -21,6 +21,18 @@ Pour le profil `geoserver`, renseigner le répertoire ou volume des extensions s
 Ce guide décrit aussi le profil `postgres` pour créer une base PostgreSQL/PostGIS,
 ou le raccordement à une base existante, et la configuration du catalogue par REST.
 
+Le profil `geoserver` active aussi la préparation des JAR `sec-oidc` et la
+configuration REST de Keycloak/OIDC. Avant le premier lancement, copier
+`.envs-geoserver-oidc.example` vers `.envs-geoserver-oidc` et y renseigner
+`GEOSERVER_OIDC_CLIENT_SECRET`. Ce secret est partagé avec le client `geoserver`
+du realm local par substitution de variable à l’import. Le fichier local est
+ignoré par Git.
+
+L’URL publique GeoServer se définit par `GEOSERVER_PUBLIC_URL` dans `.env.docker`.
+Le filtre conserve les accès locaux et configure les rôles Keycloak `ADMIN`
+et `USERS`. Le détail et le cas d’un Keycloak existant sont dans le
+[guide GeoServer](../docs/src/content/docs/guides/geoserver-docker.md#keycloak-et-oidc-par-défaut).
+
 Le remplacement du compte GeoServer `admin` est une tâche dédiée : renseigner
 `docker/.envs-geoserver` à partir du modèle voisin, puis lancer depuis `ansible/`
 `ansible-playbook playbooks/geoserver_admin.yml`. Le nouveau compte est créé et

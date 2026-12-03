@@ -52,6 +52,7 @@ sélectionner **Pages → Source → GitHub Actions**.
 - `src/content/docs/guides/` : parcours de démarrage et exploitation.
 - `src/content/docs/guides/demarrage.md` : profils Docker cumulables, Mviewer toujours actif et Studio optionnel.
 - `src/content/docs/guides/geoserver-docker.md` : image officielle GeoServer, extensions montées depuis un dossier ou volume, profil PostgreSQL/PostGIS ou base existante et configuration REST.
+- `docker/.envs-geoserver-oidc.example` : paramètres du client Keycloak GeoServer et modèle du secret partagé à l’import du realm.
 - `src/content/docs/guides/installation-ansible.md` : installation native, configuration PostgreSQL et GeoServer, chemins et vérifications.
 - `src/content/docs/guides/ansible/` : répartition des variables dans `common.yml` et les cinq fichiers applicatifs, gestion du Vault, liste des extensions GeoServer (URL et empreintes), mise à jour dédiée et dépannage Ansible.
 - `src/content/docs/guides/ansible/developpeur/` : tests du déploiement sur une cible Docker avec systemd et SSH.

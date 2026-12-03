@@ -32,7 +32,7 @@ GEOSERVER_EXTENSIONS_PATH=./geoserver/extensions
 
 - Pour DXF sans WPS, conserver la sortie WFS et écarter `gs-dxf-wps-*.jar`, comme dans la sélection Ansible.
 
-- Le montage est en lecture seule et `INSTALL_EXTENSIONS=false` : les bibliothèques sont fournies par le montage. Un dossier vide démarre GeoServer sans extension supplémentaire.
+- GeoServer lit le montage en lecture seule et `INSTALL_EXTENSIONS=false`. Le service de préparation écrit les JAR `sec-oidc` et leurs dépendances dans ce dossier avant le démarrage. Les autres extensions restent fournies par le montage.
 
 - Pour utiliser un volume Docker, définir `GEOSERVER_EXTENSIONS_PATH=geoserver_extensions` et alimenter le volume déclaré par la composition avec les JAR souhaités.
 
@@ -105,6 +105,82 @@ après pour inclure Mviewer Studio.
 - Pour une base sur l’hôte Docker, utiliser `host.docker.internal` ; `127.0.0.1` désigne le conteneur GeoServer lui-même. Configurer les interfaces PostgreSQL et `pg_hba.conf` pour autoriser le réseau Docker.
 
 - Pour passer d’un PostgreSQL Docker déjà démarré à une base externe, arrêter explicitement le service `postgres` ; retirer le profil ne l’arrête pas.
+
+## Keycloak et OIDC par défaut
+
+GeoServer 3 utilise le connecteur `sec-oidc`, qui remplace l’ancien adaptateur
+`sec-keycloak`. Le profil `geoserver` démarre deux tâches ponctuelles avec la
+même image officielle :
+
+| Service | Rôle |
+|---|---|
+| `geoserver-extensions` | Télécharge l’archive de l’extension correspondant à la version de l’image, extrait ses JAR dans le dossier/volume des extensions et conserve leurs empreintes. |
+| `geoserver-oidc` | Configure le filtre `keycloak` et les chaînes `web`, `rest` et `default` par REST, après le démarrage de GeoServer et du proxy. |
+
+Le serveur reste fourni par l’image officielle. Les extensions sont chargées
+depuis le montage, sans construction d’une image personnalisée.
+
+Avant le premier démarrage, copier `docker/.envs-geoserver-oidc.example` vers
+`docker/.envs-geoserver-oidc` et renseigner le secret client. Le fichier est
+ignoré par Git et partagé uniquement entre Keycloak et la tâche OIDC.
+
+| Variable | Valeur locale ou rôle |
+|---|---|
+| `GEOSERVER_PUBLIC_URL` dans `.env.docker` | `http://localhost/geoserver` ; URL de base publique, commune aux liens et callbacks OIDC. |
+| `GEOSERVER_OIDC_ENABLED` | `true` par défaut ; `false` désactive les deux tâches OIDC. |
+| `GEOSERVER_OIDC_ISSUER` | `http://localhost/keycloak/realms/mviewer` ; adresse publique de Keycloak. |
+| `GEOSERVER_OIDC_BACKEND_ISSUER` | `http://keycloak:8080/keycloak/realms/mviewer` ; adresse utilisée pour les jetons, les informations utilisateur et les clés de signature. |
+| `GEOSERVER_OIDC_CLIENT_ID` | `geoserver`, distinct du client Studio. |
+| `GEOSERVER_OIDC_CLIENT_SECRET` | Secret client aléatoire, injecté dans le realm local à l’import et utilisé par GeoServer. |
+| `GEOSERVER_OIDC_FILTER_NAME` | `keycloak`, intégré au chemin du callback. |
+
+Le realm local importe le client `geoserver` avec les callbacks suivants :
+
+- Connexion : `http://localhost/geoserver/web/login/oauth2/code/keycloak__oidc` ; le realm accepte également un port HTTP local explicite.
+
+- Retour après déconnexion : `http://localhost/geoserver/web/`.
+
+Les rôles du realm sont ajoutés au claim `roles` des jetons : `ADMIN` devient
+`ROLE_ADMINISTRATOR`, `USERS` devient `ROLE_USERS`. Le compte Keycloak `admin`
+peut donc administrer GeoServer ; `john.doe` et `test` restent des utilisateurs
+ordinaires. La connexion locale GeoServer et Basic Auth restent disponibles.
+Les droits d’accès aux couches ne sont pas modifiés.
+
+Démarrer les profils comme dans le [guide de démarrage](/mviewer-galaxy/guides/demarrage/),
+puis ouvrir `http://localhost/geoserver/web/` et utiliser le bouton OpenID Connect.
+Le point d’entrée direct est `/geoserver/web/oauth2/authorization/keycloak__oidc`.
+Les deux tâches doivent terminer avec un code de sortie `0`.
+Le filtre est créé lorsqu’il est absent ; une relance met à jour le filtre
+existant en conservant son identifiant attribué par GeoServer.
+
+Si le realm local a déjà été importé, ajouter le nouveau client dans Keycloak
+ou recréer le conteneur de développement Keycloak pour réimporter le realm.
+L’import au démarrage ignore un realm déjà présent.
+
+Pour un Keycloak existant, créer le client avec ces mêmes paramètres, remplacer
+les URL et le secret dans `.envs-geoserver-oidc`, puis omettre le profil `keycloak`.
+Adapter aussi les callbacks Keycloak si le domaine, le port ou le nom du filtre
+change. Pour un déploiement HTTPS, les URL publiques et internes doivent pointer
+vers les endpoints HTTPS correspondants ; la validation des signatures reste active.
+
+La tâche utilise le nouvel administrateur de `.envs-geoserver`. Lors de la toute
+première installation, elle peut utiliser les accès du compte initial renseignés
+dans ce fichier. Elle ne recrée pas ce compte s’il a été supprimé.
+
+Pour relancer uniquement la configuration après modification des paramètres :
+
+```bash
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile geoserver up -d --no-deps --force-recreate geoserver-oidc
+```
+
+La préparation est liée à la version exacte de l’image. Pour changer de version,
+préparer un dossier d’extensions adapté à cette nouvelle version plutôt que de
+mélanger les anciennes et nouvelles dépendances.
+
+Références : [migration vers sec-oidc](https://docs.geoserver.org/3.0.x/en/user/extensions/oidc/migrating/),
+[configuration Keycloak](https://docs.geoserver.org/main/en/user/extensions/oidc/oauth2/keycloak/),
+[variables d’import Keycloak](https://www.keycloak.org/server/importExport#_using_environment_variables_within_the_realm_configuration_files).
 
 ## Remplacer l’administrateur par défaut
 

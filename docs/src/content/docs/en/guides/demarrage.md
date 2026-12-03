@@ -21,6 +21,7 @@ Configure the following files:
 | `docker/.envs-proxy` | nginx server name and Studio prefix |
 | `docker/.envs-mviewerstudio` | Authlib, session and application paths |
 | `docker/.envs-keycloak` | Local Keycloak server |
+| `docker/.envs-geoserver-oidc` | GeoServer Keycloak client and OIDC URLs; create from the template and fill in |
 
 ## Choose the profiles
 
@@ -35,7 +36,7 @@ Mviewer and nginx always start. The `keycloak`, `geoserver`, `postgres` and
 | Existing Keycloak, GeoServer and PostgreSQL | None |
 | Add Mviewer Studio to any deployment | Add `studio` |
 
-- For local GeoServer, follow the [GeoServer and PostGIS guide](/mviewer-galaxy/en/guides/geoserver-docker/) to configure the extension mount and database credentials.
+- For local GeoServer, follow the [GeoServer and PostGIS guide](/mviewer-galaxy/en/guides/geoserver-docker/) to configure database credentials and the OIDC secret. The profile automatically prepares `sec-oidc` in the mount and configures the Keycloak filter after startup.
 
 - If Studio is enabled, configure Authlib for [local Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/local/) or [existing Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/distant/).
 

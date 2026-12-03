@@ -54,12 +54,25 @@ services:
       - ${MVIEWER_STORE_PATH:-../resources/mviewer/store}:/home/mvuser/store
       - ${MVIEWER_PUBLIC_PATH:-../resources/mviewer/public}:/home/mvuser/public
 
+  geoserver-extensions:
+    profiles: [geoserver]
+    image: ${GEOSERVER_IMAGE:-docker.osgeo.org/geoserver:3.0.2}
+    entrypoint: [bash, /opt/galaxy/prepare-oidc.sh]
+    env_file:
+      - path: ./.envs-geoserver-oidc
+        required: false
+    volumes:
+      - ./geoserver/prepare-oidc.sh:/opt/galaxy/prepare-oidc.sh:ro
+      - ${GEOSERVER_EXTENSIONS_PATH:-./geoserver/extensions}:/extensions
+
   geoserver:
     profiles: [geoserver]
     image: ${GEOSERVER_IMAGE:-docker.osgeo.org/geoserver:3.0.2}
     restart: unless-stopped
     init: true
     depends_on:
+      geoserver-extensions:
+        condition: service_completed_successfully
       postgres:
         condition: service_healthy
         required: false
@@ -73,8 +86,7 @@ services:
       SKIP_DEMO_DATA: "true"
       EXTRA_JAVA_OPTS: -Xms256m -Xmx1024m -XX:-UseBASE64Intrinsics
       CHANGE_OWNERSHIP_ON_FOLDERS: /usr/local/tomcat /opt/geoserver_data
-      PROXY_BASE_URL_HEADERS: "true"
-      PROXY_BASE_URL: "$${X-Forwarded-Proto}://$${X-Forwarded-Host}/geoserver http://127.0.0.1:8080/geoserver"
+      PROXY_BASE_URL: ${GEOSERVER_PUBLIC_URL:-http://localhost/geoserver}
     volumes:
       - geoserver_data:/opt/geoserver_data
       - ${GEOSERVER_EXTENSIONS_PATH:-./geoserver/extensions}:/opt/additional_libs:ro
@@ -83,6 +95,28 @@ services:
       timeout: 20s
       start_period: 60s
       retries: 30
+
+  geoserver-oidc:
+    profiles: [geoserver]
+    image: ${GEOSERVER_IMAGE:-docker.osgeo.org/geoserver:3.0.2}
+    entrypoint: [java, /opt/galaxy/ConfigureOidc.java]
+    depends_on:
+      geoserver:
+        condition: service_healthy
+      proxy:
+        condition: service_started
+      keycloak:
+        condition: service_healthy
+        required: false
+    env_file:
+      - path: ./.envs-geoserver
+        required: false
+      - path: ./.envs-geoserver-oidc
+        required: false
+    environment:
+      GEOSERVER_OIDC_PUBLIC_URL: ${GEOSERVER_PUBLIC_URL:-http://localhost/geoserver}
+    volumes:
+      - ./geoserver/ConfigureOidc.java:/opt/galaxy/ConfigureOidc.java:ro
 
   postgres:
     profiles: [postgres]
@@ -112,6 +146,8 @@ services:
     command: start-dev --import-realm
     env_file:
       - ./.envs-keycloak
+      - path: ./.envs-geoserver-oidc
+        required: false
     healthcheck:
       test:
         - CMD

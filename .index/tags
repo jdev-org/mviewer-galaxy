@@ -33,6 +33,14 @@
 !_TAG_KIND_DESCRIPTION!JSON	o,object	/objects/
 !_TAG_KIND_DESCRIPTION!JSON	s,string	/strings/
 !_TAG_KIND_DESCRIPTION!JSON	z,null	/nulls/
+!_TAG_KIND_DESCRIPTION!Java	a,annotation	/annotation declarations/
+!_TAG_KIND_DESCRIPTION!Java	c,class	/classes/
+!_TAG_KIND_DESCRIPTION!Java	e,enumConstant	/enum constants/
+!_TAG_KIND_DESCRIPTION!Java	f,field	/fields/
+!_TAG_KIND_DESCRIPTION!Java	g,enum	/enum types/
+!_TAG_KIND_DESCRIPTION!Java	i,interface	/interfaces/
+!_TAG_KIND_DESCRIPTION!Java	m,method	/methods/
+!_TAG_KIND_DESCRIPTION!Java	p,package	/packages/
 !_TAG_KIND_DESCRIPTION!JavaScript	C,constant	/constants/
 !_TAG_KIND_DESCRIPTION!JavaScript	G,getter	/getters/
 !_TAG_KIND_DESCRIPTION!JavaScript	M,field	/fields/
@@ -87,6 +95,7 @@
 !_TAG_PARSER_VERSION!HTML	0.0	/current.age/
 !_TAG_PARSER_VERSION!Iniconf	0.0	/current.age/
 !_TAG_PARSER_VERSION!JSON	0.0	/current.age/
+!_TAG_PARSER_VERSION!Java	0.0	/current.age/
 !_TAG_PARSER_VERSION!JavaScript	1.1	/current.age/
 !_TAG_PARSER_VERSION!Markdown	1.1	/current.age/
 !_TAG_PARSER_VERSION!Python	1.1	/current.age/
@@ -104,6 +113,7 @@
 !_TAG_ROLE_DESCRIPTION!HTML!class	attribute	/assigned as attributes/
 !_TAG_ROLE_DESCRIPTION!HTML!script	extFile	/referenced as external files/
 !_TAG_ROLE_DESCRIPTION!HTML!stylesheet	extFile	/referenced as external files/
+!_TAG_ROLE_DESCRIPTION!Java!package	imported	/imported package/
 !_TAG_ROLE_DESCRIPTION!JavaScript!function	foreigndecl	/declared in foreign languages/
 !_TAG_ROLE_DESCRIPTION!Python!function	entryPoint	/specified as an entry point/
 !_TAG_ROLE_DESCRIPTION!Python!module	entryPoint	/specified as a module of an entry point/
@@ -3276,6 +3286,44 @@
 0	docs/package-lock.json	/^        {$/;"	o	line:5602	array:packages.node_modules/postcss-nested.funding
 0	docs/tsconfig.json	/^    ".astro\/types.d.ts",$/;"	s	line:4	array:include
 0	docs/tsconfig.json	/^    "dist"$/;"	s	line:8	array:exclude
+0	resources/keycloak/mviewer-realm.json	/^          "jdev"$/;"	s	line:683	array:users.2.attributes.organizations
+0	resources/keycloak/mviewer-realm.json	/^          "mviewer"$/;"	s	line:629	array:users.0.attributes.organizations
+0	resources/keycloak/mviewer-realm.json	/^          "mviewer"$/;"	s	line:656	array:users.1.attributes.organizations
+0	resources/keycloak/mviewer-realm.json	/^        "ADMIN",$/;"	s	line:636	array:users.0.realmRoles
+0	resources/keycloak/mviewer-realm.json	/^        "USERS",$/;"	s	line:663	array:users.1.realmRoles
+0	resources/keycloak/mviewer-realm.json	/^        "USERS",$/;"	s	line:690	array:users.2.realmRoles
+0	resources/keycloak/mviewer-realm.json	/^        "\/mviewer"$/;"	s	line:633	array:users.0.groups
+0	resources/keycloak/mviewer-realm.json	/^        "\/mviewer"$/;"	s	line:660	array:users.1.groups
+0	resources/keycloak/mviewer-realm.json	/^        "\/mviewer"$/;"	s	line:687	array:users.2.groups
+0	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost",$/;"	s	line:417	array:clients.0.webOrigins
+0	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost",$/;"	s	line:474	array:clients.1.webOrigins
+0	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost\/geoserver\/web\/login\/oauth2\/code\/keycloak__oidc",$/;"	s	line:413	array:clients.0.redirectUris
+0	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost\/oauth2\/callback",$/;"	s	line:468	array:clients.1.redirectUris
+0	resources/keycloak/mviewer-realm.json	/^        "organization"$/;"	s	line:483	array:clients.1.optionalClientScopes
+0	resources/keycloak/mviewer-realm.json	/^        "profile",$/;"	s	line:421	array:clients.0.defaultClientScopes
+0	resources/keycloak/mviewer-realm.json	/^        "profile",$/;"	s	line:478	array:clients.1.defaultClientScopes
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:12	array:organizations.0.domains
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:17	array:organizations.0.members
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:314	array:clientScopes.2.protocolMappers
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:366	array:clientScopes.3.protocolMappers
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:426	array:clients.0.protocolMappers
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:55	array:clientScopes.0.protocolMappers
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:640	array:users.0.credentials
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:667	array:users.1.credentials
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:694	array:users.2.credentials
+0	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:96	array:clientScopes.1.protocolMappers
+0	resources/keycloak/mviewer-realm.json	/^      {$/;"	o	line:26	array:roles.realm
+0	resources/keycloak/mviewer-realm.json	/^    "organization"$/;"	s	line:393	array:defaultOptionalClientScopes
+0	resources/keycloak/mviewer-realm.json	/^    "profile",$/;"	s	line:388	array:defaultDefaultClientScopes
+0	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:397	array:clients
+0	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:41	array:groups
+0	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:46	array:clientScopes
+0	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:486	array:clients.1.protocolMappers
+0	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:6	array:organizations
+0	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:620	array:users
+0	resources/mviewerstudio/config.json	/^            "center": [-307903.74898791354, 6141345.088741366],$/;"	n	line:29	array:app_conf.map.center
+0	resources/mviewerstudio/config.json	/^            "csw": [{$/;"	o	line:172	array:app_conf.data_providers.csw
+0	resources/mviewerstudio/config.json	/^            "wms": [{$/;"	o	line:183	array:app_conf.data_providers.wms
 1	catalogue/data.json	/^      "title"$/;"	s	line:8	array:config.searchKeys
 1	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                6141345.088741366$/;"	n	line:31	array:app_conf.map.center
 1	docs/package-lock.json	/^        "https:\/\/opencollective.com\/debug"$/;"	s	line:5382	array:packages.node_modules/obug.funding
@@ -3311,19 +3359,79 @@
 1	docs/package-lock.json	/^        {$/;"	o	line:5578	array:packages.node_modules/postcss.funding
 1	docs/package-lock.json	/^        {$/;"	o	line:5606	array:packages.node_modules/postcss-nested.funding
 1	docs/tsconfig.json	/^    "**\/*"$/;"	s	line:5	array:include
+1	resources/keycloak/mviewer-realm.json	/^        "MVIEWER_ACCESS"$/;"	s	line:637	array:users.0.realmRoles
+1	resources/keycloak/mviewer-realm.json	/^        "MVIEWER_ACCESS"$/;"	s	line:664	array:users.1.realmRoles
+1	resources/keycloak/mviewer-realm.json	/^        "MVIEWER_ACCESS"$/;"	s	line:691	array:users.2.realmRoles
+1	resources/keycloak/mviewer-realm.json	/^        "email",$/;"	s	line:422	array:clients.0.defaultClientScopes
+1	resources/keycloak/mviewer-realm.json	/^        "email",$/;"	s	line:479	array:clients.1.defaultClientScopes
+1	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost:*"$/;"	s	line:418	array:clients.0.webOrigins
+1	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost:*"$/;"	s	line:475	array:clients.1.webOrigins
+1	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost:*\/geoserver\/web\/login\/oauth2\/code\/keycloak__oidc"$/;"	s	line:414	array:clients.0.redirectUris
+1	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost:*\/oauth2\/callback",$/;"	s	line:469	array:clients.1.redirectUris
+1	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:108	array:clientScopes.1.protocolMappers
+1	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:329	array:clientScopes.2.protocolMappers
+1	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:441	array:clients.0.protocolMappers
+1	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:70	array:clientScopes.0.protocolMappers
+1	resources/keycloak/mviewer-realm.json	/^      {$/;"	o	line:30	array:roles.realm
+1	resources/keycloak/mviewer-realm.json	/^    "email",$/;"	s	line:389	array:defaultDefaultClientScopes
+1	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:454	array:clients
+1	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:500	array:clients.1.protocolMappers
+1	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:647	array:users
+1	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:87	array:clientScopes
+1	resources/mviewerstudio/config.json	/^                {$/;"	o	line:177	array:app_conf.data_providers.csw
+1	resources/mviewerstudio/config.json	/^            "center": [-307903.74898791354, 6141345.088741366],$/;"	n	line:29	array:app_conf.map.center
 1. Fonctionnement du catalogue	catalogue/README.md	/^## 1. Fonctionnement du catalogue$/;"	s	line:7	chapter:Catalogue des démonstrations Mviewer
+1. Principes généraux	AGENTS.md	/^## 1. Principes généraux$/;"	s	line:3	chapter:AGENTS.md
 1. Vérifier les prérequis	ansible/README.md	/^## 1. Vérifier les prérequis$/;"	s	line:16	chapter:Installer Mviewer Galaxy avec Ansible
+10	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:243	array:clientScopes.1.protocolMappers
+10. Compte rendu	AGENTS.md	/^## 10. Compte rendu$/;"	s	line:117	chapter:AGENTS.md
+11	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:258	array:clientScopes.1.protocolMappers
+12	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:273	array:clientScopes.1.protocolMappers
+13	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:288	array:clientScopes.1.protocolMappers
 2	docs/package-lock.json	/^        "tests\/projects\/workspace\/packages\/*"$/;"	s	line:6783	array:packages.node_modules/vitefu.workspaces
 2	docs/package-lock.json	/^        {$/;"	o	line:3751	array:packages.node_modules/i18next.funding
 2	docs/package-lock.json	/^        {$/;"	o	line:5582	array:packages.node_modules/postcss.funding
+2	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost\/mviewerstudio\/auth\/callback",$/;"	s	line:470	array:clients.1.redirectUris
+2	resources/keycloak/mviewer-realm.json	/^        "roles"$/;"	s	line:423	array:clients.0.defaultClientScopes
+2	resources/keycloak/mviewer-realm.json	/^        "roles"$/;"	s	line:480	array:clients.1.defaultClientScopes
+2	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:123	array:clientScopes.1.protocolMappers
+2	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:345	array:clientScopes.2.protocolMappers
+2	resources/keycloak/mviewer-realm.json	/^      {$/;"	o	line:34	array:roles.realm
+2	resources/keycloak/mviewer-realm.json	/^    "roles"$/;"	s	line:390	array:defaultDefaultClientScopes
+2	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:305	array:clientScopes
+2	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:511	array:clients.1.protocolMappers
+2	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:674	array:users
 2. Ajouter un exemple de fonctionnalité	catalogue/README.md	/^## 2. Ajouter un exemple de fonctionnalité$/;"	s	line:21	chapter:Catalogue des démonstrations Mviewer
+2. Indexation du projet	AGENTS.md	/^## 2. Indexation du projet$/;"	s	line:14	chapter:AGENTS.md
 2. Renseigner le serveur dans l'inventaire	ansible/README.md	/^## 2. Renseigner le serveur dans l'inventaire$/;"	s	line:53	chapter:Installer Mviewer Galaxy avec Ansible
+3	resources/keycloak/mviewer-realm.json	/^        "http:\/\/localhost:*\/mviewerstudio\/auth\/callback"$/;"	s	line:471	array:clients.1.redirectUris
+3	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:138	array:clientScopes.1.protocolMappers
+3	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:357	array:clientScopes
+3	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:528	array:clients.1.protocolMappers
 3. Créer la configuration du site	ansible/README.md	/^## 3. Créer la configuration du site$/;"	s	line:81	chapter:Installer Mviewer Galaxy avec Ansible
+3. Optimisation des tokens	AGENTS.md	/^## 3. Optimisation des tokens$/;"	s	line:33	chapter:AGENTS.md
+4	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:153	array:clientScopes.1.protocolMappers
+4	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:543	array:clients.1.protocolMappers
 4. Préparer les accès PostgreSQL	ansible/README.md	/^## 4. Préparer les accès PostgreSQL$/;"	s	line:141	chapter:Installer Mviewer Galaxy avec Ansible
+4. Qualité du code	AGENTS.md	/^## 4. Qualité du code$/;"	s	line:45	chapter:AGENTS.md
+5	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:168	array:clientScopes.1.protocolMappers
+5	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:558	array:clients.1.protocolMappers
+5. Commentaires	AGENTS.md	/^## 5. Commentaires$/;"	s	line:57	chapter:AGENTS.md
 5. Renseigner et chiffrer les secrets	ansible/README.md	/^## 5. Renseigner et chiffrer les secrets$/;"	s	line:238	chapter:Installer Mviewer Galaxy avec Ansible
+6	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:183	array:clientScopes.1.protocolMappers
+6	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:573	array:clients.1.protocolMappers
 6. Activer OIDC si nécessaire	ansible/README.md	/^## 6. Activer OIDC si nécessaire$/;"	s	line:367	chapter:Installer Mviewer Galaxy avec Ansible
+6. Documentation	AGENTS.md	/^## 6. Documentation$/;"	s	line:67	chapter:AGENTS.md
+7	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:198	array:clientScopes.1.protocolMappers
+7	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:585	array:clients.1.protocolMappers
 7. Contrôler la cible avant l'installation	ansible/README.md	/^## 7. Contrôler la cible avant l'installation$/;"	s	line:401	chapter:Installer Mviewer Galaxy avec Ansible
+7. Dépendances et sécurité	AGENTS.md	/^## 7. Dépendances et sécurité$/;"	s	line:82	chapter:AGENTS.md
+8	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:213	array:clientScopes.1.protocolMappers
+8	resources/keycloak/mviewer-realm.json	/^    {$/;"	o	line:600	array:clients.1.protocolMappers
 8. Simuler puis déployer	ansible/README.md	/^## 8. Simuler puis déployer$/;"	s	line:431	chapter:Installer Mviewer Galaxy avec Ansible
+8. Tests et validation	AGENTS.md	/^## 8. Tests et validation$/;"	s	line:92	chapter:AGENTS.md
+9	resources/keycloak/mviewer-realm.json	/^        {$/;"	o	line:228	array:clientScopes.1.protocolMappers
+9. Vérification avant finalisation	AGENTS.md	/^## 9. Vérification avant finalisation$/;"	s	line:102	chapter:AGENTS.md
 9. Vérifier les services et ouvrir les applications	ansible/README.md	/^## 9. Vérifier les services et ouvrir les applications$/;"	s	line:477	chapter:Installer Mviewer Galaxy avec Ansible
 ::-moz-focus-inner	catalogue/css/bootstrap.css	/^[type="button"]::-moz-focus-inner,$/;"	s	line:237
 ::-moz-focus-inner	catalogue/css/bootstrap.css	/^[type="reset"]::-moz-focus-inner,$/;"	s	line:238
@@ -3700,6 +3808,7 @@
 @vitejs/devtools	docs/package-lock.json	/^        "@vitejs\/devtools": "^0.7.1 || ^0.8.0",$/;"	s	line:6724	object:packages.node_modules/vite.peerDependencies
 @vitejs/devtools	docs/package-lock.json	/^        "@vitejs\/devtools": {$/;"	o	line:6740	object:packages.node_modules/vite.peerDependenciesMeta
 A 500 error after successful sign-in	docs/src/content/docs/en/guides/depannage.md	/^## A 500 error after successful sign-in$/;"	s	line:40
+AGENTS.md	AGENTS.md	/^# AGENTS.md$/;"	c	line:1
 Accept	header/header.js	/^      headers: { Accept: "application\/json" },$/;"	p	line:47	property:refreshSession.anonymousObjecta842b8510205.headers
 Access denied after sign-in	docs/src/content/docs/en/guides/depannage.md	/^## Access denied after sign-in$/;"	s	line:44
 Access the applications	docs/src/content/docs/en/guides/installation-ansible.md	/^## Access the applications$/;"	s	line:562
@@ -3738,9 +3847,9 @@ Catalogue des cartes	catalogue/index.html	/^            <h1>Catalogue des cartes
 Catalogue des démonstrations Mviewer	catalogue/README.md	/^# Catalogue des démonstrations Mviewer$/;"	c	line:1
 Certificats TLS	docs/src/content/docs/guides/https.md	/^## Certificats TLS$/;"	s	line:48
 Changer de version GeoServer	ansible/README.md	/^### Changer de version GeoServer$/;"	S	line:990	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
-Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:98	chapter:Documentation Mviewer Galaxy
+Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:99	chapter:Documentation Mviewer Galaxy
 Check and deploy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Check and deploy$/;"	s	line:497
-Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:176
+Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:251
 Check applications	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Check applications$/;"	s	line:195
 Check prerequisites	docs/src/content/docs/en/guides/installation-ansible.md	/^### Check prerequisites$/;"	S	line:85	section:Prerequisites
 Check services and logs	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Check services and logs$/;"	s	line:71
@@ -3751,11 +3860,12 @@ Chemins et versions	docs/src/content/docs/guides/ansible/environnement.md	/^## C
 Chiffrer le fichier complété	ansible/README.md	/^### Chiffrer le fichier complété$/;"	S	line:335	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
 Choisir le bon fichier	docs/src/content/docs/guides/ansible/environnement.md	/^## Choisir le bon fichier$/;"	s	line:10
 Choisir le host et le compte SSH	docs/src/content/docs/guides/installation-ansible.md	/^### Choisir le host et le compte SSH$/;"	S	line:169	section:Personnalisation de l’installation
-Choisir les profils	docs/src/content/docs/guides/demarrage.md	/^## Choisir les profils$/;"	s	line:25
+Choisir les profils	docs/src/content/docs/guides/demarrage.md	/^## Choisir les profils$/;"	s	line:26
 Choose the host and SSH account	docs/src/content/docs/en/guides/installation-ansible.md	/^### Choose the host and SSH account$/;"	S	line:167	section:Customize the installation
-Choose the profiles	docs/src/content/docs/en/guides/demarrage.md	/^## Choose the profiles$/;"	s	line:25
+Choose the profiles	docs/src/content/docs/en/guides/demarrage.md	/^## Choose the profiles$/;"	s	line:26
 Choose the right file	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Choose the right file$/;"	s	line:10
 Client	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^class Client:$/;"	c	line:20
+Client GeoServer	docs/src/content/docs/guides/authentification/keycloak/local.md	/^## Client GeoServer$/;"	s	line:51
 Cloner ou mettre à jour le dépôt des cartes Mviewer	ansible/playbooks/update_apps.yml	/^- name: Cloner ou mettre à jour le dépôt des cartes Mviewer$/;"	p	line:2
 Collecter les informations du système après préparation de Python	ansible/roles/common/tasks/main.yml	/^- name: Collecter les informations du système après préparation de Python$/;"	p	line:21
 Complete and encrypt the application Vault	docs/src/content/docs/en/guides/installation-ansible.md	/^## Complete and encrypt the application Vault$/;"	s	line:448
@@ -3766,8 +3876,9 @@ Configure GeoServer	docs/src/content/docs/en/guides/installation-ansible.md	/^##
 Configure SSH	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure SSH$/;"	s	line:50
 Configure Studio	docs/src/content/docs/en/guides/authentification/keycloak/distant.md	/^## Configure Studio$/;"	s	line:14
 Configure the Studio front end	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure the Studio front end$/;"	s	line:160
-Configure the catalogue	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the catalogue$/;"	s	line:137
+Configure the catalogue	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the catalogue$/;"	s	line:212
 Configure the official image and extensions	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the official image and extensions$/;"	s	line:8
+ConfigureOidc	docker/geoserver/ConfigureOidc.java	/^class ConfigureOidc {$/;"	c	line:22
 Configurer GeoServer	docs/src/content/docs/guides/installation-ansible.md	/^### Configurer GeoServer$/;"	S	line:725	section:CORS : accéder à GeoServer depuis une autre origine
 Configurer HTTPS après l'installation de Galaxy	ansible/playbooks/install.yml	/^- name: Configurer HTTPS après l'installation de Galaxy$/;"	p	line:54
 Configurer HTTPS avec Let's Encrypt	ansible/README.md	/^## Configurer HTTPS avec Let's Encrypt$/;"	s	line:696	chapter:Installer Mviewer Galaxy avec Ansible
@@ -3776,7 +3887,7 @@ Configurer Studio	docs/src/content/docs/guides/authentification/keycloak/distant
 Configurer l'environnement de Studio	ansible/roles/mviewerstudio/tasks/main.yml	/^- name: Configurer l'environnement de Studio$/;"	p	line:93
 Configurer la connexion SSH	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Configurer la connexion SSH$/;"	s	line:50
 Configurer la rotation des journaux de l'application	ansible/roles/logging/tasks/main.yml	/^- name: Configurer la rotation des journaux de l'application$/;"	p	line:36
-Configurer le catalogue	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer le catalogue$/;"	s	line:137
+Configurer le catalogue	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer le catalogue$/;"	s	line:213
 Configurer le catalogue d'un GeoServer Docker ou distant	ansible/playbooks/configure_geoserver.yml	/^- name: Configurer le catalogue d'un GeoServer Docker ou distant$/;"	p	line:2
 Configurer le certificat HTTPS	docs/src/content/docs/guides/ansible/environnement.md	/^## Configurer le certificat HTTPS$/;"	s	line:116
 Configurer le certificat Let's Encrypt et HTTPS	ansible/playbooks/configure_https.yml	/^- name: Configurer le certificat Let's Encrypt et HTTPS$/;"	p	line:2
@@ -3827,6 +3938,7 @@ Créer un espace temporaire de préparation	ansible/roles/geoserver_extensions/t
 Customize service and application accounts	docs/src/content/docs/en/guides/installation-ansible.md	/^### Customize service and application accounts$/;"	S	line:284	section:Customize the installation
 Customize the installation	docs/src/content/docs/en/guides/installation-ansible.md	/^## Customize the installation$/;"	s	line:145
 Data, logs and services	docs/src/content/docs/en/guides/installation-ansible.md	/^## Data, logs and services$/;"	s	line:711
+Default Keycloak and OIDC configuration	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Default Keycloak and OIDC configuration$/;"	s	line:109
 Dependencies and versions	docs/src/content/docs/en/guides/installation-ansible.md	/^## Dependencies and versions$/;"	s	line:35
 Diriger la sortie des clusters vers leur journal géré par Debian	ansible/roles/postgres/tasks/main.yml	/^- name: Diriger la sortie des clusters vers leur journal géré par Debian$/;"	p	line:50
 Diriger les journaux des clusters vers le répertoire partagé	ansible/roles/postgres/tasks/main.yml	/^- name: Diriger les journaux des clusters vers le répertoire partagé$/;"	p	line:63
@@ -3839,7 +3951,7 @@ Définir les paramètres du site	docs/src/content/docs/guides/installation-ansib
 Démarrage	README.md	/^## Démarrage$/;"	s	line:19	chapter:mviewer-galaxy
 Démarrer GeoServer après la mise à jour des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Démarrer GeoServer après la mise à jour des extensions$/;"	p	line:76
 Démarrer la stack	docker/README.md	/^## Démarrer la stack$/;"	s	line:14	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
-Démarrer les services	docs/src/content/docs/guides/demarrage.md	/^## Démarrer les services$/;"	s	line:44
+Démarrer les services	docs/src/content/docs/guides/demarrage.md	/^## Démarrer les services$/;"	s	line:45
 Dépanner la cible	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Dépanner la cible$/;"	s	line:224
 Dépendances et versions	docs/src/content/docs/guides/installation-ansible.md	/^## Dépendances et versions$/;"	s	line:36
 Déploiement Ansible	docs/src/content/docs/guides/https.md	/^## Déploiement Ansible$/;"	s	line:8
@@ -3885,14 +3997,16 @@ GIS database and network access	docs/src/content/docs/en/guides/ansible/environn
 Generate test settings	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Generate test settings$/;"	s	line:83
 Generate the index	docs/src/content/docs/en/reference/indexation.md	/^## Generate the index$/;"	s	line:27
 GeoServer and Studio	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GeoServer and Studio$/;"	s	line:162
+GeoServer client	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## GeoServer client$/;"	s	line:44
 GeoServer et Studio	docs/src/content/docs/guides/ansible/environnement.md	/^## GeoServer et Studio$/;"	s	line:248
 GeoServer request blocked by CORS	docs/src/content/docs/en/guides/ansible/depannage.md	/^## GeoServer request blocked by CORS$/;"	s	line:191
 GeoServer workspace or store not configured	docs/src/content/docs/en/guides/ansible/depannage.md	/^## GeoServer workspace or store not configured$/;"	s	line:167
-Guides	docker/README.md	/^## Guides$/;"	s	line:63	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
+Guides	docker/README.md	/^## Guides$/;"	s	line:75	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
 Générer les paramètres de test	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Générer les paramètres de test$/;"	s	line:83
 Générer l’index	docs/src/content/docs/reference/indexation.md	/^## Générer l’index$/;"	s	line:27
 Gérer les cartes depuis un dépôt Git	ansible/README.md	/^## Gérer les cartes depuis un dépôt Git$/;"	s	line:526	chapter:Installer Mviewer Galaxy avec Ansible
 Gérer les services	docs/src/content/docs/guides/exploitation.md	/^## Gérer les services$/;"	s	line:37
+HTTP	docker/geoserver/ConfigureOidc.java	/^    private static final HttpClient HTTP = HttpClient.newBuilder()$/;"	f	line:23	class:ConfigureOidc	file:
 HTTPS inaccessible ou certificat invalide	docs/src/content/docs/guides/ansible/depannage.md	/^## HTTPS inaccessible ou certificat invalide$/;"	s	line:183
 Home page, header and catalogue	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Home page, header and catalogue$/;"	s	line:211
 Identifier l'ancien fichier géré par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancien fichier géré par Galaxy$/;"	p	line:7
@@ -3927,6 +4041,7 @@ Installer uniquement les bibliothèques nouvelles ou modifiées	ansible/roles/ge
 Invalid redirect uri	docs/src/content/docs/en/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:25
 Invalid redirect uri	docs/src/content/docs/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:25
 Isoler le site nginx Galaxy	docs/src/content/docs/guides/ansible/environnement.md	/^## Isoler le site nginx Galaxy$/;"	s	line:104
+Keycloak et OIDC par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Keycloak et OIDC par défaut$/;"	s	line:109
 Le dossier `.index`	docs/src/content/docs/reference/indexation.md	/^## Le dossier `.index`$/;"	s	line:8
 Le port configuré ne change pas	docs/src/content/docs/guides/depannage.md	/^## Le port configuré ne change pas$/;"	s	line:48
 Lier les répertoires partagés dans Mviewer	ansible/roles/mviewer/tasks/main.yml	/^- name: Lier les répertoires partagés dans Mviewer$/;"	p	line:72
@@ -3957,9 +4072,9 @@ Mviewer | Catalogue des cartes	catalogue/index.html	/^    <title>Mviewer | Catal
 NoRedirect	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^class NoRedirect(urllib.request.HTTPRedirectHandler):$/;"	c	line:15
 Obtenir ou conserver le certificat Let's Encrypt	ansible/roles/nginx/tasks/https.yml	/^- name: Obtenir ou conserver le certificat Let's Encrypt$/;"	p	line:31
 One Vault for application secrets	docs/src/content/docs/en/guides/ansible/environnement.md	/^## One Vault for application secrets$/;"	s	line:87
-Open the applications	docs/src/content/docs/en/guides/demarrage.md	/^## Open the applications$/;"	s	line:81
+Open the applications	docs/src/content/docs/en/guides/demarrage.md	/^## Open the applications$/;"	s	line:82
 Organisation	README.md	/^## Organisation$/;"	s	line:6	chapter:mviewer-galaxy
-Ouvrir les applications	docs/src/content/docs/guides/demarrage.md	/^## Ouvrir les applications$/;"	s	line:81
+Ouvrir les applications	docs/src/content/docs/guides/demarrage.md	/^## Ouvrir les applications$/;"	s	line:82
 Overall installation plan	docs/src/content/docs/en/guides/installation-ansible.md	/^## Overall installation plan$/;"	s	line:19
 Paramètres de connexion Studio	docs/src/content/docs/guides/environnement.md	/^## Paramètres de connexion Studio$/;"	s	line:84
 Passer du serveur local au serveur distant	docs/src/content/docs/guides/authentification/keycloak/distant.md	/^## Passer du serveur local au serveur distant$/;"	s	line:45
@@ -4013,11 +4128,11 @@ Remove the test environment	docs/src/content/docs/en/guides/ansible/developpeur/
 Remplacer automatiquement l’administrateur GeoServer	ansible/README.md	/^### Remplacer automatiquement l’administrateur GeoServer$/;"	S	line:292	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
 Remplacer automatiquement l’administrateur GeoServer	docs/src/content/docs/guides/installation-ansible.md	/^#### Remplacer automatiquement l’administrateur GeoServer$/;"	t	line:311	subsection:Personnalisation de l’installation""Personnaliser les comptes de service et applicatifs
 Remplacer l'administrateur GeoServer par défaut	ansible/playbooks/geoserver_admin.yml	/^- name: Remplacer l'administrateur GeoServer par défaut$/;"	p	line:2
-Remplacer l’administrateur par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Remplacer l’administrateur par défaut$/;"	s	line:109
+Remplacer l’administrateur par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Remplacer l’administrateur par défaut$/;"	s	line:185
 Renewal	docs/src/content/docs/en/guides/https.md	/^### Renewal$/;"	S	line:50	section:TLS certificates
 Renouvellement	docs/src/content/docs/guides/https.md	/^### Renouvellement$/;"	S	line:86	section:Certificats TLS
 Renseigner les valeurs obligatoires	ansible/README.md	/^### Renseigner les valeurs obligatoires$/;"	S	line:252	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
-Replace the default administrator	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Replace the default administrator$/;"	s	line:109
+Replace the default administrator	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Replace the default administrator$/;"	s	line:184
 Requête GeoServer bloquée par CORS	docs/src/content/docs/guides/ansible/depannage.md	/^## Requête GeoServer bloquée par CORS$/;"	s	line:227
 Restart geoserver	ansible/roles/geoserver/handlers/main.yml	/^- name: Restart geoserver$/;"	p	line:2
 Restart mviewerstudio	ansible/roles/mviewerstudio/handlers/main.yml	/^- name: Restart mviewerstudio$/;"	p	line:2
@@ -4047,7 +4162,7 @@ Signaler le contrôle Git différé	ansible/roles/check/tasks/main.yml	/^- name:
 Signaler les limites de la simulation des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Signaler les limites de la simulation des extensions$/;"	p	line:101
 Simuler les changements	ansible/README.md	/^### Simuler les changements$/;"	S	line:433	section:Installer Mviewer Galaxy avec Ansible""8. Simuler puis déployer
 Site nginx dédié	docs/src/content/docs/guides/installation-ansible.md	/^## Site nginx dédié$/;"	s	line:572
-Start the services	docs/src/content/docs/en/guides/demarrage.md	/^## Start the services$/;"	s	line:44
+Start the services	docs/src/content/docs/en/guides/demarrage.md	/^## Start the services$/;"	s	line:45
 Studio connection settings	docs/src/content/docs/en/guides/environnement.md	/^## Studio connection settings$/;"	s	line:72
 Studio returns a 502 error	docs/src/content/docs/en/guides/depannage.md	/^## Studio returns a 502 error$/;"	s	line:34
 Supprimer l'ancienne sauvegarde si le remplacement est autorisé	ansible/roles/mviewer/tasks/preserve_directory.yml	/^- name: Supprimer l'ancienne sauvegarde si le remplacement est autorisé$/;"	p	line:13
@@ -4059,7 +4174,7 @@ Sélectionner le cluster du port configuré	ansible/roles/postgres/tasks/detect_
 TLS certificates	docs/src/content/docs/en/guides/https.md	/^## TLS certificates$/;"	s	line:12
 The `.index` directory	docs/src/content/docs/en/reference/indexation.md	/^## The `.index` directory$/;"	s	line:8
 The configured port does not change	docs/src/content/docs/en/guides/depannage.md	/^## The configured port does not change$/;"	s	line:48
-Traductions	docs/README.md	/^## Traductions$/;"	s	line:79	chapter:Documentation Mviewer Galaxy
+Traductions	docs/README.md	/^## Traductions$/;"	s	line:80	chapter:Documentation Mviewer Galaxy
 Troubleshoot the target	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Troubleshoot the target$/;"	s	line:224
 Télécharger et vérifier les archives des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Télécharger et vérifier les archives des extensions$/;"	p	line:31
 Télécharger la distribution officielle sur le poste de contrôle	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Télécharger la distribution officielle sur le poste de contrôle$/;"	p	line:21
@@ -4089,7 +4204,7 @@ Volumes and permissions	docs/src/content/docs/en/guides/exploitation.md	/^## Vol
 Volumes et permissions	docs/src/content/docs/guides/exploitation.md	/^## Volumes et permissions$/;"	s	line:8
 Votre territoire.De nouvellesperspectives.	home/index.html	/^          <h1 id="hero-title">Votre territoire.<br>De nouvelles<br><em>perspectives.<\/em><\/h1>$/;"	h	line:42
 Vérifier APT et les téléchargements sans modifier les caches du système	ansible/roles/check/tasks/main.yml	/^- name: Vérifier APT et les téléchargements sans modifier les caches du système$/;"	p	line:57
-Vérifier et conserver les données	docs/src/content/docs/guides/geoserver-docker.md	/^## Vérifier et conserver les données$/;"	s	line:175
+Vérifier et conserver les données	docs/src/content/docs/guides/geoserver-docker.md	/^## Vérifier et conserver les données$/;"	s	line:251
 Vérifier l'accès aux dépôts Git depuis la cible	ansible/roles/check/tasks/git.yml	/^- name: Vérifier l'accès aux dépôts Git depuis la cible$/;"	p	line:2
 Vérifier l'accès aux dépôts si Git est installé	ansible/roles/check/tasks/main.yml	/^- name: Vérifier l'accès aux dépôts si Git est installé$/;"	p	line:108
 Vérifier l'archive locale avant toute installation	ansible/roles/geoserver_extensions/tasks/inspect_bundle.yml	/^- name: Vérifier l'archive locale avant toute installation$/;"	p	line:5
@@ -4215,6 +4330,37 @@ a:not([href] ):hover	catalogue/css/bootstrap.css	/^  a:not([href]):hover {$/;"	s
 abbr[data-original-title]	catalogue/css/bootstrap.css	/^abbr[data-original-title] {$/;"	s	line:83
 abbr[title]	catalogue/css/bootstrap.css	/^abbr[title],$/;"	s	line:82
 abbr[title] ::after	catalogue/css/bootstrap.css	/^  abbr[title]::after {$/;"	s	line:7119
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true"$/;"	s	line:449	object:clients.0.protocolMappers.1.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:104	object:clientScopes.1.protocolMappers.0.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:119	object:clientScopes.1.protocolMappers.1.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:134	object:clientScopes.1.protocolMappers.2.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:149	object:clientScopes.1.protocolMappers.3.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:164	object:clientScopes.1.protocolMappers.4.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:179	object:clientScopes.1.protocolMappers.5.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:194	object:clientScopes.1.protocolMappers.6.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:209	object:clientScopes.1.protocolMappers.7.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:224	object:clientScopes.1.protocolMappers.8.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:239	object:clientScopes.1.protocolMappers.9.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:254	object:clientScopes.1.protocolMappers.10.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:269	object:clientScopes.1.protocolMappers.11.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:284	object:clientScopes.1.protocolMappers.12.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:299	object:clientScopes.1.protocolMappers.13.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:325	object:clientScopes.2.protocolMappers.0.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:341	object:clientScopes.2.protocolMappers.1.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:351	object:clientScopes.2.protocolMappers.2.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:380	object:clientScopes.3.protocolMappers.0.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:436	object:clients.0.protocolMappers.0.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:66	object:clientScopes.0.protocolMappers.0.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^            "access.token.claim": "true",$/;"	s	line:81	object:clientScopes.0.protocolMappers.1.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true"$/;"	s	line:508	object:clients.1.protocolMappers.1.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:495	object:clients.1.protocolMappers.0.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:523	object:clients.1.protocolMappers.2.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:538	object:clients.1.protocolMappers.3.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:553	object:clients.1.protocolMappers.4.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:568	object:clients.1.protocolMappers.5.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:580	object:clients.1.protocolMappers.6.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:595	object:clients.1.protocolMappers.7.config
+access.token.claim	resources/keycloak/mviewer-realm.json	/^        "access.token.claim": "true",$/;"	s	line:610	object:clients.1.protocolMappers.8.config
 acorn	docs/package-lock.json	/^        "acorn": "^6.0.0 || ^7.0.0 || ^8.0.0"$/;"	s	line:2312	object:packages.node_modules/acorn-jsx.peerDependencies
 acorn	docs/package-lock.json	/^        "acorn": "^6.0.0 || ^7.0.0 || ^8.0.0"$/;"	s	line:5714	object:packages.node_modules/recma-jsx.peerDependencies
 acorn	docs/package-lock.json	/^        "acorn": "^8.0.0",$/;"	s	line:1679	object:packages.node_modules/@mdx-js/mdx.dependencies
@@ -4224,7 +4370,13 @@ acorn	docs/package-lock.json	/^        "acorn": "^8.16.0",$/;"	s	line:237	object
 acorn	docs/package-lock.json	/^        "acorn": "bin\/acorn"$/;"	s	line:2300	object:packages.node_modules/acorn.bin
 acorn-jsx	docs/package-lock.json	/^        "acorn-jsx": "^5.0.0",$/;"	s	line:4810	object:packages.node_modules/micromark-extension-mdxjs.dependencies
 acorn-jsx	docs/package-lock.json	/^        "acorn-jsx": "^5.0.0",$/;"	s	line:5703	object:packages.node_modules/recma-jsx.dependencies
+addOrganizationAttributes	resources/keycloak/mviewer-realm.json	/^            "addOrganizationAttributes": "false",$/;"	s	line:375	object:clientScopes.3.protocolMappers.0.config
+addOrganizationAttributes	resources/keycloak/mviewer-realm.json	/^        "addOrganizationAttributes": "false",$/;"	s	line:520	object:clients.1.protocolMappers.2.config
+addOrganizationDomain	resources/keycloak/mviewer-realm.json	/^            "addOrganizationDomain": "false",$/;"	s	line:377	object:clientScopes.3.protocolMappers.0.config
+addOrganizationId	resources/keycloak/mviewer-realm.json	/^            "addOrganizationId": "false",$/;"	s	line:376	object:clientScopes.3.protocolMappers.0.config
+addOrganizationId	resources/keycloak/mviewer-realm.json	/^        "addOrganizationId": "false",$/;"	s	line:521	object:clients.1.protocolMappers.2.config
 address	catalogue/css/bootstrap.css	/^address {$/;"	s	line:90
+alias	resources/keycloak/mviewer-realm.json	/^      "alias": "jdev",$/;"	s	line:8	object:organizations.0
 alt	docs/astro.config.mjs	/^      logo: { src: '.\/src\/assets\/mviewer-logo.svg', alt: 'Logo Mviewer' },$/;"	p	line:18	property:anonymousObject752077c20105.anonymousObject752077c20205.logo
 am-i-vibing	docs/package-lock.json	/^        "am-i-vibing": "^0.4.0",$/;"	s	line:2405	object:packages.node_modules/astro.dependencies
 am-i-vibing	docs/package-lock.json	/^        "am-i-vibing": "dist\/cli.mjs"$/;"	s	line:2324	object:packages.node_modules/am-i-vibing.bin
@@ -4272,10 +4424,15 @@ anonymousObjectff128ef50105	catalogue/js/catalogue.js	/^$.ajax({$/;"	v	line:9
 anonymousObjectff128ef50705	catalogue/js/catalogue.js	/^  $("html, body").animate({ scrollTop: 0 }, "300");$/;"	v	line:126
 anymatch	docs/package-lock.json	/^        "anymatch": "^3.1.3",$/;"	s	line:6548	object:packages.node_modules/unstorage.dependencies
 api	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "api": "api\/app",$/;"	s	line:6	object:app_conf
+api	resources/mviewerstudio/config.json	/^        "api": "api\/app",$/;"	s	line:6	object:app_conf
 app_conf	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^    "app_conf": {$/;"	o	line:2
+app_conf	resources/mviewerstudio/config.json	/^    "app_conf": {$/;"	o	line:2
 app_form_placeholders	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "app_form_placeholders": {$/;"	o	line:23	object:app_conf
+app_form_placeholders	resources/mviewerstudio/config.json	/^        "app_form_placeholders": {$/;"	o	line:23	object:app_conf
 app_title	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "app_title": "Ma carte SIG",$/;"	s	line:24	object:app_conf.app_form_placeholders
+app_title	resources/mviewerstudio/config.json	/^            "app_title": "Kartenn",$/;"	s	line:24	object:app_conf.app_form_placeholders
 apps_folder	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "apps_folder": "store",$/;"	s	line:13	object:app_conf.mviewer_short_url
+apps_folder	resources/mviewerstudio/config.json	/^            "apps_folder": "store",$/;"	s	line:13	object:app_conf.mviewer_short_url
 arg	docs/package-lock.json	/^        "arg": "^5.0.0",$/;"	s	line:6168	object:packages.node_modules/sitemap.dependencies
 argparse	docs/package-lock.json	/^        "argparse": "^2.0.1"$/;"	s	line:3868	object:packages.node_modules/js-yaml.dependencies
 aria-query	docs/package-lock.json	/^        "aria-query": "^5.3.2",$/;"	s	line:2406	object:packages.node_modules/astro.dependencies
@@ -4291,10 +4448,31 @@ astro	docs/package-lock.json	/^        "astro": "^7.2.10"$/;"	s	line:397	object:
 astro	docs/package-lock.json	/^        "astro": "bin\/astro.mjs"$/;"	s	line:2453	object:packages.node_modules/astro.bin
 astro	docs/package.json	/^    "astro": "7.2.10",$/;"	s	line:16	object:dependencies
 astro-expressive-code	docs/package-lock.json	/^        "astro-expressive-code": "^0.44.0",$/;"	s	line:373	object:packages.node_modules/@astrojs/starlight.dependencies
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:309	object:clientScopes.2
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:361	object:clientScopes.3
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:408	object:clients.0
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:464	object:clients.1
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:50	object:clientScopes.0
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:627	object:users.0
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:654	object:users.1
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:681	object:users.2
+attributes	resources/keycloak/mviewer-realm.json	/^      "attributes": {$/;"	o	line:91	object:clientScopes.1
 attribution	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "attribution": "Données : les contributeurs d'<a href=\\"https:\/\/www.openstre/;"	s	line:43	object:app_conf.baselayers.osm
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "<a href='https:\/\/geoservices.ign.fr\/services-geoplateforme-di/;"	s	line:101	object:app_conf.baselayers.ortho_ir
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "<a href='https:\/\/geoservices.ign.fr\/services-geoplateforme-di/;"	s	line:116	object:app_conf.baselayers.ortho_ancienne
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "<a href='https:\/\/geoservices.ign.fr\/services-geoplateforme-di/;"	s	line:52	object:app_conf.baselayers.ortho_ign
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "<a href='https:\/\/geoservices.ign.fr\/services-geoplateforme-di/;"	s	line:67	object:app_conf.baselayers.plan_ign
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "<a href=\\"https:\/\/www.arcgis.com\/home\/item.html?id=10df2279/;"	s	line:89	object:app_conf.baselayers.esriworldimagery
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "Données : les contributeurs d'<a href=\\"https:\/\/www.openstre/;"	s	line:158	object:app_conf.baselayers.osm
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "GéoBretagne - DataGrandEst. Données : les contributeurs d'<a h/;"	s	line:146	object:app_conf.baselayers.osm_grey
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "GéoBretagne. Données : les contributeurs d'<a href=\\"https:\//;"	s	line:131	object:app_conf.baselayers.osm_google
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "Kendaolerien <a href=\\"https:\/\/www.openstreetmap.org\/copyrig/;"	s	line:168	object:app_conf.baselayers.osm_bzh
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "Map tiles by  <a href=\\"https:\/\/cartodb.com\/attributions\\" /;"	s	line:80	object:app_conf.baselayers.darkmatter
+attribution	resources/mviewerstudio/config.json	/^                "attribution": "Map tiles by  <a href=\\"https:\/\/cartodb.com\/attributions\\">/;"	s	line:40	object:app_conf.baselayers.positron
 auth-link	catalogue/index.html	/^        <a id="auth-link" class="auth-link" href="\/portal\/login">Se connecter <span aria-hidde/;"	I	line:45
 auth-link	home/index.html	/^        <a id="auth-link" class="auth-link" href="\/portal\/login">Se connecter <span aria-hidde/;"	I	line:33
 authLink	header/header.js	/^const authLink = document.getElementById("auth-link");$/;"	C	line:38
+authorization	docker/geoserver/ConfigureOidc.java	/^    private static String authorization;$/;"	f	line:26	class:ConfigureOidc	file:
 autogenerate	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:42	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05
 autogenerate	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:91	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21805.anonymousObject752077c21905
 aws4fetch	docs/package-lock.json	/^        "aws4fetch": "^1.0.20",$/;"	s	line:6572	object:packages.node_modules/unstorage.peerDependencies
@@ -4302,8 +4480,12 @@ aws4fetch	docs/package-lock.json	/^        "aws4fetch": {$/;"	o	line:6621	object
 axobject-query	docs/package-lock.json	/^        "axobject-query": "^4.1.0",$/;"	s	line:2407	object:packages.node_modules/astro.dependencies
 b	catalogue/css/bootstrap.css	/^b,$/;"	s	line:117
 bail	docs/package-lock.json	/^        "bail": "^2.0.0",$/;"	s	line:6383	object:packages.node_modules/unified.dependencies
+base	docker/geoserver/ConfigureOidc.java	/^    private static String base;$/;"	f	line:25	class:ConfigureOidc	file:
 base	docs/astro.config.mjs	/^  base: '\/mviewer-galaxy',$/;"	p	line:6	variable:anonymousObject752077c20105
 baselayers	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "baselayers": {$/;"	o	line:35	object:app_conf
+baselayers	resources/mviewerstudio/config.json	/^        "baselayers": {$/;"	o	line:32	object:app_conf
+baseref	resources/mviewerstudio/config.json	/^                    "baseref": "https:\/\/datagrandest.fr\/geonetwork\/srv\/eng\/catalog.search?/;"	s	line:180	object:app_conf.data_providers.csw.1
+baseref	resources/mviewerstudio/config.json	/^                    "baseref": "https:\/\/geobretagne.fr\/geonetwork\/srv\/eng\/catalog.search?n/;"	s	line:175	object:app_conf.data_providers.csw.0
 bcp-47	docs/package-lock.json	/^        "bcp-47": "^2.1.0",$/;"	s	line:374	object:packages.node_modules/@astrojs/starlight.dependencies
 bcp-47-match	docs/package-lock.json	/^        "bcp-47-match": "^2.0.0",$/;"	s	line:3531	object:packages.node_modules/hast-util-select.dependencies
 behavior	home/assets/home.js	/^      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smo/;"	p	line:121	variable:anonymousObject28f4a1530305
@@ -4398,6 +4580,7 @@ ccount	docs/package-lock.json	/^        "ccount": "^2.0.0",$/;"	s	line:4222	obje
 ccount	docs/package-lock.json	/^        "ccount": "^2.0.0",$/;"	s	line:4302	object:packages.node_modules/mdast-util-gfm-autolink-literal.dependencies
 ccount	docs/package-lock.json	/^        "ccount": "^2.0.0",$/;"	s	line:4422	object:packages.node_modules/mdast-util-mdx-jsx.dependencies
 center	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "center": [$/;"	a	line:29	object:app_conf.map
+center	resources/mviewerstudio/config.json	/^            "center": [-307903.74898791354, 6141345.088741366],$/;"	a	line:29	object:app_conf.map
 character-entities	docs/package-lock.json	/^        "character-entities": "^2.0.0"$/;"	s	line:2837	object:packages.node_modules/decode-named-character-reference.dependencies
 character-entities-html4	docs/package-lock.json	/^        "character-entities-html4": "^2.0.0",$/;"	s	line:6225	object:packages.node_modules/stringify-entities.dependencies
 character-entities-legacy	docs/package-lock.json	/^        "character-entities-legacy": "^3.0.0"$/;"	s	line:6226	object:packages.node_modules/stringify-entities.dependencies
@@ -4407,6 +4590,36 @@ checksum	ansible/roles/geoserver_extensions/library/galaxy_geoserver_bundle.py	/
 chokidar	docs/package-lock.json	/^        "chokidar": "^5.0.0",$/;"	s	line:6549	object:packages.node_modules/unstorage.dependencies
 ci-info	docs/package-lock.json	/^        "ci-info": "^4.4.0",$/;"	s	line:2408	object:packages.node_modules/astro.dependencies
 ci-info	docs/package-lock.json	/^        "ci-info": "^4.4.0",$/;"	s	line:411	object:packages.node_modules/@astrojs/telemetry.dependencies
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "birthdate",$/;"	s	line:250	object:clientScopes.1.protocolMappers.10.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "email",$/;"	s	line:62	object:clientScopes.0.protocolMappers.0.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "email_verified",$/;"	s	line:77	object:clientScopes.0.protocolMappers.1.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "family_name",$/;"	s	line:115	object:clientScopes.1.protocolMappers.1.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "gender",$/;"	s	line:235	object:clientScopes.1.protocolMappers.9.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "given_name",$/;"	s	line:130	object:clientScopes.1.protocolMappers.2.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "locale",$/;"	s	line:280	object:clientScopes.1.protocolMappers.12.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "middle_name",$/;"	s	line:145	object:clientScopes.1.protocolMappers.3.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "nickname",$/;"	s	line:160	object:clientScopes.1.protocolMappers.4.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "organization",$/;"	s	line:372	object:clientScopes.3.protocolMappers.0.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "picture",$/;"	s	line:205	object:clientScopes.1.protocolMappers.7.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "preferred_username",$/;"	s	line:175	object:clientScopes.1.protocolMappers.5.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "profile",$/;"	s	line:190	object:clientScopes.1.protocolMappers.6.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "realm_access.roles",$/;"	s	line:320	object:clientScopes.2.protocolMappers.0.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "resource_access.${client_id}.roles",$/;"	s	line:335	object:clientScopes.2.protocolMappers.1.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "roles",$/;"	s	line:433	object:clients.0.protocolMappers.0.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "updated_at",$/;"	s	line:295	object:clientScopes.1.protocolMappers.13.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "website",$/;"	s	line:220	object:clientScopes.1.protocolMappers.8.config
+claim.name	resources/keycloak/mviewer-realm.json	/^            "claim.name": "zoneinfo",$/;"	s	line:265	object:clientScopes.1.protocolMappers.11.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "email",$/;"	s	line:592	object:clients.1.protocolMappers.7.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "email_verified",$/;"	s	line:607	object:clients.1.protocolMappers.8.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "family_name",$/;"	s	line:565	object:clients.1.protocolMappers.5.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "given_name",$/;"	s	line:550	object:clients.1.protocolMappers.4.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "organization",$/;"	s	line:517	object:clients.1.protocolMappers.2.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "preferred_username",$/;"	s	line:535	object:clients.1.protocolMappers.3.config
+claim.name	resources/keycloak/mviewer-realm.json	/^        "claim.name": "roles",$/;"	s	line:496	object:clients.1.protocolMappers.0.config
+clientId	resources/keycloak/mviewer-realm.json	/^      "clientId": "geoserver",$/;"	s	line:398	object:clients.0
+clientId	resources/keycloak/mviewer-realm.json	/^      "clientId": "mviewerstudio",$/;"	s	line:455	object:clients.1
+clientScopes	resources/keycloak/mviewer-realm.json	/^  "clientScopes": [$/;"	a	line:45
+clients	resources/keycloak/mviewer-realm.json	/^  "clients": [$/;"	a	line:396
 clsx	docs/package-lock.json	/^        "clsx": "^2.1.1",$/;"	s	line:2409	object:packages.node_modules/astro.dependencies
 code	catalogue/css/bootstrap.css	/^code {$/;"	s	line:415
 code	catalogue/css/bootstrap.css	/^code,$/;"	s	line:153
@@ -4421,9 +4634,73 @@ comma-separated-tokens	docs/package-lock.json	/^        "comma-separated-tokens"
 commander	docs/package-lock.json	/^        "commander": "^11.1.0",$/;"	s	line:6257	object:packages.node_modules/svgo.dependencies
 common-ancestor-path	docs/package-lock.json	/^        "common-ancestor-path": "^2.0.0",$/;"	s	line:2410	object:packages.node_modules/astro.dependencies
 conf_path_from_mviewer	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "conf_path_from_mviewer": "store\/",$/;"	s	line:10	object:app_conf
+conf_path_from_mviewer	resources/mviewerstudio/config.json	/^        "conf_path_from_mviewer": "apps\/store\/",$/;"	s	line:10	object:app_conf
 config	catalogue/data.json	/^  "config": {$/;"	o	line:2
 config	header/header.js	/^const config = window.HEADER_CONFIG || {};$/;"	C	line:4
 config	home/assets/home.js	/^const config = window.HOME_CONFIG || {};$/;"	C	line:3
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:101	object:clientScopes.1.protocolMappers.0
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:113	object:clientScopes.1.protocolMappers.1
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:128	object:clientScopes.1.protocolMappers.2
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:143	object:clientScopes.1.protocolMappers.3
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:158	object:clientScopes.1.protocolMappers.4
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:173	object:clientScopes.1.protocolMappers.5
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:188	object:clientScopes.1.protocolMappers.6
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:203	object:clientScopes.1.protocolMappers.7
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:218	object:clientScopes.1.protocolMappers.8
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:233	object:clientScopes.1.protocolMappers.9
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:248	object:clientScopes.1.protocolMappers.10
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:263	object:clientScopes.1.protocolMappers.11
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:278	object:clientScopes.1.protocolMappers.12
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:293	object:clientScopes.1.protocolMappers.13
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:319	object:clientScopes.2.protocolMappers.0
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:334	object:clientScopes.2.protocolMappers.1
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:350	object:clientScopes.2.protocolMappers.2
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:371	object:clientScopes.3.protocolMappers.0
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:431	object:clients.0.protocolMappers.0
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:446	object:clients.0.protocolMappers.1
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:60	object:clientScopes.0.protocolMappers.0
+config	resources/keycloak/mviewer-realm.json	/^          "config": {$/;"	o	line:75	object:clientScopes.0.protocolMappers.1
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:491	object:clients.1.protocolMappers.0
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:505	object:clients.1.protocolMappers.1
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:516	object:clients.1.protocolMappers.2
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:533	object:clients.1.protocolMappers.3
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:548	object:clients.1.protocolMappers.4
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:563	object:clients.1.protocolMappers.5
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:578	object:clients.1.protocolMappers.6
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:590	object:clients.1.protocolMappers.7
+config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:605	object:clients.1.protocolMappers.8
+configure	docker/geoserver/ConfigureOidc.java	/^    private static void configure() throws Exception {$/;"	m	line:95	class:ConfigureOidc	file:
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:100	object:clientScopes.1.protocolMappers.0
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:112	object:clientScopes.1.protocolMappers.1
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:127	object:clientScopes.1.protocolMappers.2
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:142	object:clientScopes.1.protocolMappers.3
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:157	object:clientScopes.1.protocolMappers.4
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:172	object:clientScopes.1.protocolMappers.5
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:187	object:clientScopes.1.protocolMappers.6
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:202	object:clientScopes.1.protocolMappers.7
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:217	object:clientScopes.1.protocolMappers.8
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:232	object:clientScopes.1.protocolMappers.9
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:247	object:clientScopes.1.protocolMappers.10
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:262	object:clientScopes.1.protocolMappers.11
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:277	object:clientScopes.1.protocolMappers.12
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:292	object:clientScopes.1.protocolMappers.13
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:318	object:clientScopes.2.protocolMappers.0
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:333	object:clientScopes.2.protocolMappers.1
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:349	object:clientScopes.2.protocolMappers.2
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:370	object:clientScopes.3.protocolMappers.0
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:430	object:clients.0.protocolMappers.0
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:445	object:clients.0.protocolMappers.1
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:59	object:clientScopes.0.protocolMappers.0
+consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:74	object:clientScopes.0.protocolMappers.1
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:490	object:clients.1.protocolMappers.0
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:504	object:clients.1.protocolMappers.1
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:515	object:clients.1.protocolMappers.2
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:532	object:clients.1.protocolMappers.3
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:547	object:clients.1.protocolMappers.4
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:562	object:clients.1.protocolMappers.5
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:577	object:clients.1.protocolMappers.6
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:589	object:clients.1.protocolMappers.7
+consentRequired	resources/keycloak/mviewer-realm.json	/^      "consentRequired": false,$/;"	b	line:604	object:clients.1.protocolMappers.8
 contenu	catalogue/index.html	/^    <main id="contenu">      $/;"	I	line:49
 contenu	home/index.html	/^    <main id="contenu">$/;"	I	line:37
 controlEmpty	catalogue/js/catalogue.js	/^function controlEmpty(e) {$/;"	f	line:104
@@ -4532,7 +4809,11 @@ cpu	docs/package-lock.json	/^      "cpu": [$/;"	a	line:961	object:packages.node_
 cpu	docs/package-lock.json	/^      "cpu": [$/;"	a	line:977	object:packages.node_modules/@esbuild/netbsd-arm64
 cpu	docs/package-lock.json	/^      "cpu": [$/;"	a	line:993	object:packages.node_modules/@esbuild/netbsd-x64
 createCards	catalogue/js/catalogue.js	/^function createCards(template, contain) {$/;"	f	line:46
+credentials	docker/geoserver/ConfigureOidc.java	/^    private static String credentials(String user, String password) {$/;"	m	line:39	class:ConfigureOidc	file:
 credentials	header/header.js	/^      credentials: "same-origin",$/;"	p	line:45	variable:refreshSession.anonymousObjecta842b8510205
+credentials	resources/keycloak/mviewer-realm.json	/^      "credentials": [$/;"	a	line:639	object:users.0
+credentials	resources/keycloak/mviewer-realm.json	/^      "credentials": [$/;"	a	line:666	object:users.1
+credentials	resources/keycloak/mviewer-realm.json	/^      "credentials": [$/;"	a	line:693	object:users.2
 crossDomain	catalogue/js/catalogue.js	/^  crossDomain: true,$/;"	p	line:12	variable:anonymousObjectff128ef50105
 crossws	docs/package-lock.json	/^        "crossws": "^0.3.5",$/;"	s	line:3331	object:packages.node_modules/h3.dependencies
 css-select	docs/package-lock.json	/^        "css-select": "^6.0.0",$/;"	s	line:6258	object:packages.node_modules/svgo.dependencies
@@ -4546,10 +4827,13 @@ cssesc	docs/package-lock.json	/^        "cssesc": "^3.0.0",$/;"	s	line:5628	obje
 cssesc	docs/package-lock.json	/^        "cssesc": "bin\/cssesc"$/;"	s	line:2775	object:packages.node_modules/cssesc.bin
 csso	docs/package-lock.json	/^        "csso": "^5.0.5",$/;"	s	line:6261	object:packages.node_modules/svgo.dependencies
 csw	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "csw": [],$/;"	a	line:47	object:app_conf.data_providers
+csw	resources/mviewerstudio/config.json	/^            "csw": [{$/;"	a	line:172	object:app_conf.data_providers
 customCss	docs/astro.config.mjs	/^      customCss: ['.\/src\/styles\/custom.css'],$/;"	p	line:26	variable:anonymousObject752077c20105.anonymousObject752077c20205
+darkmatter	resources/mviewerstudio/config.json	/^            "darkmatter": {$/;"	o	line:72	object:app_conf.baselayers
 data	catalogue/data.json	/^  "data": []$/;"	a	line:13
 dataType	catalogue/js/catalogue.js	/^  dataType: "json",$/;"	p	line:13	variable:anonymousObjectff128ef50105
 data_providers	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "data_providers": {$/;"	o	line:46	object:app_conf
+data_providers	resources/mviewerstudio/config.json	/^        "data_providers": {$/;"	o	line:171	object:app_conf
 db0	docs/package-lock.json	/^        "db0": ">=0.2.1",$/;"	s	line:6573	object:packages.node_modules/unstorage.peerDependencies
 db0	docs/package-lock.json	/^        "db0": {$/;"	o	line:6624	object:packages.node_modules/unstorage.peerDependenciesMeta
 dd	catalogue/css/bootstrap.css	/^dd {$/;"	s	line:110
@@ -4559,9 +4843,14 @@ decode-named-character-reference	docs/package-lock.json	/^        "decode-named-
 decode-named-character-reference	docs/package-lock.json	/^        "decode-named-character-reference": "^1.0.0",$/;"	s	line:4583	object:packages.node_modules/micromark-core-commonmark.dependencies
 decode-named-character-reference	docs/package-lock.json	/^        "decode-named-character-reference": "^1.0.0",$/;"	s	line:5093	object:packages.node_modules/micromark-util-decode-string.dependencies
 decode-named-character-reference	docs/package-lock.json	/^        "decode-named-character-reference": "^1.0.0",$/;"	s	line:5499	object:packages.node_modules/parse-entities.dependencies
+defaultClientScopes	resources/keycloak/mviewer-realm.json	/^      "defaultClientScopes": [$/;"	a	line:420	object:clients.0
+defaultClientScopes	resources/keycloak/mviewer-realm.json	/^      "defaultClientScopes": [$/;"	a	line:477	object:clients.1
+defaultDefaultClientScopes	resources/keycloak/mviewer-realm.json	/^  "defaultDefaultClientScopes": [$/;"	a	line:387
 defaultLocale	docs/astro.config.mjs	/^      defaultLocale: 'root',$/;"	p	line:21	variable:anonymousObject752077c20105.anonymousObject752077c20205
 defaultMap	home/assets/home.js	/^const defaultMap = {$/;"	v	line:6
+defaultOptionalClientScopes	resources/keycloak/mviewer-realm.json	/^  "defaultOptionalClientScopes": [$/;"	a	line:392
 default_params	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "default_params": {$/;"	o	line:55	object:app_conf
+default_params	resources/mviewerstudio/config.json	/^        "default_params": {$/;"	o	line:188	object:app_conf
 defs52424	catalogue/img/logo_mviewer.svg	/^     id="defs52424" \/>$/;"	i	line:41
 defs52424	catalogue/img/logo_mviewer_small.svg	/^     id="defs52424" \/>$/;"	i	line:41
 defs678769	catalogue/img/btn_scrollUp.svg	/^     id="defs678769">$/;"	i	line:40
@@ -4790,6 +5079,14 @@ dequal	docs/package-lock.json	/^        "dequal": "^2.0.0"$/;"	s	line:2886	objec
 description	docs/astro.config.mjs	/^      description: 'Déployer Mviewer Galaxy avec Docker ou Ansible : Mviewer, Studio et GeoServ/;"	p	line:20	variable:anonymousObject752077c20105.anonymousObject752077c20205
 description	home/assets/home.js	/^        description: map.description,$/;"	p	line:42	variable:loadFeaturedMaps.anonymousObject28f4a1530205
 description	home/assets/home.js	/^  description: "Explorez les données du territoire dans Mviewer.",$/;"	p	line:8	variable:defaultMap
+description	resources/keycloak/mviewer-realm.json	/^        "description": "Administrateur mviewer"$/;"	s	line:28	object:roles.realm.0
+description	resources/keycloak/mviewer-realm.json	/^        "description": "Autorise l'acces a mviewerstudio"$/;"	s	line:36	object:roles.realm.2
+description	resources/keycloak/mviewer-realm.json	/^        "description": "Utilisateur mviewer"$/;"	s	line:32	object:roles.realm.1
+description	resources/keycloak/mviewer-realm.json	/^      "description": "Expose les organisations Keycloak de l'utilisateur dans les tokens OIDC",$/;"	s	line:359	object:clientScopes.3
+description	resources/keycloak/mviewer-realm.json	/^      "description": "OpenID Connect built-in scope: email",$/;"	s	line:48	object:clientScopes.0
+description	resources/keycloak/mviewer-realm.json	/^      "description": "OpenID Connect built-in scope: profile",$/;"	s	line:89	object:clientScopes.1
+description	resources/keycloak/mviewer-realm.json	/^      "description": "OpenID Connect scope for user roles",$/;"	s	line:307	object:clientScopes.2
+description	resources/keycloak/mviewer-realm.json	/^      "description": "Organisation par défaut",$/;"	s	line:10	object:organizations.0
 destr	docs/package-lock.json	/^        "destr": "^2.0.5",$/;"	s	line:3333	object:packages.node_modules/h3.dependencies
 destr	docs/package-lock.json	/^        "destr": "^2.0.5",$/;"	s	line:5395	object:packages.node_modules/ofetch.dependencies
 destr	docs/package-lock.json	/^        "destr": "^2.0.5",$/;"	s	line:6550	object:packages.node_modules/unstorage.dependencies
@@ -4835,14 +5132,21 @@ devlop	docs/package-lock.json	/^        "devlop": "^1.1.0",$/;"	s	line:4319	obje
 devlop	docs/package-lock.json	/^        "devlop": "^1.1.0",$/;"	s	line:4423	object:packages.node_modules/mdast-util-mdx-jsx.dependencies
 diaire span	catalogue/css/catalogFonct.css	/^.level-intermédiaire span {$/;"	s	line:92
 diff	docs/package-lock.json	/^        "diff": "^9.0.0",$/;"	s	line:2413	object:packages.node_modules/astro.dependencies
+directAccessGrantsEnabled	resources/keycloak/mviewer-realm.json	/^      "directAccessGrantsEnabled": false,$/;"	b	line:406	object:clients.0
+directAccessGrantsEnabled	resources/keycloak/mviewer-realm.json	/^      "directAccessGrantsEnabled": false,$/;"	b	line:462	object:clients.1
 direction	docs/package-lock.json	/^        "direction": "^2.0.0",$/;"	s	line:3535	object:packages.node_modules/hast-util-select.dependencies
 direction	docs/package-lock.json	/^        "direction": "cli.js"$/;"	s	line:2908	object:packages.node_modules/direction.bin
 directory	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:42	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05.autogenerate
 directory	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:91	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21805.anonymousObject752077c21905.autogenerate
+display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:311	object:clientScopes.2.attributes
+display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:363	object:clientScopes.3.attributes
+display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:52	object:clientScopes.0.attributes
+display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:93	object:clientScopes.1.attributes
 displayAll	catalogue/js/catalogue.js	/^function displayAll() {$/;"	f	line:94
 distance	catalogue/js/search.js	/^      distance: 100,$/;"	p	line:31	variable:search._getOptions.options
 dl	catalogue/css/bootstrap.css	/^dl {$/;"	s	line:97
 dom-serializer	docs/package-lock.json	/^        "dom-serializer": "^2.0.0",$/;"	s	line:2974	object:packages.node_modules/domutils.dependencies
+domains	resources/keycloak/mviewer-realm.json	/^      "domains": [$/;"	a	line:11	object:organizations.0
 domelementtype	docs/package-lock.json	/^        "domelementtype": "^2.3.0"$/;"	s	line:2959	object:packages.node_modules/domhandler.dependencies
 domelementtype	docs/package-lock.json	/^        "domelementtype": "^2.3.0",$/;"	s	line:2921	object:packages.node_modules/dom-serializer.dependencies
 domelementtype	docs/package-lock.json	/^        "domelementtype": "^2.3.0",$/;"	s	line:2975	object:packages.node_modules/domutils.dependencies
@@ -4853,6 +5157,12 @@ domutils	docs/package-lock.json	/^        "domutils": "^3.2.2",$/;"	s	line:2721	
 dset	docs/package-lock.json	/^        "dset": "^3.1.4",$/;"	s	line:2414	object:packages.node_modules/astro.dependencies
 dset	docs/package-lock.json	/^        "dset": "^3.1.4",$/;"	s	line:412	object:packages.node_modules/@astrojs/telemetry.dependencies
 dt	catalogue/css/bootstrap.css	/^dt {$/;"	s	line:107
+email	resources/keycloak/mviewer-realm.json	/^      "email": "admin@example.local",$/;"	s	line:626	object:users.0
+email	resources/keycloak/mviewer-realm.json	/^      "email": "john.doe@example.local",$/;"	s	line:653	object:users.1
+email	resources/keycloak/mviewer-realm.json	/^      "email": "test@example.local",$/;"	s	line:680	object:users.2
+emailVerified	resources/keycloak/mviewer-realm.json	/^      "emailVerified": true,$/;"	b	line:623	object:users.0
+emailVerified	resources/keycloak/mviewer-realm.json	/^      "emailVerified": true,$/;"	b	line:650	object:users.1
+emailVerified	resources/keycloak/mviewer-realm.json	/^      "emailVerified": true,$/;"	b	line:677	object:users.2
 en	docs/astro.config.mjs	/^                  translations: { en },$/;"	p	line:77	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21005.anonymousObject752077c21105.anonymousObject752077c21305.translations
 en	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:61	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21005.anonymousObject752077c21105.anonymousObject752077c21205.translations
 en	docs/astro.config.mjs	/^              translations: { en: 'Authentication' },$/;"	p	line:38	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.translations
@@ -4863,6 +5173,13 @@ en	docs/astro.config.mjs	/^          translations: { en: 'Guide' },$/;"	p	line:3
 en	docs/astro.config.mjs	/^        en: { label: 'English', lang: 'en' },$/;"	p	line:24	property:anonymousObject752077c20105.anonymousObject752077c20205.locales
 en	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:28	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305.translations
 en	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:91	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21805.translations
+enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:401	object:clients.0
+enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:457	object:clients.1
+enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:622	object:users.0
+enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:649	object:users.1
+enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:676	object:users.2
+enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:9	object:organizations.0
+enabled	resources/keycloak/mviewer-realm.json	/^  "enabled": true,$/;"	b	line:3
 encode	ansible/roles/postgres/library/galaxy_postgres.py	/^    encode = lambda value: base64.b64encode(value).decode('ascii')$/;"	f	line:61	function:password_verifier	file:
 engines	docs/package-lock.json	/^      "engines": {$/;"	o	line:100	object:packages.node_modules/@astrojs/compiler-binding-linux-arm64-gnu
 engines	docs/package-lock.json	/^      "engines": {$/;"	o	line:1001	object:packages.node_modules/@esbuild/netbsd-x64
@@ -5043,6 +5360,7 @@ engines	docs/package-lock.json	/^      "engines": {$/;"	o	line:985	object:packag
 engines	docs/package.json	/^  "engines": {$/;"	o	line:11
 entities	docs/package-lock.json	/^        "entities": "^4.2.0"$/;"	s	line:2923	object:packages.node_modules/dom-serializer.dependencies
 entities	docs/package-lock.json	/^        "entities": "^6.0.0"$/;"	s	line:5539	object:packages.node_modules/parse5.dependencies
+env	docker/geoserver/ConfigureOidc.java	/^    private static String env(String name, String fallback) {$/;"	m	line:28	class:ConfigureOidc	file:
 es-module-lexer	docs/package-lock.json	/^        "es-module-lexer": "^2.0.0",$/;"	s	line:2415	object:packages.node_modules/astro.dependencies
 es-module-lexer	docs/package-lock.json	/^        "es-module-lexer": "^3.0.3"$/;"	s	line:294	object:packages.node_modules/@astrojs/mdx.dependencies
 esast-util-from-estree	docs/package-lock.json	/^        "esast-util-from-estree": "^2.0.0",$/;"	s	line:3033	object:packages.node_modules/esast-util-from-js.dependencies
@@ -5052,6 +5370,7 @@ esbuild	docs/package-lock.json	/^        "esbuild": "^0.28.0",$/;"	s	line:2416	o
 esbuild	docs/package-lock.json	/^        "esbuild": "bin\/esbuild"$/;"	s	line:3048	object:packages.node_modules/esbuild.bin
 esbuild	docs/package-lock.json	/^        "esbuild": {$/;"	o	line:6743	object:packages.node_modules/vite.peerDependenciesMeta
 escape-string-regexp	docs/package-lock.json	/^        "escape-string-regexp": "^5.0.0",$/;"	s	line:4243	object:packages.node_modules/mdast-util-find-and-replace.dependencies
+esriworldimagery	resources/mviewerstudio/config.json	/^            "esriworldimagery": {$/;"	o	line:82	object:app_conf.baselayers
 estree-util-attach-comments	docs/package-lock.json	/^        "estree-util-attach-comments": "^3.0.0",$/;"	s	line:3561	object:packages.node_modules/hast-util-to-estree.dependencies
 estree-util-build-jsx	docs/package-lock.json	/^        "estree-util-build-jsx": "^3.0.0",$/;"	s	line:5689	object:packages.node_modules/recma-build-jsx.dependencies
 estree-util-is-identifier-name	docs/package-lock.json	/^        "estree-util-is-identifier-name": "^3.0.0",$/;"	s	line:1682	object:packages.node_modules/@mdx-js/mdx.dependencies
@@ -5073,6 +5392,7 @@ expressive-code	docs/package-lock.json	/^        "expressive-code": "^0.44.3"$/;
 extend	docs/package-lock.json	/^        "extend": "^3.0.0",$/;"	s	line:6385	object:packages.node_modules/unified.dependencies
 extends	docs/tsconfig.json	/^  "extends": "astro\/tsconfigs\/strict",$/;"	s	line:2
 external_themes	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "external_themes": {$/;"	o	line:16	object:app_conf
+external_themes	resources/mviewerstudio/config.json	/^        "external_themes": {$/;"	o	line:16	object:app_conf
 fast-string-truncated-width	docs/package-lock.json	/^        "fast-string-truncated-width": "^3.0.2"$/;"	s	line:3221	object:packages.node_modules/fast-string-width.dependencies
 fast-string-width	docs/package-lock.json	/^        "fast-string-width": "^3.0.2"$/;"	s	line:3230	object:packages.node_modules/fast-wrap-ansi.dependencies
 fast-string-width	docs/package-lock.json	/^        "fast-string-width": "^3.0.2",$/;"	s	line:651	object:packages.node_modules/@clack/prompts.dependencies
@@ -5127,6 +5447,9 @@ filter4884	catalogue/img/btn_scrollUp.svg	/^       height="1.2768172">$/;"	d	lin
 filter4884	catalogue/img/btn_scrollUp.svg	/^       height="1.2768172">$/;"	i	line:153
 find-proc	docs/package-lock.json	/^        "find-proc": "0.1.0",$/;"	s	line:2417	object:packages.node_modules/astro.dependencies
 findAllMatches	catalogue/js/search.js	/^      findAllMatches: false,$/;"	p	line:23	variable:search._getOptions.options
+firstName	resources/keycloak/mviewer-realm.json	/^      "firstName": "Admin",$/;"	s	line:624	object:users.0
+firstName	resources/keycloak/mviewer-realm.json	/^      "firstName": "John",$/;"	s	line:651	object:users.1
+firstName	resources/keycloak/mviewer-realm.json	/^      "firstName": "test",$/;"	s	line:678	object:users.2
 flattie	docs/package-lock.json	/^        "flattie": "^1.1.1",$/;"	s	line:2418	object:packages.node_modules/astro.dependencies
 fontace	docs/package-lock.json	/^        "fontace": "~0.4.1",$/;"	s	line:2419	object:packages.node_modules/astro.dependencies
 fontkitten	docs/package-lock.json	/^        "fontkitten": "^1.0.2"$/;"	s	line:3274	object:packages.node_modules/fontace.dependencies
@@ -5136,7 +5459,20 @@ footer	home/assets/home.css	/^footer {$/;"	s	line:187
 footer p	home/assets/home.css	/^footer p {$/;"	s	line:205
 footer>a:last-child	home/assets/home.css	/^footer>a:last-child {$/;"	s	line:209
 footerBrand	header/header.js	/^  const footerBrand = document.querySelector(".footer-brand");$/;"	C	line:12
+format	resources/mviewerstudio/config.json	/^                "format": "image\/jpeg",$/;"	s	line:50	object:app_conf.baselayers.ortho_ign
+format	resources/mviewerstudio/config.json	/^                "format": "image\/jpeg",$/;"	s	line:99	object:app_conf.baselayers.ortho_ir
+format	resources/mviewerstudio/config.json	/^                "format": "image\/png",$/;"	s	line:114	object:app_conf.baselayers.ortho_ancienne
+format	resources/mviewerstudio/config.json	/^                "format": "image\/png",$/;"	s	line:129	object:app_conf.baselayers.osm_google
+format	resources/mviewerstudio/config.json	/^                "format": "image\/png",$/;"	s	line:144	object:app_conf.baselayers.osm_grey
+format	resources/mviewerstudio/config.json	/^                "format": "image\/png",$/;"	s	line:65	object:app_conf.baselayers.plan_ign
+fromcapacity	resources/mviewerstudio/config.json	/^                "fromcapacity": "false",$/;"	s	line:100	object:app_conf.baselayers.ortho_ir
+fromcapacity	resources/mviewerstudio/config.json	/^                "fromcapacity": "false",$/;"	s	line:115	object:app_conf.baselayers.ortho_ancienne
+fromcapacity	resources/mviewerstudio/config.json	/^                "fromcapacity": "false",$/;"	s	line:130	object:app_conf.baselayers.osm_google
+fromcapacity	resources/mviewerstudio/config.json	/^                "fromcapacity": "false",$/;"	s	line:145	object:app_conf.baselayers.osm_grey
+fromcapacity	resources/mviewerstudio/config.json	/^                "fromcapacity": "false",$/;"	s	line:51	object:app_conf.baselayers.ortho_ign
+fromcapacity	resources/mviewerstudio/config.json	/^                "fromcapacity": "false",$/;"	s	line:66	object:app_conf.baselayers.plan_ign
 fsevents	docs/package-lock.json	/^        "fsevents": "~2.3.3"$/;"	s	line:6720	object:packages.node_modules/vite.optionalDependencies
+fullScopeAllowed	resources/keycloak/mviewer-realm.json	/^      "fullScopeAllowed": true,$/;"	b	line:400	object:clients.0
 funding	docs/package-lock.json	/^      "funding": [$/;"	a	line:2626	object:packages.node_modules/ci-info
 funding	docs/package-lock.json	/^      "funding": [$/;"	a	line:2732	object:packages.node_modules/css-selector-parser
 funding	docs/package-lock.json	/^      "funding": [$/;"	a	line:2945	object:packages.node_modules/domelementtype
@@ -5382,6 +5718,10 @@ grid	docs/src/assets/galaxy-map-en.svg	/^<defs><linearGradient id="bg" x1="35" y
 grid	docs/src/assets/galaxy-map-en.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	i	line:2
 grid	docs/src/assets/galaxy-map.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	d	line:2
 grid	docs/src/assets/galaxy-map.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	i	line:2
+groups	resources/keycloak/mviewer-realm.json	/^      "groups": [$/;"	a	line:632	object:users.0
+groups	resources/keycloak/mviewer-realm.json	/^      "groups": [$/;"	a	line:659	object:users.1
+groups	resources/keycloak/mviewer-realm.json	/^      "groups": [$/;"	a	line:686	object:users.2
+groups	resources/keycloak/mviewer-realm.json	/^  "groups": [$/;"	a	line:40
 h1	catalogue/css/bootstrap.css	/^h1, .h1 {$/;"	s	line:306
 h1	catalogue/css/bootstrap.css	/^h1, h2, h3, h4, h5, h6 {$/;"	s	line:74
 h1	catalogue/css/bootstrap.css	/^h1, h2, h3, h4, h5, h6,$/;"	s	line:300
@@ -5470,6 +5810,7 @@ header.header starlight-theme-select svg	docs/src/styles/custom.css	/^header.hea
 headerLinks	header/config.js	/^  headerLinks: [$/;"	p	line:11	property:window.HEADER_CONFIG
 headers	header/header.js	/^      headers: { Accept: "application\/json" },$/;"	p	line:47	variable:refreshSession.anonymousObjecta842b8510205
 help_file	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "help_file": "mviewer_help.html"$/;"	s	line:26	object:app_conf.app_form_placeholders
+help_file	resources/mviewerstudio/config.json	/^            "help_file": "mviewer_help.html"$/;"	s	line:26	object:app_conf.app_form_placeholders
 hero-title	home/index.html	/^          <h1 id="hero-title">Votre territoire.<br>De nouvelles<br><em>perspectives.<\/em><\/h1>$/;"	I	line:42
 heroImage	home/config.js	/^  heroImage: "\/assets\/coast.webp",$/;"	p	line:3	property:window.HOME_CONFIG
 hgroup	catalogue/css/bootstrap.css	/^article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {$/;"	s	line:53
@@ -5491,6 +5832,47 @@ html-whitespace-sensitive-tag-names	docs/package-lock.json	/^        "html-white
 http-cache-semantics	docs/package-lock.json	/^        "http-cache-semantics": "^4.2.0",$/;"	s	line:2423	object:packages.node_modules/astro.dependencies
 i18next	docs/package-lock.json	/^        "i18next": "^26.0.7",$/;"	s	line:380	object:packages.node_modules/@astrojs/starlight.dependencies
 id	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "id": "osm",$/;"	s	line:37	object:app_conf.baselayers.osm
+id	resources/mviewerstudio/config.json	/^                "id": "darkmatter",$/;"	s	line:73	object:app_conf.baselayers.darkmatter
+id	resources/mviewerstudio/config.json	/^                "id": "esriworldimagery",$/;"	s	line:83	object:app_conf.baselayers.esriworldimagery
+id	resources/mviewerstudio/config.json	/^                "id": "ortho_ancienne",$/;"	s	line:107	object:app_conf.baselayers.ortho_ancienne
+id	resources/mviewerstudio/config.json	/^                "id": "ortho_ign",$/;"	s	line:43	object:app_conf.baselayers.ortho_ign
+id	resources/mviewerstudio/config.json	/^                "id": "ortho_ir",$/;"	s	line:92	object:app_conf.baselayers.ortho_ir
+id	resources/mviewerstudio/config.json	/^                "id": "osm",$/;"	s	line:152	object:app_conf.baselayers.osm
+id	resources/mviewerstudio/config.json	/^                "id": "osm_bzh",$/;"	s	line:161	object:app_conf.baselayers.osm_bzh
+id	resources/mviewerstudio/config.json	/^                "id": "osm_google",$/;"	s	line:122	object:app_conf.baselayers.osm_google
+id	resources/mviewerstudio/config.json	/^                "id": "osm_grey",$/;"	s	line:137	object:app_conf.baselayers.osm_grey
+id	resources/mviewerstudio/config.json	/^                "id": "plan_ign",$/;"	s	line:58	object:app_conf.baselayers.plan_ign
+id	resources/mviewerstudio/config.json	/^                "id": "positron",$/;"	s	line:34	object:app_conf.baselayers.positron
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:103	object:clientScopes.1.protocolMappers.0.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:118	object:clientScopes.1.protocolMappers.1.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:133	object:clientScopes.1.protocolMappers.2.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:148	object:clientScopes.1.protocolMappers.3.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:163	object:clientScopes.1.protocolMappers.4.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:178	object:clientScopes.1.protocolMappers.5.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:193	object:clientScopes.1.protocolMappers.6.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:208	object:clientScopes.1.protocolMappers.7.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:223	object:clientScopes.1.protocolMappers.8.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:238	object:clientScopes.1.protocolMappers.9.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:253	object:clientScopes.1.protocolMappers.10.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:268	object:clientScopes.1.protocolMappers.11.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:283	object:clientScopes.1.protocolMappers.12.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:298	object:clientScopes.1.protocolMappers.13.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:324	object:clientScopes.2.protocolMappers.0.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:340	object:clientScopes.2.protocolMappers.1.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:379	object:clientScopes.3.protocolMappers.0.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:435	object:clients.0.protocolMappers.0.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:448	object:clients.0.protocolMappers.1.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:65	object:clientScopes.0.protocolMappers.0.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^            "id.token.claim": "true",$/;"	s	line:80	object:clientScopes.0.protocolMappers.1.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:494	object:clients.1.protocolMappers.0.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:507	object:clients.1.protocolMappers.1.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:522	object:clients.1.protocolMappers.2.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:537	object:clients.1.protocolMappers.3.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:552	object:clients.1.protocolMappers.4.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:567	object:clients.1.protocolMappers.5.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:579	object:clients.1.protocolMappers.6.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:594	object:clients.1.protocolMappers.7.config
+id.token.claim	resources/keycloak/mviewer-realm.json	/^        "id.token.claim": "true",$/;"	s	line:609	object:clients.1.protocolMappers.8.config
 idb-keyval	docs/package-lock.json	/^        "idb-keyval": "^6.2.1",$/;"	s	line:6574	object:packages.node_modules/unstorage.peerDependencies
 idb-keyval	docs/package-lock.json	/^        "idb-keyval": {$/;"	o	line:6627	object:packages.node_modules/unstorage.peerDependenciesMeta
 image	home/assets/home.js	/^        image: catalogueURL(map.image, base) || defaultMap.image,$/;"	p	line:44	variable:loadFeaturedMaps.anonymousObject28f4a1530205
@@ -5498,9 +5880,16 @@ image	home/assets/home.js	/^  image: config.heroImage || "\/assets\/coast.webp",
 img	catalogue/css/bootstrap.css	/^  img {$/;"	s	line:7130
 img	catalogue/css/bootstrap.css	/^img {$/;"	s	line:168
 include	docs/tsconfig.json	/^  "include": [$/;"	a	line:3
+include.in.token.scope	resources/keycloak/mviewer-realm.json	/^        "include.in.token.scope": "false",$/;"	s	line:310	object:clientScopes.2.attributes
+include.in.token.scope	resources/keycloak/mviewer-realm.json	/^        "include.in.token.scope": "true",$/;"	s	line:362	object:clientScopes.3.attributes
+include.in.token.scope	resources/keycloak/mviewer-realm.json	/^        "include.in.token.scope": "true",$/;"	s	line:51	object:clientScopes.0.attributes
+include.in.token.scope	resources/keycloak/mviewer-realm.json	/^        "include.in.token.scope": "true",$/;"	s	line:92	object:clientScopes.1.attributes
 includeMatches	catalogue/js/search.js	/^      includeMatches: false,$/;"	p	line:24	variable:search._getOptions.options
 includeScore	catalogue/js/search.js	/^      includeScore: false,$/;"	p	line:25	variable:search._getOptions.options
+included.client.audience	resources/keycloak/mviewer-realm.json	/^            "included.client.audience": "geoserver",$/;"	s	line:447	object:clients.0.protocolMappers.1.config
+included.client.audience	resources/keycloak/mviewer-realm.json	/^        "included.client.audience": "mviewerstudio",$/;"	s	line:506	object:clients.1.protocolMappers.1.config
 info_format	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "info_format": "text\/html"$/;"	s	line:57	object:app_conf.default_params.layer
+info_format	resources/mviewerstudio/config.json	/^                "info_format": "text\/html"$/;"	s	line:190	object:app_conf.default_params.layer
 inkscape	catalogue/img/btn_scrollUp.svg	/^   xmlns:svg="http:\/\/www.w3.org\/2000\/svg">$/;"	n	line:15	uri:http://www.inkscape.org/namespaces/inkscape
 inkscape	catalogue/img/logo_mviewer.svg	/^   xmlns:svg="http:\/\/www.w3.org\/2000\/svg">$/;"	n	line:15	uri:http://www.inkscape.org/namespaces/inkscape
 inkscape	catalogue/img/logo_mviewer_small.svg	/^   xmlns:svg="http:\/\/www.w3.org\/2000\/svg">$/;"	n	line:15	uri:http://www.inkscape.org/namespaces/inkscape
@@ -5983,6 +6372,33 @@ integrity	docs/package-lock.json	/^      "integrity": "sha512-zGb87H3UBbpuI4yoh5
 integrity	docs/package-lock.json	/^      "integrity": "sha512-zLpS5asjEb7lq8jYLq37N6XKaE41DIexlY1rF\/z4\/tIl3wo13Sqm28fRyfIsKZD+NZ8/;"	s	line:671	object:packages.node_modules/@emnapi/core
 integrity	docs/package-lock.json	/^      "integrity": "sha512-zl6s8LwNyo1P9uw+XJGvZtdFF1GdAkOg8ujOw+4Pyb76874fLps4ueHXDhXWdk6YHQ6Og/;"	s	line:3604	object:packages.node_modules/hast-util-to-jsx-runtime
 integrity	docs/package-lock.json	/^      "integrity": "sha512-zvRaL3MKTAXWfVQrHAlYtocRZWXBM6ruF3Bl7Lc7QgFHLRTfwMKo33KczlkvkXDY+qcyt/;"	s	line:341	object:packages.node_modules/@astrojs/prism
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:105	object:clientScopes.1.protocolMappers.0.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:120	object:clientScopes.1.protocolMappers.1.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:135	object:clientScopes.1.protocolMappers.2.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:150	object:clientScopes.1.protocolMappers.3.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:165	object:clientScopes.1.protocolMappers.4.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:180	object:clientScopes.1.protocolMappers.5.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:195	object:clientScopes.1.protocolMappers.6.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:210	object:clientScopes.1.protocolMappers.7.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:225	object:clientScopes.1.protocolMappers.8.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:240	object:clientScopes.1.protocolMappers.9.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:255	object:clientScopes.1.protocolMappers.10.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:270	object:clientScopes.1.protocolMappers.11.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:285	object:clientScopes.1.protocolMappers.12.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:300	object:clientScopes.1.protocolMappers.13.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:326	object:clientScopes.2.protocolMappers.0.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:342	object:clientScopes.2.protocolMappers.1.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:352	object:clientScopes.2.protocolMappers.2.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:381	object:clientScopes.3.protocolMappers.0.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:67	object:clientScopes.0.protocolMappers.0.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^            "introspection.token.claim": "true"$/;"	s	line:82	object:clientScopes.0.protocolMappers.1.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:525	object:clients.1.protocolMappers.2.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:540	object:clients.1.protocolMappers.3.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:555	object:clients.1.protocolMappers.4.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:570	object:clients.1.protocolMappers.5.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:582	object:clients.1.protocolMappers.6.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:597	object:clients.1.protocolMappers.7.config
+introspection.token.claim	resources/keycloak/mviewer-realm.json	/^        "introspection.token.claim": "true"$/;"	s	line:612	object:clients.1.protocolMappers.8.config
 ioredis	docs/package-lock.json	/^        "ioredis": "^5.4.2",$/;"	s	line:6575	object:packages.node_modules/unstorage.peerDependencies
 ioredis	docs/package-lock.json	/^        "ioredis": {$/;"	o	line:6630	object:packages.node_modules/unstorage.peerDependenciesMeta
 iron-webcrypto	docs/package-lock.json	/^        "iron-webcrypto": "^1.2.1",$/;"	s	line:3334	object:packages.node_modules/h3.dependencies
@@ -6011,6 +6427,32 @@ js-yaml	docs/package-lock.json	/^        "js-yaml": "^4.1.1",$/;"	s	line:381	obj
 js-yaml	docs/package-lock.json	/^        "js-yaml": "^4.3.0",$/;"	s	line:220	object:packages.node_modules/@astrojs/internal-helpers.dependencies
 js-yaml	docs/package-lock.json	/^        "js-yaml": "^4.3.0",$/;"	s	line:2424	object:packages.node_modules/astro.dependencies
 js-yaml	docs/package-lock.json	/^        "js-yaml": "bin\/js-yaml.js"$/;"	s	line:3871	object:packages.node_modules/js-yaml.bin
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:116	object:clientScopes.1.protocolMappers.1.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:131	object:clientScopes.1.protocolMappers.2.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:146	object:clientScopes.1.protocolMappers.3.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:161	object:clientScopes.1.protocolMappers.4.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:176	object:clientScopes.1.protocolMappers.5.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:191	object:clientScopes.1.protocolMappers.6.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:206	object:clientScopes.1.protocolMappers.7.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:221	object:clientScopes.1.protocolMappers.8.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:236	object:clientScopes.1.protocolMappers.9.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:251	object:clientScopes.1.protocolMappers.10.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:266	object:clientScopes.1.protocolMappers.11.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:281	object:clientScopes.1.protocolMappers.12.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:321	object:clientScopes.2.protocolMappers.0.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:336	object:clientScopes.2.protocolMappers.1.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:373	object:clientScopes.3.protocolMappers.0.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:434	object:clients.0.protocolMappers.0.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "String",$/;"	s	line:63	object:clientScopes.0.protocolMappers.0.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "boolean",$/;"	s	line:78	object:clientScopes.0.protocolMappers.1.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^            "jsonType.label": "long",$/;"	s	line:296	object:clientScopes.1.protocolMappers.13.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "JSON",$/;"	s	line:518	object:clients.1.protocolMappers.2.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "String"$/;"	s	line:497	object:clients.1.protocolMappers.0.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "String",$/;"	s	line:536	object:clients.1.protocolMappers.3.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "String",$/;"	s	line:551	object:clients.1.protocolMappers.4.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "String",$/;"	s	line:566	object:clients.1.protocolMappers.5.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "String",$/;"	s	line:593	object:clients.1.protocolMappers.7.config
+jsonType.label	resources/keycloak/mviewer-realm.json	/^        "jsonType.label": "boolean",$/;"	s	line:608	object:clients.1.protocolMappers.8.config
 jsonc-parser	docs/package-lock.json	/^        "jsonc-parser": "^3.3.1",$/;"	s	line:2425	object:packages.node_modules/astro.dependencies
 kbd	catalogue/css/bootstrap.css	/^kbd {$/;"	s	line:422
 kbd	catalogue/css/bootstrap.css	/^kbd,$/;"	s	line:154
@@ -6035,14 +6477,35 @@ label	header/config.js	/^    { label: "Explorer", href: "\/catalogue\/" },$/;"	p
 label	header/config.js	/^    { label: "Mviewer", href: "\/mviewer\/" },$/;"	p	line:13	variable:window.HEADER_CONFIG.anonymousObject8a0894fe0205
 label	header/config.js	/^    { label: "Studio", href: "\/mviewerstudio\/" },$/;"	p	line:14	variable:window.HEADER_CONFIG.anonymousObject8a0894fe0305
 label	header/header.js	/^  const links = config.headerLinks.map(({ label, href, newTab }) => {$/;"	p	line:25	variable:anonymousObjecta842b8510105
+label	resources/mviewerstudio/config.json	/^                "label": "Dark Matter",$/;"	s	line:76	object:app_conf.baselayers.darkmatter
+label	resources/mviewerstudio/config.json	/^                "label": "Esri world imagery",$/;"	s	line:86	object:app_conf.baselayers.esriworldimagery
+label	resources/mviewerstudio/config.json	/^                "label": "OpenStreetMap classique",$/;"	s	line:155	object:app_conf.baselayers.osm
+label	resources/mviewerstudio/config.json	/^                "label": "OpenStreetMap en breton",$/;"	s	line:164	object:app_conf.baselayers.osm_bzh
+label	resources/mviewerstudio/config.json	/^                "label": "OpenStreetMap style Google",$/;"	s	line:125	object:app_conf.baselayers.osm_google
+label	resources/mviewerstudio/config.json	/^                "label": "OpenStreetMap style noir et blanc",$/;"	s	line:140	object:app_conf.baselayers.osm_grey
+label	resources/mviewerstudio/config.json	/^                "label": "Photographies aériennes anciennes",$/;"	s	line:110	object:app_conf.baselayers.ortho_ancienne
+label	resources/mviewerstudio/config.json	/^                "label": "Photographies aériennes infrarouge",$/;"	s	line:95	object:app_conf.baselayers.ortho_ir
+label	resources/mviewerstudio/config.json	/^                "label": "Photographies aériennes",$/;"	s	line:46	object:app_conf.baselayers.ortho_ign
+label	resources/mviewerstudio/config.json	/^                "label": "Plan IGN v2",$/;"	s	line:61	object:app_conf.baselayers.plan_ign
+label	resources/mviewerstudio/config.json	/^                "label": "Positron",$/;"	s	line:37	object:app_conf.baselayers.positron
 lang	docs/astro.config.mjs	/^        en: { label: 'English', lang: 'en' },$/;"	p	line:24	property:anonymousObject752077c20105.anonymousObject752077c20205.locales.en
 lang	docs/astro.config.mjs	/^        root: { label: 'Français', lang: 'fr' },$/;"	p	line:23	property:anonymousObject752077c20105.anonymousObject752077c20205.locales.root
+lastName	resources/keycloak/mviewer-realm.json	/^      "lastName": "Doe",$/;"	s	line:652	object:users.1
+lastName	resources/keycloak/mviewer-realm.json	/^      "lastName": "Mviewer",$/;"	s	line:625	object:users.0
+lastName	resources/keycloak/mviewer-realm.json	/^      "lastName": "test",$/;"	s	line:679	object:users.2
 layer	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "layer": {$/;"	o	line:56	object:app_conf.default_params
+layer	resources/mviewerstudio/config.json	/^            "layer": {$/;"	o	line:189	object:app_conf.default_params
 layer1	catalogue/img/btn_scrollUp.svg	/^     transform="translate(-95.835531,-110.42924)">$/;"	i	line:223
 layer1	catalogue/img/logo_mviewer.svg	/^     transform="translate(-108.20177,-156.11679)">$/;"	i	line:46
 layer1	catalogue/img/logo_mviewer_small.svg	/^     transform="translate(-113.86069,-161.84779)">$/;"	i	line:46
 layer1	docs/public/favicon.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 200 200" width="200" height="200"><rect/;"	i	line:1
 layer1	docs/src/assets/mviewer-logo.svg	/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 200 200" width="200" height="200"><rect/;"	i	line:1
+layers	resources/mviewerstudio/config.json	/^                "layers": "GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2",$/;"	s	line:64	object:app_conf.baselayers.plan_ign
+layers	resources/mviewerstudio/config.json	/^                "layers": "ORTHOIMAGERY.ORTHOPHOTOS",$/;"	s	line:49	object:app_conf.baselayers.ortho_ign
+layers	resources/mviewerstudio/config.json	/^                "layers": "ORTHOIMAGERY.ORTHOPHOTOS.1950-1965",$/;"	s	line:113	object:app_conf.baselayers.ortho_ancienne
+layers	resources/mviewerstudio/config.json	/^                "layers": "ORTHOIMAGERY.ORTHOPHOTOS.IRC",$/;"	s	line:98	object:app_conf.baselayers.ortho_ir
+layers	resources/mviewerstudio/config.json	/^                "layers": "osm:google",$/;"	s	line:128	object:app_conf.baselayers.osm_google
+layers	resources/mviewerstudio/config.json	/^                "layers": "osm:grey",$/;"	s	line:143	object:app_conf.baselayers.osm_grey
 left	home/assets/home.js	/^      left: stops[index],$/;"	p	line:120	variable:anonymousObject28f4a1530305
 left	home/assets/home.js	/^    track.scrollTo({ left: stops[Math.min(activeIndex, stops.length - 1)], behavior: "instant" }/;"	p	line:137	variable:anonymousObject28f4a1530505
 legend	catalogue/css/bootstrap.css	/^legend {$/;"	s	line:258
@@ -6536,6 +6999,7 @@ logo	header/config.js	/^    logo: "\/catalogue\/img\/logo_mviewer.svg",$/;"	p	li
 logo	header/header.js	/^  const logo = document.createElement("img");$/;"	C	line:17
 logoPath	header/header.js	/^const logoPath = brand.logo;$/;"	C	line:15
 logo_url	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "logo_url": "",$/;"	s	line:25	object:app_conf.app_form_placeholders
+logo_url	resources/mviewerstudio/config.json	/^            "logo_url": "https:\/\/geobretagne.fr\/pub\/logo\/region-bretagne.jpg",$/;"	s	line:25	object:app_conf.app_form_placeholders
 longest-streak	docs/package-lock.json	/^        "longest-streak": "^3.0.0",$/;"	s	line:4497	object:packages.node_modules/mdast-util-to-markdown.dependencies
 lru-cache	docs/package-lock.json	/^        "lru-cache": "^11.5.3",$/;"	s	line:6552	object:packages.node_modules/unstorage.dependencies
 magic-string	docs/package-lock.json	/^        "magic-string": "^1.0.0",$/;"	s	line:2426	object:packages.node_modules/astro.dependencies
@@ -6548,11 +7012,27 @@ main	ansible/roles/geoserver_extensions/library/galaxy_geoserver_extensions.py	/
 main	ansible/roles/postgres/library/galaxy_postgres.py	/^def main():$/;"	f	line:82
 main	ansible/roles/postgres/library/galaxy_postgres_remove.py	/^def main():$/;"	f	line:36
 main	catalogue/css/bootstrap.css	/^article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {$/;"	s	line:53
+main	docker/geoserver/ConfigureOidc.java	/^    public static void main(String[] args) {$/;"	m	line:191	class:ConfigureOidc
 main	docker/mviewerstudio/render_config.py	/^def main() -> int:$/;"	f	line:22	typeref:typename:int
 map	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "map": {$/;"	o	line:28	object:app_conf
+map	resources/mviewerstudio/config.json	/^        "map": {$/;"	o	line:28	object:app_conf
 mark	catalogue/css/bootstrap.css	/^mark,$/;"	s	line:359
 markdown-extensions	docs/package-lock.json	/^        "markdown-extensions": "^2.0.0",$/;"	s	line:1686	object:packages.node_modules/@mdx-js/mdx.dependencies
 markdown-table	docs/package-lock.json	/^        "markdown-table": "^3.0.0",$/;"	s	line:4352	object:packages.node_modules/mdast-util-gfm-table.dependencies
+matrixset	resources/mviewerstudio/config.json	/^                "matrixset": "PM",$/;"	s	line:103	object:app_conf.baselayers.ortho_ir
+matrixset	resources/mviewerstudio/config.json	/^                "matrixset": "PM",$/;"	s	line:118	object:app_conf.baselayers.ortho_ancienne
+matrixset	resources/mviewerstudio/config.json	/^                "matrixset": "PM",$/;"	s	line:133	object:app_conf.baselayers.osm_google
+matrixset	resources/mviewerstudio/config.json	/^                "matrixset": "PM",$/;"	s	line:148	object:app_conf.baselayers.osm_grey
+matrixset	resources/mviewerstudio/config.json	/^                "matrixset": "PM",$/;"	s	line:54	object:app_conf.baselayers.ortho_ign
+matrixset	resources/mviewerstudio/config.json	/^                "matrixset": "PM",$/;"	s	line:69	object:app_conf.baselayers.plan_ign
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "20",$/;"	s	line:166	object:app_conf.baselayers.osm_bzh
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "20",$/;"	s	line:79	object:app_conf.baselayers.darkmatter
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "22"$/;"	s	line:104	object:app_conf.baselayers.ortho_ir
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "22"$/;"	s	line:119	object:app_conf.baselayers.ortho_ancienne
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "22"$/;"	s	line:134	object:app_conf.baselayers.osm_google
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "22"$/;"	s	line:149	object:app_conf.baselayers.osm_grey
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "22"$/;"	s	line:55	object:app_conf.baselayers.ortho_ign
+maxzoom	resources/mviewerstudio/config.json	/^                "maxzoom": "22"$/;"	s	line:70	object:app_conf.baselayers.plan_ign
 mdast-util-definitions	docs/package-lock.json	/^        "mdast-util-definitions": "^6.0.0",$/;"	s	line:243	object:packages.node_modules/@astrojs/markdown-remark.dependencies
 mdast-util-directive	docs/package-lock.json	/^        "mdast-util-directive": "^3.0.0",$/;"	s	line:5834	object:packages.node_modules/remark-directive.dependencies
 mdast-util-directive	docs/package-lock.json	/^        "mdast-util-directive": "^3.1.0",$/;"	s	line:384	object:packages.node_modules/@astrojs/starlight.dependencies
@@ -6605,6 +7085,8 @@ mdast-util-to-string	docs/package-lock.json	/^        "mdast-util-to-string": "^
 mdast-util-to-string	docs/package-lock.json	/^        "mdast-util-to-string": "^4.0.0",$/;"	s	line:4499	object:packages.node_modules/mdast-util-to-markdown.dependencies
 mdn-data	docs/package-lock.json	/^        "mdn-data": "2.0.28",$/;"	s	line:2800	object:packages.node_modules/csso/node_modules/css-tree.dependencies
 mdn-data	docs/package-lock.json	/^        "mdn-data": "2.27.1",$/;"	s	line:2750	object:packages.node_modules/css-tree.dependencies
+members	resources/keycloak/mviewer-realm.json	/^      "members": [$/;"	a	line:16	object:organizations.0
+membershipType	resources/keycloak/mviewer-realm.json	/^          "membershipType": "UNMANAGED"$/;"	s	line:19	object:organizations.0.members.0
 micromark	docs/package-lock.json	/^        "micromark": "^4.0.0",$/;"	s	line:4263	object:packages.node_modules/mdast-util-from-markdown.dependencies
 micromark-core-commonmark	docs/package-lock.json	/^        "micromark-core-commonmark": "^2.0.0",$/;"	s	line:4551	object:packages.node_modules/micromark.dependencies
 micromark-core-commonmark	docs/package-lock.json	/^        "micromark-core-commonmark": "^2.0.0",$/;"	s	line:4664	object:packages.node_modules/micromark-extension-gfm-footnote.dependencies
@@ -6763,15 +7245,68 @@ minMatchCharLength	catalogue/js/search.js	/^      minMatchCharLength: 1,$/;"	p	l
 moveBy	home/assets/home.js	/^  function moveBy(delta) {$/;"	f	line:116	function:renderFeaturedMaps
 mrmime	docs/package-lock.json	/^        "mrmime": "^2.0.1",$/;"	s	line:2428	object:packages.node_modules/astro.dependencies
 ms	docs/package-lock.json	/^        "ms": "^2.1.3"$/;"	s	line:2820	object:packages.node_modules/debug.dependencies
+multivalued	resources/keycloak/mviewer-realm.json	/^            "multivalued": "false",$/;"	s	line:374	object:clientScopes.3.protocolMappers.0.config
+multivalued	resources/keycloak/mviewer-realm.json	/^            "multivalued": "true",$/;"	s	line:322	object:clientScopes.2.protocolMappers.0.config
+multivalued	resources/keycloak/mviewer-realm.json	/^            "multivalued": "true",$/;"	s	line:337	object:clientScopes.2.protocolMappers.1.config
+multivalued	resources/keycloak/mviewer-realm.json	/^            "multivalued": "true",$/;"	s	line:432	object:clients.0.protocolMappers.0.config
+multivalued	resources/keycloak/mviewer-realm.json	/^        "multivalued": "true",$/;"	s	line:492	object:clients.1.protocolMappers.0.config
+multivalued	resources/keycloak/mviewer-realm.json	/^        "multivalued": "true",$/;"	s	line:519	object:clients.1.protocolMappers.2.config
 mviewer-galaxy	README.md	/^# mviewer-galaxy$/;"	c	line:1
 mviewer_instance	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "mviewer_instance": "http:\/\/localhost:8088\/mviewer\/",$/;"	s	line:8	object:app_conf
+mviewer_instance	resources/mviewerstudio/config.json	/^        "mviewer_instance": "\/mviewer\/",$/;"	s	line:8	object:app_conf
 mviewer_short_url	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "mviewer_short_url": {$/;"	o	line:11	object:app_conf
+mviewer_short_url	resources/mviewerstudio/config.json	/^        "mviewer_short_url": {$/;"	o	line:11	object:app_conf
 mviewer_version	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "mviewer_version": "4.1",$/;"	s	line:4	object:app_conf
+mviewer_version	resources/mviewerstudio/config.json	/^        "mviewer_version":  "4.1",$/;"	s	line:4	object:app_conf
 mviewerstudio_version	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "mviewerstudio_version": "4.3.1",$/;"	s	line:5	object:app_conf
+mviewerstudio_version	resources/mviewerstudio/config.json	/^        "mviewerstudio_version":  "4.3",$/;"	s	line:5	object:app_conf
 name	docs/package-lock.json	/^      "name": "mviewer-galaxy-docs",$/;"	s	line:8	object:packages.
 name	docs/package-lock.json	/^  "name": "mviewer-galaxy-docs",$/;"	s	line:2
 name	docs/package.json	/^  "name": "mviewer-galaxy-docs",$/;"	s	line:2
 name	header/config.js	/^    name: "mviewer",$/;"	p	line:4	property:window.HEADER_CONFIG.brand
+name	resources/keycloak/mviewer-realm.json	/^          "name": "audience resolve",$/;"	s	line:346	object:clientScopes.2.protocolMappers.2
+name	resources/keycloak/mviewer-realm.json	/^          "name": "birthdate",$/;"	s	line:244	object:clientScopes.1.protocolMappers.10
+name	resources/keycloak/mviewer-realm.json	/^          "name": "client roles",$/;"	s	line:330	object:clientScopes.2.protocolMappers.1
+name	resources/keycloak/mviewer-realm.json	/^          "name": "email verified",$/;"	s	line:71	object:clientScopes.0.protocolMappers.1
+name	resources/keycloak/mviewer-realm.json	/^          "name": "email",$/;"	s	line:56	object:clientScopes.0.protocolMappers.0
+name	resources/keycloak/mviewer-realm.json	/^          "name": "family name",$/;"	s	line:109	object:clientScopes.1.protocolMappers.1
+name	resources/keycloak/mviewer-realm.json	/^          "name": "full name",$/;"	s	line:97	object:clientScopes.1.protocolMappers.0
+name	resources/keycloak/mviewer-realm.json	/^          "name": "gender",$/;"	s	line:229	object:clientScopes.1.protocolMappers.9
+name	resources/keycloak/mviewer-realm.json	/^          "name": "geoserver audience",$/;"	s	line:442	object:clients.0.protocolMappers.1
+name	resources/keycloak/mviewer-realm.json	/^          "name": "geoserver roles",$/;"	s	line:427	object:clients.0.protocolMappers.0
+name	resources/keycloak/mviewer-realm.json	/^          "name": "given name",$/;"	s	line:124	object:clientScopes.1.protocolMappers.2
+name	resources/keycloak/mviewer-realm.json	/^          "name": "jdev.fr"$/;"	s	line:13	object:organizations.0.domains.0
+name	resources/keycloak/mviewer-realm.json	/^          "name": "locale",$/;"	s	line:274	object:clientScopes.1.protocolMappers.12
+name	resources/keycloak/mviewer-realm.json	/^          "name": "middle name",$/;"	s	line:139	object:clientScopes.1.protocolMappers.3
+name	resources/keycloak/mviewer-realm.json	/^          "name": "nickname",$/;"	s	line:154	object:clientScopes.1.protocolMappers.4
+name	resources/keycloak/mviewer-realm.json	/^          "name": "organization",$/;"	s	line:367	object:clientScopes.3.protocolMappers.0
+name	resources/keycloak/mviewer-realm.json	/^          "name": "picture",$/;"	s	line:199	object:clientScopes.1.protocolMappers.7
+name	resources/keycloak/mviewer-realm.json	/^          "name": "preferred username",$/;"	s	line:169	object:clientScopes.1.protocolMappers.5
+name	resources/keycloak/mviewer-realm.json	/^          "name": "profile",$/;"	s	line:184	object:clientScopes.1.protocolMappers.6
+name	resources/keycloak/mviewer-realm.json	/^          "name": "realm roles",$/;"	s	line:315	object:clientScopes.2.protocolMappers.0
+name	resources/keycloak/mviewer-realm.json	/^          "name": "updated at",$/;"	s	line:289	object:clientScopes.1.protocolMappers.13
+name	resources/keycloak/mviewer-realm.json	/^          "name": "website",$/;"	s	line:214	object:clientScopes.1.protocolMappers.8
+name	resources/keycloak/mviewer-realm.json	/^          "name": "zoneinfo",$/;"	s	line:259	object:clientScopes.1.protocolMappers.11
+name	resources/keycloak/mviewer-realm.json	/^        "name": "ADMIN",$/;"	s	line:27	object:roles.realm.0
+name	resources/keycloak/mviewer-realm.json	/^        "name": "MVIEWER_ACCESS",$/;"	s	line:35	object:roles.realm.2
+name	resources/keycloak/mviewer-realm.json	/^        "name": "USERS",$/;"	s	line:31	object:roles.realm.1
+name	resources/keycloak/mviewer-realm.json	/^      "name": "GeoServer",$/;"	s	line:399	object:clients.0
+name	resources/keycloak/mviewer-realm.json	/^      "name": "email verified",$/;"	s	line:601	object:clients.1.protocolMappers.8
+name	resources/keycloak/mviewer-realm.json	/^      "name": "email",$/;"	s	line:47	object:clientScopes.0
+name	resources/keycloak/mviewer-realm.json	/^      "name": "email",$/;"	s	line:586	object:clients.1.protocolMappers.7
+name	resources/keycloak/mviewer-realm.json	/^      "name": "family name",$/;"	s	line:559	object:clients.1.protocolMappers.5
+name	resources/keycloak/mviewer-realm.json	/^      "name": "full name",$/;"	s	line:574	object:clients.1.protocolMappers.6
+name	resources/keycloak/mviewer-realm.json	/^      "name": "given name",$/;"	s	line:544	object:clients.1.protocolMappers.4
+name	resources/keycloak/mviewer-realm.json	/^      "name": "jdev",$/;"	s	line:7	object:organizations.0
+name	resources/keycloak/mviewer-realm.json	/^      "name": "mviewer"$/;"	s	line:42	object:groups.0
+name	resources/keycloak/mviewer-realm.json	/^      "name": "mviewerstudio audience",$/;"	s	line:501	object:clients.1.protocolMappers.1
+name	resources/keycloak/mviewer-realm.json	/^      "name": "mviewerstudio",$/;"	s	line:456	object:clients.1
+name	resources/keycloak/mviewer-realm.json	/^      "name": "organization",$/;"	s	line:358	object:clientScopes.3
+name	resources/keycloak/mviewer-realm.json	/^      "name": "organization",$/;"	s	line:512	object:clients.1.protocolMappers.2
+name	resources/keycloak/mviewer-realm.json	/^      "name": "profile",$/;"	s	line:88	object:clientScopes.1
+name	resources/keycloak/mviewer-realm.json	/^      "name": "realm roles",$/;"	s	line:487	object:clients.1.protocolMappers.0
+name	resources/keycloak/mviewer-realm.json	/^      "name": "roles",$/;"	s	line:306	object:clientScopes.2
+name	resources/keycloak/mviewer-realm.json	/^      "name": "username",$/;"	s	line:529	object:clients.1.protocolMappers.3
 namedview52429	catalogue/img/logo_mviewer.svg	/^     inkscape:current-layer="layer1" \/>$/;"	i	line:39
 namedview52429	catalogue/img/logo_mviewer_small.svg	/^     inkscape:current-layer="layer1" \/>$/;"	i	line:39
 namedview678774	catalogue/img/btn_scrollUp.svg	/^     inkscape:current-layer="layer1" \/>$/;"	i	line:38
@@ -7611,6 +8146,7 @@ optional	docs/package-lock.json	/^      "optional": true,$/;"	b	line:96	object:p
 optional	docs/package-lock.json	/^      "optional": true,$/;"	b	line:965	object:packages.node_modules/@esbuild/linux-x64
 optional	docs/package-lock.json	/^      "optional": true,$/;"	b	line:981	object:packages.node_modules/@esbuild/netbsd-arm64
 optional	docs/package-lock.json	/^      "optional": true,$/;"	b	line:997	object:packages.node_modules/@esbuild/netbsd-x64
+optionalClientScopes	resources/keycloak/mviewer-realm.json	/^      "optionalClientScopes": [$/;"	a	line:482	object:clients.1
 optionalDependencies	docs/package-lock.json	/^      "optionalDependencies": {$/;"	o	line:1190	object:packages.node_modules/@img/sharp-darwin-arm64
 optionalDependencies	docs/package-lock.json	/^      "optionalDependencies": {$/;"	o	line:1212	object:packages.node_modules/@img/sharp-darwin-x64
 optionalDependencies	docs/package-lock.json	/^      "optionalDependencies": {$/;"	o	line:1413	object:packages.node_modules/@img/sharp-linux-arm
@@ -7632,6 +8168,14 @@ optionalDependencies	docs/package-lock.json	/^      "optionalDependencies": {$/;
 optionalDependencies	docs/package-lock.json	/^      "optionalDependencies": {$/;"	o	line:6719	object:packages.node_modules/vite
 options	catalogue/js/search.js	/^    const options = {$/;"	v	line:21	function:search._getOptions
 orderData	catalogue/js/catalogue.js	/^function orderData(data, propName) {$/;"	f	line:33
+organizations	resources/keycloak/mviewer-realm.json	/^        "organizations": [$/;"	a	line:628	object:users.0.attributes
+organizations	resources/keycloak/mviewer-realm.json	/^        "organizations": [$/;"	a	line:655	object:users.1.attributes
+organizations	resources/keycloak/mviewer-realm.json	/^        "organizations": [$/;"	a	line:682	object:users.2.attributes
+organizations	resources/keycloak/mviewer-realm.json	/^  "organizations": [$/;"	a	line:5
+organizationsEnabled	resources/keycloak/mviewer-realm.json	/^  "organizationsEnabled": true,$/;"	b	line:4
+ortho_ancienne	resources/mviewerstudio/config.json	/^            "ortho_ancienne": {$/;"	o	line:106	object:app_conf.baselayers
+ortho_ign	resources/mviewerstudio/config.json	/^            "ortho_ign": {$/;"	o	line:42	object:app_conf.baselayers
+ortho_ir	resources/mviewerstudio/config.json	/^            "ortho_ir": {$/;"	o	line:91	object:app_conf.baselayers
 os	docs/package-lock.json	/^      "os": [$/;"	a	line:1014	object:packages.node_modules/@esbuild/openbsd-arm64
 os	docs/package-lock.json	/^      "os": [$/;"	a	line:1030	object:packages.node_modules/@esbuild/openbsd-x64
 os	docs/package-lock.json	/^      "os": [$/;"	a	line:1046	object:packages.node_modules/@esbuild/openharmony-arm64
@@ -7734,6 +8278,10 @@ os	docs/package-lock.json	/^      "os": [$/;"	a	line:97	object:packages.node_mod
 os	docs/package-lock.json	/^      "os": [$/;"	a	line:982	object:packages.node_modules/@esbuild/netbsd-arm64
 os	docs/package-lock.json	/^      "os": [$/;"	a	line:998	object:packages.node_modules/@esbuild/netbsd-x64
 osm	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "osm": {$/;"	o	line:36	object:app_conf.baselayers
+osm	resources/mviewerstudio/config.json	/^            "osm": {$/;"	o	line:151	object:app_conf.baselayers
+osm_bzh	resources/mviewerstudio/config.json	/^            "osm_bzh": {$/;"	o	line:160	object:app_conf.baselayers
+osm_google	resources/mviewerstudio/config.json	/^            "osm_google": {$/;"	o	line:121	object:app_conf.baselayers
+osm_grey	resources/mviewerstudio/config.json	/^            "osm_grey": {$/;"	o	line:136	object:app_conf.baselayers
 output	catalogue/css/bootstrap.css	/^output {$/;"	s	line:287
 overrides	docs/package.json	/^  "overrides": {$/;"	o	line:19
 p	catalogue/css/bootstrap.css	/^  p,$/;"	s	line:7132
@@ -7806,8 +8354,13 @@ picomatch	docs/package-lock.json	/^        "picomatch": "^4.0.7",$/;"	s	line:278
 picomatch	docs/package-lock.json	/^        "picomatch": "^4.0.7",$/;"	s	line:318	object:packages.node_modules/@astrojs/mdx/node_modules/@astrojs/internal-helpers.dependencies
 picomatch	docs/package-lock.json	/^        "picomatch": "^4.0.7",$/;"	s	line:6705	object:packages.node_modules/vite.dependencies
 picomatch	docs/package-lock.json	/^        "picomatch": {$/;"	o	line:3245	object:packages.node_modules/fdir.peerDependenciesMeta
+pkce.code.challenge.method	resources/keycloak/mviewer-realm.json	/^        "pkce.code.challenge.method": "S256",$/;"	s	line:409	object:clients.0.attributes
 placeholder	catalogue/data.json	/^    "placeholder": "Rechercher une carte",$/;"	s	line:10	object:config
+plan_ign	resources/mviewerstudio/config.json	/^            "plan_ign": {$/;"	o	line:57	object:app_conf.baselayers
 pnpm	docs/package-lock.json	/^        "pnpm": ">=7.1.0"$/;"	s	line:2458	object:packages.node_modules/astro.engines
+positron	resources/mviewerstudio/config.json	/^            "positron": {$/;"	o	line:33	object:app_conf.baselayers
+post.logout.redirect.uris	resources/keycloak/mviewer-realm.json	/^        "post.logout.redirect.uris": "http:\/\/localhost\/geoserver\/web\/##http:\/\/localhost:*/;"	s	line:410	object:clients.0.attributes
+post.logout.redirect.uris	resources/keycloak/mviewer-realm.json	/^        "post.logout.redirect.uris": "http:\/\/localhost\/mviewer\/##http:\/\/localhost:*\/mview/;"	s	line:465	object:clients.1.attributes
 postcss	docs/package-lock.json	/^        "postcss": "^8.2.14"$/;"	s	line:5619	object:packages.node_modules/postcss-nested.peerDependencies
 postcss	docs/package-lock.json	/^        "postcss": "^8.4.38",$/;"	s	line:1128	object:packages.node_modules/@expressive-code/core.dependencies
 postcss	docs/package-lock.json	/^        "postcss": "^8.5.30",$/;"	s	line:6706	object:packages.node_modules/vite.dependencies
@@ -7831,15 +8384,99 @@ property-information	docs/package-lock.json	/^        "property-information": "^
 property-information	docs/package-lock.json	/^        "property-information": "^7.0.0",$/;"	s	line:3617	object:packages.node_modules/hast-util-to-jsx-runtime.dependencies
 property-information	docs/package-lock.json	/^        "property-information": "^7.0.0",$/;"	s	line:3637	object:packages.node_modules/hast-util-to-parse5.dependencies
 property-information	docs/package-lock.json	/^        "property-information": "^7.0.0",$/;"	s	line:3698	object:packages.node_modules/hastscript.dependencies
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:110	object:clientScopes.1.protocolMappers.1
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:125	object:clientScopes.1.protocolMappers.2
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:140	object:clientScopes.1.protocolMappers.3
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:155	object:clientScopes.1.protocolMappers.4
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:170	object:clientScopes.1.protocolMappers.5
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:185	object:clientScopes.1.protocolMappers.6
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:200	object:clientScopes.1.protocolMappers.7
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:215	object:clientScopes.1.protocolMappers.8
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:230	object:clientScopes.1.protocolMappers.9
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:245	object:clientScopes.1.protocolMappers.10
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:260	object:clientScopes.1.protocolMappers.11
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:275	object:clientScopes.1.protocolMappers.12
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:290	object:clientScopes.1.protocolMappers.13
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:316	object:clientScopes.2.protocolMappers.0
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:331	object:clientScopes.2.protocolMappers.1
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:347	object:clientScopes.2.protocolMappers.2
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:368	object:clientScopes.3.protocolMappers.0
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:428	object:clients.0.protocolMappers.0
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:443	object:clients.0.protocolMappers.1
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:57	object:clientScopes.0.protocolMappers.0
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:72	object:clientScopes.0.protocolMappers.1
+protocol	resources/keycloak/mviewer-realm.json	/^          "protocol": "openid-connect",$/;"	s	line:98	object:clientScopes.1.protocolMappers.0
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:308	object:clientScopes.2
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:360	object:clientScopes.3
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:402	object:clients.0
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:458	object:clients.1
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:488	object:clients.1.protocolMappers.0
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:49	object:clientScopes.0
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:502	object:clients.1.protocolMappers.1
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:513	object:clients.1.protocolMappers.2
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:530	object:clients.1.protocolMappers.3
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:545	object:clients.1.protocolMappers.4
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:560	object:clients.1.protocolMappers.5
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:575	object:clients.1.protocolMappers.6
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:587	object:clients.1.protocolMappers.7
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:602	object:clients.1.protocolMappers.8
+protocol	resources/keycloak/mviewer-realm.json	/^      "protocol": "openid-connect",$/;"	s	line:90	object:clientScopes.1
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-audience-mapper",$/;"	s	line:444	object:clients.0.protocolMappers.1
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-audience-resolve-mapper",$/;"	s	line:348	object:clientScopes.2.protocolMappers.2
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-full-name-mapper",$/;"	s	line:99	object:clientScopes.1.protocolMappers.0
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-organization-membership-mapper",$/;"	s	line:369	object:clientScopes.3.protocolMappers.0
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:111	object:clientScopes.1.protocolMappers.1
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:126	object:clientScopes.1.protocolMappers.2
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:141	object:clientScopes.1.protocolMappers.3
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:156	object:clientScopes.1.protocolMappers.4
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:171	object:clientScopes.1.protocolMappers.5
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:186	object:clientScopes.1.protocolMappers.6
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:201	object:clientScopes.1.protocolMappers.7
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:216	object:clientScopes.1.protocolMappers.8
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:231	object:clientScopes.1.protocolMappers.9
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:246	object:clientScopes.1.protocolMappers.10
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:261	object:clientScopes.1.protocolMappers.11
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:276	object:clientScopes.1.protocolMappers.12
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:291	object:clientScopes.1.protocolMappers.13
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-attribute-mapper",$/;"	s	line:58	object:clientScopes.0.protocolMappers.0
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-client-role-mapper",$/;"	s	line:332	object:clientScopes.2.protocolMappers.1
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-property-mapper",$/;"	s	line:73	object:clientScopes.0.protocolMappers.1
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-realm-role-mapper",$/;"	s	line:317	object:clientScopes.2.protocolMappers.0
+protocolMapper	resources/keycloak/mviewer-realm.json	/^          "protocolMapper": "oidc-usermodel-realm-role-mapper",$/;"	s	line:429	object:clients.0.protocolMappers.0
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-audience-mapper",$/;"	s	line:503	object:clients.1.protocolMappers.1
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-full-name-mapper",$/;"	s	line:576	object:clients.1.protocolMappers.6
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-organization-membership-mapper",$/;"	s	line:514	object:clients.1.protocolMappers.2
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-usermodel-property-mapper",$/;"	s	line:531	object:clients.1.protocolMappers.3
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-usermodel-property-mapper",$/;"	s	line:546	object:clients.1.protocolMappers.4
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-usermodel-property-mapper",$/;"	s	line:561	object:clients.1.protocolMappers.5
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-usermodel-property-mapper",$/;"	s	line:588	object:clients.1.protocolMappers.7
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-usermodel-property-mapper",$/;"	s	line:603	object:clients.1.protocolMappers.8
+protocolMapper	resources/keycloak/mviewer-realm.json	/^      "protocolMapper": "oidc-usermodel-realm-role-mapper",$/;"	s	line:489	object:clients.1.protocolMappers.0
+protocolMappers	resources/keycloak/mviewer-realm.json	/^      "protocolMappers": [$/;"	a	line:313	object:clientScopes.2
+protocolMappers	resources/keycloak/mviewer-realm.json	/^      "protocolMappers": [$/;"	a	line:365	object:clientScopes.3
+protocolMappers	resources/keycloak/mviewer-realm.json	/^      "protocolMappers": [$/;"	a	line:425	object:clients.0
+protocolMappers	resources/keycloak/mviewer-realm.json	/^      "protocolMappers": [$/;"	a	line:54	object:clientScopes.0
+protocolMappers	resources/keycloak/mviewer-realm.json	/^      "protocolMappers": [$/;"	a	line:95	object:clientScopes.1
+protocolMappers	resources/keycloak/mviewer-realm.json	/^  "protocolMappers": [$/;"	a	line:485	object:clients.1
 proxy	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "proxy": "",$/;"	s	line:21	object:app_conf
+proxy	resources/mviewerstudio/config.json	/^        "proxy": "",$/;"	s	line:21	object:app_conf
+publicClient	resources/keycloak/mviewer-realm.json	/^      "publicClient": false,$/;"	b	line:403	object:clients.0
+publicClient	resources/keycloak/mviewer-realm.json	/^      "publicClient": false,$/;"	b	line:459	object:clients.1
 public_folder	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "public_folder": "public"$/;"	s	line:14	object:app_conf.mviewer_short_url
+public_folder	resources/mviewerstudio/config.json	/^            "public_folder": "public"$/;"	s	line:14	object:app_conf.mviewer_short_url
 publish_url	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "publish_url": "http:\/\/localhost:8088\/mviewer\/?config=public\/{{config}}.xml",$/;"	s	line:9	object:app_conf
+publish_url	resources/mviewerstudio/config.json	/^        "publish_url": "\/mviewer\/?config=apps\/public\/{{config}}.xml",$/;"	s	line:9	object:app_conf
 query	ansible/roles/postgres/library/galaxy_postgres.py	/^    def query(sql, target='postgres'):$/;"	f	line:115	function:main	file:
 query	ansible/roles/postgres/library/galaxy_postgres_remove.py	/^    def query(sql):$/;"	f	line:44	function:main	file:
 quote	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^    quote = lambda value: urllib.parse.quote(value, safe='')$/;"	f	line:63	function:migrate_admin	file:
 radix3	docs/package-lock.json	/^        "radix3": "^1.1.2",$/;"	s	line:3336	object:packages.node_modules/h3.dependencies
 read_configuration	ansible/module_utils/galaxy_database.py	/^def read_configuration(password, database, username):$/;"	f	line:6
 readdirp	docs/package-lock.json	/^        "readdirp": "^5.0.0"$/;"	s	line:2613	object:packages.node_modules/chokidar.dependencies
+realm	resources/keycloak/mviewer-realm.json	/^    "realm": [$/;"	a	line:25	object:roles
+realm	resources/keycloak/mviewer-realm.json	/^  "realm": "mviewer",$/;"	s	line:2
+realmRoles	resources/keycloak/mviewer-realm.json	/^      "realmRoles": [$/;"	a	line:635	object:users.0
+realmRoles	resources/keycloak/mviewer-realm.json	/^      "realmRoles": [$/;"	a	line:662	object:users.1
+realmRoles	resources/keycloak/mviewer-realm.json	/^      "realmRoles": [$/;"	a	line:689	object:users.2
 recma-build-jsx	docs/package-lock.json	/^        "recma-build-jsx": "^1.0.0",$/;"	s	line:1687	object:packages.node_modules/@mdx-js/mdx.dependencies
 recma-jsx	docs/package-lock.json	/^        "recma-jsx": "^1.0.0",$/;"	s	line:1688	object:packages.node_modules/@mdx-js/mdx.dependencies
 recma-parse	docs/package-lock.json	/^        "recma-parse": "^1.0.0",$/;"	s	line:5705	object:packages.node_modules/recma-jsx.dependencies
@@ -7856,6 +8493,8 @@ rect8733-0-9-9-0-9	catalogue/img/logo_mviewer.svg	/^       ry="1.6965749" \/>$/;
 rect8733-0-9-9-0-9	catalogue/img/logo_mviewer_small.svg	/^       ry="1.6965749" \/>$/;"	i	line:54
 rect8733-0-9-9-0-9	docs/public/favicon.svg	/^    <rect style="display:inline;fill:#ffffff;fill-opacity:0;stroke-width:0.157772;stroke-linecap/;"	i	line:2
 rect8733-0-9-9-0-9	docs/src/assets/mviewer-logo.svg	/^    <rect style="display:inline;fill:#ffffff;fill-opacity:0;stroke-width:0.157772;stroke-linecap/;"	i	line:2
+redirectUris	resources/keycloak/mviewer-realm.json	/^      "redirectUris": [$/;"	a	line:412	object:clients.0
+redirectUris	resources/keycloak/mviewer-realm.json	/^      "redirectUris": [$/;"	a	line:467	object:clients.1
 redirect_request	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^    def redirect_request(self, req, fp, code, msg, headers, newurl):$/;"	m	line:16	class:NoRedirect
 redirects	docs/astro.config.mjs	/^  redirects: {$/;"	p	line:7	variable:anonymousObject752077c20105
 refreshSession	header/header.js	/^async function refreshSession() {$/;"	f	line:42
@@ -7882,6 +8521,8 @@ renderFeaturedMaps	home/assets/home.js	/^function renderFeaturedMaps(featuredMap
 replace_var	docker/mviewerstudio/render_config.py	/^def replace_var(match: re.Match[str]) -> str:$/;"	f	line:11	typeref:typename:str
 request	ansible/roles/geoserver/library/galaxy_geoserver.py	/^    def request(path, method='GET', root=None, allow_missing=False):$/;"	f	line:52	function:main	file:
 request	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^    def request(self, credentials, path, method='GET', payload=None):$/;"	m	line:25	class:Client
+request	docker/geoserver/ConfigureOidc.java	/^    private static HttpResponse<byte[]> request(String path, String method, byte[] body) throws /;"	m	line:44	class:ConfigureOidc	file:
+required	docker/geoserver/ConfigureOidc.java	/^    private static String required(String name) {$/;"	m	line:33	class:ConfigureOidc	file:
 requires	docs/package-lock.json	/^  "requires": true,$/;"	b	line:5
 resolve-pkg-maps	docs/package-lock.json	/^        "resolve-pkg-maps": "^1.0.0"$/;"	s	line:3309	object:packages.node_modules/get-tsconfig.dependencies
 resolved	docs/package-lock.json	/^      "resolved": "https:\/\/registry.npmjs.org\/@astrojs\/compiler-binding-android-arm64\/-\/co/;"	s	line:42	object:packages.node_modules/@astrojs/compiler-binding-android-arm64
@@ -8355,6 +8996,7 @@ retext-smartypants	docs/package-lock.json	/^        "retext-smartypants": "^6.2.
 retext-stringify	docs/package-lock.json	/^        "retext-stringify": "^4.0.0",$/;"	s	line:5955	object:packages.node_modules/retext.dependencies
 role	catalogue/css/bootstrap.css	/^[role="button"] {$/;"	s	line:218
 roles	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^    def roles(self, credentials, path):$/;"	m	line:48	class:Client
+roles	resources/keycloak/mviewer-realm.json	/^  "roles": {$/;"	o	line:24
 rolldown	docs/package-lock.json	/^        "rolldown": "bin\/cli.mjs"$/;"	s	line:6018	object:packages.node_modules/rolldown.bin
 rolldown	docs/package-lock.json	/^        "rolldown": "~1.2.14",$/;"	s	line:6707	object:packages.node_modules/vite.dependencies
 root	docs/astro.config.mjs	/^        root: { label: 'Français', lang: 'fr' },$/;"	p	line:23	property:anonymousObject752077c20105.anonymousObject752077c20205.locales
@@ -8377,6 +9019,8 @@ search	catalogue/js/search.js	/^var search = (function () {$/;"	f	line:4
 searchKeys	catalogue/data.json	/^    "searchKeys": [$/;"	a	line:6	object:config
 searchText	catalogue/js/catalogue.js	/^function searchText(e) {$/;"	f	line:73
 searchable	catalogue/data.json	/^    "searchable": true,$/;"	b	line:4	object:config
+secret	resources/keycloak/mviewer-realm.json	/^      "secret": "${GEOSERVER_OIDC_CLIENT_SECRET}",$/;"	s	line:404	object:clients.0
+secret	resources/keycloak/mviewer-realm.json	/^      "secret": "mviewerstudio-local-secret",$/;"	s	line:460	object:clients.1
 section	catalogue/css/bootstrap.css	/^article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {$/;"	s	line:53
 select	catalogue/css/bootstrap.css	/^select {$/;"	s	line:215
 select	catalogue/css/bootstrap.css	/^select {$/;"	s	line:221
@@ -8388,9 +9032,13 @@ select:focus-visible	docs/src/styles/custom.css	/^a:focus-visible, button:focus-
 semver	docs/package-lock.json	/^        "semver": "^7.7.4",$/;"	s	line:2436	object:packages.node_modules/astro.dependencies
 semver	docs/package-lock.json	/^        "semver": "^7.8.5"$/;"	s	line:6094	object:packages.node_modules/sharp.dependencies
 semver	docs/package-lock.json	/^        "semver": "bin\/semver.js"$/;"	s	line:6079	object:packages.node_modules/semver.bin
+serialize	docker/geoserver/ConfigureOidc.java	/^    private static byte[] serialize(Document document) throws Exception {$/;"	m	line:71	class:ConfigureOidc	file:
+serviceAccountsEnabled	resources/keycloak/mviewer-realm.json	/^      "serviceAccountsEnabled": false,$/;"	b	line:407	object:clients.0
+serviceAccountsEnabled	resources/keycloak/mviewer-realm.json	/^      "serviceAccountsEnabled": false,$/;"	b	line:463	object:clients.1
 session-status	catalogue/index.html	/^    <p id="session-status" class="session-status" role="status"><\/p>$/;"	I	line:48
 session-status	home/index.html	/^      <p id="session-status" class="session-status" role="status"><\/p>$/;"	I	line:60
 sessionStatus	header/header.js	/^const sessionStatus = document.getElementById("session-status");$/;"	C	line:40
+set	docker/geoserver/ConfigureOidc.java	/^    private static void set(Element root, String name, String value) {$/;"	m	line:80	class:ConfigureOidc	file:
 shadow	docs/src/assets/galaxy-map-en.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	d	line:2
 shadow	docs/src/assets/galaxy-map-en.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	i	line:2
 shadow	docs/src/assets/galaxy-map.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	d	line:2
@@ -8447,12 +9095,22 @@ space-separated-tokens	docs/package-lock.json	/^        "space-separated-tokens"
 space-separated-tokens	docs/package-lock.json	/^        "space-separated-tokens": "^2.0.0",$/;"	s	line:3638	object:packages.node_modules/hast-util-to-parse5.dependencies
 span	catalogue/css/catalogFonct.css	/^.level-avancé span {$/;"	s	line:88
 src	docs/astro.config.mjs	/^      logo: { src: '.\/src\/assets\/mviewer-logo.svg', alt: 'Logo Mviewer' },$/;"	p	line:18	property:anonymousObject752077c20105.anonymousObject752077c20205.logo
+standardFlowEnabled	resources/keycloak/mviewer-realm.json	/^      "standardFlowEnabled": true,$/;"	b	line:405	object:clients.0
+standardFlowEnabled	resources/keycloak/mviewer-realm.json	/^      "standardFlowEnabled": true,$/;"	b	line:461	object:clients.1
 store_style_service	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "store_style_service": "api\/style",$/;"	s	line:7	object:app_conf
+store_style_service	resources/mviewerstudio/config.json	/^        "store_style_service": "api\/style",$/;"	s	line:7	object:app_conf
 stringify-entities	docs/package-lock.json	/^        "stringify-entities": "^4.0.0",$/;"	s	line:3593	object:packages.node_modules/hast-util-to-html.dependencies
 stringify-entities	docs/package-lock.json	/^        "stringify-entities": "^4.0.0",$/;"	s	line:4228	object:packages.node_modules/mdast-util-directive.dependencies
 stringify-entities	docs/package-lock.json	/^        "stringify-entities": "^4.0.0",$/;"	s	line:4427	object:packages.node_modules/mdast-util-mdx-jsx.dependencies
 strong	catalogue/css/bootstrap.css	/^strong {$/;"	s	line:118
 studio_title	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "studio_title": "Mviewer Studio — test Ansible",$/;"	s	line:3	object:app_conf
+studio_title	resources/mviewerstudio/config.json	/^        "studio_title": "Mviewer Studio",$/;"	s	line:3	object:app_conf
+style	resources/mviewerstudio/config.json	/^                "style": "normal",$/;"	s	line:102	object:app_conf.baselayers.ortho_ir
+style	resources/mviewerstudio/config.json	/^                "style": "normal",$/;"	s	line:117	object:app_conf.baselayers.ortho_ancienne
+style	resources/mviewerstudio/config.json	/^                "style": "normal",$/;"	s	line:132	object:app_conf.baselayers.osm_google
+style	resources/mviewerstudio/config.json	/^                "style": "normal",$/;"	s	line:147	object:app_conf.baselayers.osm_grey
+style	resources/mviewerstudio/config.json	/^                "style": "normal",$/;"	s	line:53	object:app_conf.baselayers.ortho_ign
+style	resources/mviewerstudio/config.json	/^                "style": "normal",$/;"	s	line:68	object:app_conf.baselayers.plan_ign
 style-to-js	docs/package-lock.json	/^        "style-to-js": "^1.0.0",$/;"	s	line:3569	object:packages.node_modules/hast-util-to-estree.dependencies
 style-to-js	docs/package-lock.json	/^        "style-to-js": "^1.0.0",$/;"	s	line:3619	object:packages.node_modules/hast-util-to-jsx-runtime.dependencies
 style-to-object	docs/package-lock.json	/^        "style-to-object": "1.0.14"$/;"	s	line:6239	object:packages.node_modules/style-to-js.dependencies
@@ -8462,6 +9120,7 @@ sub	catalogue/css/bootstrap.css	/^sub {$/;"	s	line:131
 sub	catalogue/css/bootstrap.css	/^sub,$/;"	s	line:124
 subtitle	header/config.js	/^    subtitle: "GALAXY",$/;"	p	line:5	property:window.HEADER_CONFIG.brand
 success	catalogue/js/catalogue.js	/^  success: function (result) {$/;"	m	line:14	variable:anonymousObjectff128ef50105
+successful	docker/geoserver/ConfigureOidc.java	/^    private static byte[] successful(HttpResponse<byte[]> response) {$/;"	m	line:55	class:ConfigureOidc	file:
 sugarss	docs/package-lock.json	/^        "sugarss": "^5.0.0",$/;"	s	line:6731	object:packages.node_modules/vite.peerDependencies
 sugarss	docs/package-lock.json	/^        "sugarss": {$/;"	o	line:6761	object:packages.node_modules/vite.peerDependenciesMeta
 summary	catalogue/css/bootstrap.css	/^summary {$/;"	s	line:290
@@ -8483,6 +9142,9 @@ table	catalogue/css/bootstrap.css	/^table {$/;"	s	line:176
 template	catalogue/css/bootstrap.css	/^template {$/;"	s	line:294
 template	catalogue/data.json	/^    "template": ".\/template\/catalogue.mst",$/;"	s	line:5	object:config
 template	catalogue/js/catalogue.js	/^var fuse, template, inputMin;$/;"	v	line:4
+temporary	resources/keycloak/mviewer-realm.json	/^          "temporary": false$/;"	b	line:643	object:users.0.credentials.0
+temporary	resources/keycloak/mviewer-realm.json	/^          "temporary": false$/;"	b	line:670	object:users.1.credentials.0
+temporary	resources/keycloak/mviewer-realm.json	/^          "temporary": false$/;"	b	line:697	object:users.2.credentials.0
 terser	docs/package-lock.json	/^        "terser": "^5.16.0",$/;"	s	line:6732	object:packages.node_modules/vite.peerDependencies
 terser	docs/package-lock.json	/^        "terser": {$/;"	o	line:6764	object:packages.node_modules/vite.peerDependenciesMeta
 textarea	catalogue/css/bootstrap.css	/^textarea {$/;"	s	line:204
@@ -8494,6 +9156,17 @@ th	catalogue/css/bootstrap.css	/^th {$/;"	s	line:186
 thead	catalogue/css/bootstrap.css	/^  thead {$/;"	s	line:7127
 threshold	catalogue/js/search.js	/^      threshold: file.config.searchFlexibility || 0.5,$/;"	p	line:29	variable:search._getOptions.options
 thumbgallery	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "thumbgallery": "img\/basemap\/osm.png",$/;"	s	line:38	object:app_conf.baselayers.osm
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/darkmatter.png",$/;"	s	line:74	object:app_conf.baselayers.darkmatter
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/esriworldwide.jpg",$/;"	s	line:84	object:app_conf.baselayers.esriworldimagery
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/ir.jpg",$/;"	s	line:93	object:app_conf.baselayers.ortho_ir
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/ortho-ancien.jpg",$/;"	s	line:108	object:app_conf.baselayers.ortho_ancienne
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/ortho.jpg",$/;"	s	line:44	object:app_conf.baselayers.ortho_ign
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/osm.png",$/;"	s	line:153	object:app_conf.baselayers.osm
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/osm.png",$/;"	s	line:162	object:app_conf.baselayers.osm_bzh
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/osm_google.png",$/;"	s	line:123	object:app_conf.baselayers.osm_google
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/osm_grey.png",$/;"	s	line:138	object:app_conf.baselayers.osm_grey
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/positron.png",$/;"	s	line:35	object:app_conf.baselayers.positron
+thumbgallery	resources/mviewerstudio/config.json	/^                "thumbgallery": "img\/basemap\/scan-express.jpg",$/;"	s	line:59	object:app_conf.baselayers.plan_ign
 tiny-inflate	docs/package-lock.json	/^        "tiny-inflate": "^1.0.3"$/;"	s	line:3283	object:packages.node_modules/fontkitten.dependencies
 tinyclip	docs/package-lock.json	/^        "tinyclip": "^0.1.12",$/;"	s	line:2440	object:packages.node_modules/astro.dependencies
 tinyexec	docs/package-lock.json	/^        "tinyexec": "^1.0.4",$/;"	s	line:2441	object:packages.node_modules/astro.dependencies
@@ -8504,6 +9177,20 @@ title	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^      
 title	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "title": "OSM",$/;"	s	line:39	object:app_conf.baselayers.osm
 title	home/assets/home.js	/^        title: map.title,$/;"	p	line:41	variable:loadFeaturedMaps.anonymousObject28f4a1530205
 title	home/assets/home.js	/^  title: "Carte du territoire",$/;"	p	line:7	variable:defaultMap
+title	resources/mviewerstudio/config.json	/^                    "title": "Catalogue DataGrandEst",$/;"	s	line:178	object:app_conf.data_providers.csw.1
+title	resources/mviewerstudio/config.json	/^                    "title": "Catalogue GéoBretagne",$/;"	s	line:173	object:app_conf.data_providers.csw.0
+title	resources/mviewerstudio/config.json	/^                "title": "CartoDb",$/;"	s	line:36	object:app_conf.baselayers.positron
+title	resources/mviewerstudio/config.json	/^                "title": "CartoDb",$/;"	s	line:75	object:app_conf.baselayers.darkmatter
+title	resources/mviewerstudio/config.json	/^                "title": "Esri",$/;"	s	line:85	object:app_conf.baselayers.esriworldimagery
+title	resources/mviewerstudio/config.json	/^                "title": "GéoBretagne - DataGrandEst",$/;"	s	line:139	object:app_conf.baselayers.osm_grey
+title	resources/mviewerstudio/config.json	/^                "title": "GéoBretagne",$/;"	s	line:124	object:app_conf.baselayers.osm_google
+title	resources/mviewerstudio/config.json	/^                "title": "IGN",$/;"	s	line:109	object:app_conf.baselayers.ortho_ancienne
+title	resources/mviewerstudio/config.json	/^                "title": "IGN",$/;"	s	line:45	object:app_conf.baselayers.ortho_ign
+title	resources/mviewerstudio/config.json	/^                "title": "IGN",$/;"	s	line:60	object:app_conf.baselayers.plan_ign
+title	resources/mviewerstudio/config.json	/^                "title": "IGN",$/;"	s	line:94	object:app_conf.baselayers.ortho_ir
+title	resources/mviewerstudio/config.json	/^                "title": "OSM BZH",$/;"	s	line:163	object:app_conf.baselayers.osm_bzh
+title	resources/mviewerstudio/config.json	/^                "title": "OSM",$/;"	s	line:154	object:app_conf.baselayers.osm
+title	resources/mviewerstudio/config.json	/^                "title": "Serveur WMS de la Région",$/;"	s	line:184	object:app_conf.data_providers.wms.0
 tr	catalogue/css/bootstrap.css	/^  tr,$/;"	s	line:7129
 translations	docs/astro.config.mjs	/^                  translations: { en },$/;"	p	line:77	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21005.anonymousObject752077c21105.anonymousObject752077c21305
 translations	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:61	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21005.anonymousObject752077c21105.anonymousObject752077c21205
@@ -8745,6 +9432,20 @@ type	docs/package-lock.json	/^        "type": "opencollective",$/;"	s	line:6666	
 type	docs/package-lock.json	/^        "type": "opencollective",$/;"	s	line:6680	object:packages.node_modules/vfile-location.funding
 type	docs/package-lock.json	/^        "type": "opencollective",$/;"	s	line:6694	object:packages.node_modules/vfile-message.funding
 type	docs/package.json	/^  "type": "module",$/;"	s	line:5
+type	resources/keycloak/mviewer-realm.json	/^          "type": "password",$/;"	s	line:641	object:users.0.credentials.0
+type	resources/keycloak/mviewer-realm.json	/^          "type": "password",$/;"	s	line:668	object:users.1.credentials.0
+type	resources/keycloak/mviewer-realm.json	/^          "type": "password",$/;"	s	line:695	object:users.2.credentials.0
+type	resources/mviewerstudio/config.json	/^                "type": "OSM",$/;"	s	line:156	object:app_conf.baselayers.osm
+type	resources/mviewerstudio/config.json	/^                "type": "OSM",$/;"	s	line:165	object:app_conf.baselayers.osm_bzh
+type	resources/mviewerstudio/config.json	/^                "type": "OSM",$/;"	s	line:38	object:app_conf.baselayers.positron
+type	resources/mviewerstudio/config.json	/^                "type": "OSM",$/;"	s	line:77	object:app_conf.baselayers.darkmatter
+type	resources/mviewerstudio/config.json	/^                "type": "OSM",$/;"	s	line:87	object:app_conf.baselayers.esriworldimagery
+type	resources/mviewerstudio/config.json	/^                "type": "WMTS",$/;"	s	line:111	object:app_conf.baselayers.ortho_ancienne
+type	resources/mviewerstudio/config.json	/^                "type": "WMTS",$/;"	s	line:126	object:app_conf.baselayers.osm_google
+type	resources/mviewerstudio/config.json	/^                "type": "WMTS",$/;"	s	line:141	object:app_conf.baselayers.osm_grey
+type	resources/mviewerstudio/config.json	/^                "type": "WMTS",$/;"	s	line:47	object:app_conf.baselayers.ortho_ign
+type	resources/mviewerstudio/config.json	/^                "type": "WMTS",$/;"	s	line:62	object:app_conf.baselayers.plan_ign
+type	resources/mviewerstudio/config.json	/^                "type": "WMTS",$/;"	s	line:96	object:app_conf.baselayers.ortho_ir
 typescript	docs/package-lock.json	/^        "typescript": "^5 || ^6 || ^7"$/;"	s	line:3758	object:packages.node_modules/i18next.peerDependencies
 typescript	docs/package-lock.json	/^        "typescript": {$/;"	o	line:3761	object:packages.node_modules/i18next.peerDependenciesMeta
 ufo	docs/package-lock.json	/^        "ufo": "^1.6.1"$/;"	s	line:5397	object:packages.node_modules/ofetch.dependencies
@@ -9088,17 +9789,94 @@ url	docs/package-lock.json	/^        "url": "https:\/\/opencollective.com\/unifi
 url	docs/package-lock.json	/^        "url": "https:\/\/opencollective.com\/unified"$/;"	s	line:6695	object:packages.node_modules/vfile-message.funding
 url	docs/package-lock.json	/^        "url": "https:\/\/paulmillr.com\/funding\/"$/;"	s	line:2619	object:packages.node_modules/chokidar.funding
 url	docs/package-lock.json	/^        "url": "https:\/\/paulmillr.com\/funding\/"$/;"	s	line:5679	object:packages.node_modules/readdirp.funding
+url	resources/mviewerstudio/config.json	/^                    "url": "https:\/\/datagrandest.fr\/geonetwork\/srv\/fre\/csw",$/;"	s	line:179	object:app_conf.data_providers.csw.1
+url	resources/mviewerstudio/config.json	/^                    "url": "https:\/\/geobretagne.fr\/geonetwork\/srv\/fre\/csw",$/;"	s	line:174	object:app_conf.data_providers.csw.0
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/data.geopf.fr\/wmts",$/;"	s	line:112	object:app_conf.baselayers.ortho_ancienne
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/data.geopf.fr\/wmts",$/;"	s	line:48	object:app_conf.baselayers.ortho_ign
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/data.geopf.fr\/wmts",$/;"	s	line:63	object:app_conf.baselayers.plan_ign
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/data.geopf.fr\/wmts",$/;"	s	line:97	object:app_conf.baselayers.ortho_ir
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/ows.region-bretagne.fr\/geoserver\/rb\/wms"$/;"	s	line:185	object:app_conf.data_providers.wms.0
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/server.arcgisonline.com\/ArcGIS\/rest\/services\/World_Imagery/;"	s	line:88	object:app_conf.baselayers.esriworldimagery
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/tile.geobretagne.fr\/osm\/service",$/;"	s	line:127	object:app_conf.baselayers.osm_google
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/tile.geobretagne.fr\/osm\/service",$/;"	s	line:142	object:app_conf.baselayers.osm_grey
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/tile.openstreetmap.bzh\/br\/{z}\/{x}\/{y}.png",$/;"	s	line:167	object:app_conf.baselayers.osm_bzh
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/{a-c}.basemaps.cartocdn.com\/dark_all\/{z}\/{x}\/{y}.png",$/;"	s	line:78	object:app_conf.baselayers.darkmatter
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/{a-c}.basemaps.cartocdn.com\/light_all\/{z}\/{x}\/{y}.png",$/;"	s	line:39	object:app_conf.baselayers.positron
+url	resources/mviewerstudio/config.json	/^                "url": "https:\/\/{a-c}.tile.openstreetmap.org\/{z}\/{x}\/{y}.png",$/;"	s	line:157	object:app_conf.baselayers.osm
+url	resources/mviewerstudio/config.json	/^            "url": "https:\/\/geobretagne.fr\/minicatalog\/csv"$/;"	s	line:18	object:app_conf.external_themes
 url-extras	docs/package-lock.json	/^        "url-extras": "^0.1.0"$/;"	s	line:2483	object:packages.node_modules/astro-expressive-code.dependencies
 useExtendedSearch	catalogue/js/search.js	/^      useExtendedSearch: false,$/;"	p	line:26	variable:search._getOptions.options
 used	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "used": false,$/;"	b	line:12	object:app_conf.mviewer_short_url
 used	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "used": false,$/;"	b	line:17	object:app_conf.external_themes
+used	resources/mviewerstudio/config.json	/^            "used": false,$/;"	b	line:12	object:app_conf.mviewer_short_url
+used	resources/mviewerstudio/config.json	/^            "used": true,$/;"	b	line:17	object:app_conf.external_themes
 user-name	catalogue/index.html	/^        <span id="user-name" class="user-name" hidden><\/span>$/;"	I	line:44
 user-name	home/index.html	/^        <span id="user-name" class="user-name" hidden><\/span>$/;"	I	line:32
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "birthdate",$/;"	s	line:249	object:clientScopes.1.protocolMappers.10.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "email",$/;"	s	line:61	object:clientScopes.0.protocolMappers.0.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "emailVerified",$/;"	s	line:76	object:clientScopes.0.protocolMappers.1.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "firstName",$/;"	s	line:129	object:clientScopes.1.protocolMappers.2.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "gender",$/;"	s	line:234	object:clientScopes.1.protocolMappers.9.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "lastName",$/;"	s	line:114	object:clientScopes.1.protocolMappers.1.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "locale",$/;"	s	line:279	object:clientScopes.1.protocolMappers.12.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "middleName",$/;"	s	line:144	object:clientScopes.1.protocolMappers.3.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "nickname",$/;"	s	line:159	object:clientScopes.1.protocolMappers.4.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "picture",$/;"	s	line:204	object:clientScopes.1.protocolMappers.7.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "profile",$/;"	s	line:189	object:clientScopes.1.protocolMappers.6.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "updatedAt",$/;"	s	line:294	object:clientScopes.1.protocolMappers.13.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "username",$/;"	s	line:174	object:clientScopes.1.protocolMappers.5.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "website",$/;"	s	line:219	object:clientScopes.1.protocolMappers.8.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^            "user.attribute": "zoneinfo",$/;"	s	line:264	object:clientScopes.1.protocolMappers.11.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^        "user.attribute": "email",$/;"	s	line:591	object:clients.1.protocolMappers.7.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^        "user.attribute": "emailVerified",$/;"	s	line:606	object:clients.1.protocolMappers.8.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^        "user.attribute": "firstName",$/;"	s	line:549	object:clients.1.protocolMappers.4.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^        "user.attribute": "lastName",$/;"	s	line:564	object:clients.1.protocolMappers.5.config
+user.attribute	resources/keycloak/mviewer-realm.json	/^        "user.attribute": "username",$/;"	s	line:534	object:clients.1.protocolMappers.3.config
 userName	header/header.js	/^const userName = document.getElementById("user-name");$/;"	C	line:39
 user_info	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "user_info": "api\/user",$/;"	s	line:20	object:app_conf
+user_info	resources/mviewerstudio/config.json	/^        "user_info": "api\/user",$/;"	s	line:20	object:app_conf
 user_info_visible	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "user_info_visible": false,$/;"	b	line:22	object:app_conf
+user_info_visible	resources/mviewerstudio/config.json	/^        "user_info_visible": true,$/;"	b	line:22	object:app_conf
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:102	object:clientScopes.1.protocolMappers.0.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:117	object:clientScopes.1.protocolMappers.1.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:132	object:clientScopes.1.protocolMappers.2.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:147	object:clientScopes.1.protocolMappers.3.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:162	object:clientScopes.1.protocolMappers.4.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:177	object:clientScopes.1.protocolMappers.5.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:192	object:clientScopes.1.protocolMappers.6.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:207	object:clientScopes.1.protocolMappers.7.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:222	object:clientScopes.1.protocolMappers.8.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:237	object:clientScopes.1.protocolMappers.9.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:252	object:clientScopes.1.protocolMappers.10.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:267	object:clientScopes.1.protocolMappers.11.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:282	object:clientScopes.1.protocolMappers.12.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:297	object:clientScopes.1.protocolMappers.13.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:378	object:clientScopes.3.protocolMappers.0.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:437	object:clients.0.protocolMappers.0.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:64	object:clientScopes.0.protocolMappers.0.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^            "userinfo.token.claim": "true",$/;"	s	line:79	object:clientScopes.0.protocolMappers.1.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:493	object:clients.1.protocolMappers.0.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:524	object:clients.1.protocolMappers.2.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:539	object:clients.1.protocolMappers.3.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:554	object:clients.1.protocolMappers.4.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:569	object:clients.1.protocolMappers.5.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:581	object:clients.1.protocolMappers.6.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:596	object:clients.1.protocolMappers.7.config
+userinfo.token.claim	resources/keycloak/mviewer-realm.json	/^        "userinfo.token.claim": "true",$/;"	s	line:611	object:clients.1.protocolMappers.8.config
+usermodel.clientRoleMapping.clientId	resources/keycloak/mviewer-realm.json	/^            "usermodel.clientRoleMapping.clientId": "",$/;"	s	line:338	object:clientScopes.2.protocolMappers.1.config
+usermodel.clientRoleMapping.rolePrefix	resources/keycloak/mviewer-realm.json	/^            "usermodel.clientRoleMapping.rolePrefix": "",$/;"	s	line:339	object:clientScopes.2.protocolMappers.1.config
+usermodel.realmRoleMapping.rolePrefix	resources/keycloak/mviewer-realm.json	/^            "usermodel.realmRoleMapping.rolePrefix": ""$/;"	s	line:438	object:clients.0.protocolMappers.0.config
+usermodel.realmRoleMapping.rolePrefix	resources/keycloak/mviewer-realm.json	/^            "usermodel.realmRoleMapping.rolePrefix": "",$/;"	s	line:323	object:clientScopes.2.protocolMappers.0.config
+username	resources/keycloak/mviewer-realm.json	/^          "username": "test",$/;"	s	line:18	object:organizations.0.members.0
+username	resources/keycloak/mviewer-realm.json	/^      "username": "admin",$/;"	s	line:621	object:users.0
+username	resources/keycloak/mviewer-realm.json	/^      "username": "john.doe",$/;"	s	line:648	object:users.1
+username	resources/keycloak/mviewer-realm.json	/^      "username": "test",$/;"	s	line:675	object:users.2
 users	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^    def users(self, credentials, path):$/;"	m	line:35	class:Client
+users	resources/keycloak/mviewer-realm.json	/^  "users": [$/;"	a	line:619
 util-deprecate	docs/package-lock.json	/^        "util-deprecate": "^1.0.2"$/;"	s	line:5629	object:packages.node_modules/postcss-selector-parser.dependencies
+value	resources/keycloak/mviewer-realm.json	/^          "value": "admin",$/;"	s	line:642	object:users.0.credentials.0
+value	resources/keycloak/mviewer-realm.json	/^          "value": "john",$/;"	s	line:669	object:users.1.credentials.0
+value	resources/keycloak/mviewer-realm.json	/^          "value": "test",$/;"	s	line:696	object:users.2.credentials.0
 verify_bundle	ansible/roles/geoserver_extensions/library/galaxy_geoserver_bundle.py	/^def verify_bundle(archive, version, extensions):$/;"	f	line:24
 version	docs/package-lock.json	/^      "version": "0.1.0",$/;"	s	line:3251	object:packages.node_modules/find-proc
 version	docs/package-lock.json	/^      "version": "0.1.0",$/;"	s	line:5645	object:packages.node_modules/process-ancestry
@@ -9598,10 +10376,14 @@ vitefu	docs/package-lock.json	/^        "vitefu": "^1.1.2",$/;"	s	line:2447	obje
 web-namespaces	docs/package-lock.json	/^        "web-namespaces": "^2.0.0"$/;"	s	line:3405	object:packages.node_modules/hast-util-from-parse5.dependencies
 web-namespaces	docs/package-lock.json	/^        "web-namespaces": "^2.0.0",$/;"	s	line:3515	object:packages.node_modules/hast-util-raw.dependencies
 web-namespaces	docs/package-lock.json	/^        "web-namespaces": "^2.0.0",$/;"	s	line:3639	object:packages.node_modules/hast-util-to-parse5.dependencies
+webOrigins	resources/keycloak/mviewer-realm.json	/^      "webOrigins": [$/;"	a	line:416	object:clients.0
+webOrigins	resources/keycloak/mviewer-realm.json	/^      "webOrigins": [$/;"	a	line:473	object:clients.1
 window.HEADER_CONFIG	header/config.js	/^window.HEADER_CONFIG = {$/;"	p	line:2
 window.HOME_CONFIG	home/config.js	/^window.HOME_CONFIG = {$/;"	p	line:2
 wms	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "wms": [$/;"	a	line:48	object:app_conf.data_providers
+wms	resources/mviewerstudio/config.json	/^            "wms": [{$/;"	a	line:183	object:app_conf.data_providers
 workspaces	docs/package-lock.json	/^      "workspaces": [$/;"	a	line:6780	object:packages.node_modules/vitefu
+xml	docker/geoserver/ConfigureOidc.java	/^    private static Document xml(byte[] bytes) throws Exception {$/;"	m	line:63	class:ConfigureOidc	file:
 xxhash-wasm	docs/package-lock.json	/^        "xxhash-wasm": "^1.1.0",$/;"	s	line:2448	object:packages.node_modules/astro.dependencies
 yaml	docs/package-lock.json	/^        "yaml": "^2.4.2"$/;"	s	line:6734	object:packages.node_modules/vite.peerDependencies
 yaml	docs/package-lock.json	/^        "yaml": "^2.9.1"$/;"	s	line:283	object:packages.node_modules/@astrojs/markdown-satteri/node_modules/@astrojs/internal-helpers.dependencies
@@ -9613,6 +10395,7 @@ yocto-queue	docs/package-lock.json	/^        "yocto-queue": "^1.2.1"$/;"	s	line:
 zod	docs/package-lock.json	/^        "zod": "^4.3.6"$/;"	s	line:2450	object:packages.node_modules/astro.dependencies
 zod	docs/package-lock.json	/^        "zod": "^4.3.6"$/;"	s	line:357	object:packages.node_modules/@astrojs/sitemap.dependencies
 zoom	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^            "zoom": 7$/;"	n	line:33	object:app_conf.map
+zoom	resources/mviewerstudio/config.json	/^            "zoom": 7$/;"	n	line:30	object:app_conf.map
 zwitch	docs/package-lock.json	/^        "zwitch": "^2.0.0"$/;"	s	line:3516	object:packages.node_modules/hast-util-raw.dependencies
 zwitch	docs/package-lock.json	/^        "zwitch": "^2.0.0"$/;"	s	line:3543	object:packages.node_modules/hast-util-select.dependencies
 zwitch	docs/package-lock.json	/^        "zwitch": "^2.0.0"$/;"	s	line:3571	object:packages.node_modules/hast-util-to-estree.dependencies

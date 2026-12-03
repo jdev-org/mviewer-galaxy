@@ -87,9 +87,9 @@ catalogue/lib/jquery-3.4.1/jquery.min.js
 catalogue/lib/mustache-2.3.0/mustache.min.js
 catalogue/lib/popper-1.16.0/popper.min.js
 catalogue/template/catalogue.mst
-docker/.env.docker : Sélection des profils Compose, ports, volumes et paramètres GeoServer et PostgreSQL.
-docker/README.md : Profils Docker et tâche dédiée au remplacement de l’administrateur GeoServer.
-docker/docker-compose.yml : Services et profils Docker avec fichiers .envs-* à la racine de docker/.
+docker/.env.docker : Profils Docker, chemins partagés, paramètres PostgreSQL et URL publique GeoServer pour OIDC.
+docker/README.md : Démarrage par profils et préparation des secrets GeoServer OIDC partagés avec Keycloak.
+docker/docker-compose.yml : Profils Docker et tâches de préparation des extensions et de configuration OIDC GeoServer.
 docker/.envs-keycloak : Configuration du Keycloak local à la racine Docker.
 docker/.envs-mviewerstudio : Configuration Authlib, chemins et session Studio à la racine Docker.
 docker/.envs-proxy : Paramètres nginx et préfixe Studio à la racine Docker.
@@ -97,7 +97,7 @@ docker/mviewerstudio/render_config.py
 docker/mviewerstudio/templates/config.json.template
 docker/nginx/templates/authlib-keycloak-optional.conf.template : Proxy vers les services optionnels résolus à la demande et accueil sur Mviewer.
 docs/.gitignore
-docs/README.md : Organisation et maintenance du site documentaire bilingue.
+docs/README.md : Organisation de la documentation et modèles des configurations Docker et OIDC.
 docs/astro.config.mjs : Configuration Astro et navigation du site documentaire.
 docs/examples/ansible-docker/Dockerfile
 docs/examples/ansible-docker/mviewerstudio/src/static/config.json
@@ -117,8 +117,8 @@ docs/src/content/docs/en/guides/ansible/environnement.md
 docs/src/content/docs/en/guides/authentification/geonode/index.md
 docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md
 docs/src/content/docs/en/guides/authentification/keycloak/distant.md : Configuration Authlib de Studio optionnel avec Keycloak existant. Version anglaise.
-docs/src/content/docs/en/guides/authentification/keycloak/local.md : Configuration Authlib de Studio optionnel avec Keycloak local. Version anglaise.
-docs/src/content/docs/en/guides/demarrage.md : Traduction anglaise des combinaisons de profils Docker.
+docs/src/content/docs/en/guides/authentification/keycloak/local.md : Traduction anglaise des clients Studio et GeoServer du realm local.
+docs/src/content/docs/en/guides/demarrage.md : Traduction anglaise du démarrage par profils et de la configuration OIDC.
 docs/src/content/docs/en/guides/depannage.md
 docs/src/content/docs/en/guides/environnement.md
 docs/src/content/docs/en/guides/exploitation.md
@@ -132,8 +132,8 @@ docs/src/content/docs/guides/ansible/environnement.md
 docs/src/content/docs/guides/authentification/geonode/index.md
 docs/src/content/docs/guides/authentification/georchestra-gateway/index.md
 docs/src/content/docs/guides/authentification/keycloak/distant.md : Configuration Authlib de Studio optionnel avec Keycloak existant.
-docs/src/content/docs/guides/authentification/keycloak/local.md : Configuration Authlib de Studio optionnel avec Keycloak local.
-docs/src/content/docs/guides/demarrage.md : Combinaisons de profils Docker, services existants et Studio optionnel.
+docs/src/content/docs/guides/authentification/keycloak/local.md : Configuration des clients Studio et GeoServer sur le Keycloak local.
+docs/src/content/docs/guides/demarrage.md : Profils Docker et préparation des accès PostgreSQL et du client OIDC GeoServer.
 docs/src/content/docs/guides/depannage.md
 docs/src/content/docs/guides/environnement.md
 docs/src/content/docs/guides/exploitation.md
@@ -156,7 +156,7 @@ home/config.js
 home/index.html
 mviewer
 mviewerstudio
-resources/keycloak/mviewer-realm.json
+resources/keycloak/mviewer-realm.json : Realm local avec clients Studio et GeoServer, callbacks OIDC, rôles et comptes de développement.
 resources/mviewer/apps/default.xml
 resources/mviewer/apps/store/register.json
 resources/mviewer/store/register.json
@@ -165,14 +165,17 @@ schemas/archi_oauth2-proxy_schema_login.md
 schemas/archi_oauth2-proxy_schema_logout.md
 ansible/playbooks/configure_geoserver.yml : Configuration REST du catalogue et des administrateurs GeoServer Docker ou distant.
 ansible/roles/geoserver/tasks/catalog.yml : Configuration des administrateurs et du catalogue PostGIS avec les tâches partagées.
-docker/.gitignore : Exclusions des JAR et secrets locaux PostgreSQL et GeoServer.
+docker/.gitignore : Exclusions des JAR et secrets locaux PostgreSQL, GeoServer et client OIDC.
 docker/.envs-postgres.example : Modèle des mots de passe PostgreSQL, à copier vers docker/.envs-postgres.
 docker/geoserver/site.example.yml : Paramètres du catalogue REST pour GeoServer Docker et base locale ou existante.
 docker/postgres/20-galaxy.sh : Initialisation du compte applicatif sans superutilisateur et de sa base PostGIS.
-docs/src/content/docs/en/guides/geoserver-docker.md : Traduction anglaise du guide GeoServer, administrateur, extensions et PostGIS.
-docs/src/content/docs/guides/geoserver-docker.md : GeoServer Docker, remplacement de l’administrateur, extensions montées et base PostGIS.
+docs/src/content/docs/en/guides/geoserver-docker.md : Traduction anglaise de GeoServer Docker, sec-oidc et Keycloak.
+docs/src/content/docs/guides/geoserver-docker.md : GeoServer Docker, sec-oidc automatique, Keycloak, administration locale et base PostGIS.
 docker/geoserver/extensions/.gitkeep : Dossier par défaut des JAR montés dans l’image officielle GeoServer.
 ansible/playbooks/geoserver_admin.yml : Remplacement du compte GeoServer initial avec les accès de docker/.envs-geoserver, sans modifier PostGIS.
 ansible/roles/geoserver/tasks/admin.yml : Création et validation du nouvel administrateur GeoServer avant suppression du compte initial.
 docker/.envs-geoserver.example : Modèle des accès REST, du nouvel administrateur et du compte GeoServer à supprimer.
 AGENTS.md : Consignes de développement, de documentation et de maintenance des index du dépôt.
+docker/.envs-geoserver-oidc.example : Modèle des URL publiques et internes Keycloak, du client GeoServer et de son secret partagé.
+docker/geoserver/ConfigureOidc.java : Configuration REST OIDC avec gestion du filtre absent et des identifiants attribués par GeoServer.
+docker/geoserver/prepare-oidc.sh : Préparation des JAR sec-oidc correspondant à l’image officielle dans le montage des extensions.

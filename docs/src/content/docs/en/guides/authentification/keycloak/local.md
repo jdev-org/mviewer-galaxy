@@ -40,3 +40,10 @@ With these profiles, Studio and the proxy wait for the realm's OIDC discovery en
 
 In `docker/.envs-keycloak`, configure the administrator account using `KC_BOOTSTRAP_ADMIN_USERNAME` and `KC_BOOTSTRAP_ADMIN_PASSWORD`.
 The server runs in development mode; its data is stored inside the container. Recreating it imports the realm again and resets any changes made in the console.
+
+## GeoServer client
+
+The imported realm also includes the `geoserver` client. Set the shared secret in
+`docker/.envs-geoserver-oidc` before starting Keycloak. With the `geoserver`
+profile, its extension and OIDC filter are configured automatically; see the
+[GeoServer guide](/mviewer-galaxy/en/guides/geoserver-docker/#default-keycloak-and-oidc-configuration).

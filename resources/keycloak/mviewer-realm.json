@@ -395,6 +395,63 @@
 
   "clients": [
     {
+      "clientId": "geoserver",
+      "name": "GeoServer",
+      "fullScopeAllowed": true,
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${GEOSERVER_OIDC_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost/geoserver/web/##http://localhost:*/geoserver/web/"
+      },
+      "redirectUris": [
+        "http://localhost/geoserver/web/login/oauth2/code/keycloak__oidc",
+        "http://localhost:*/geoserver/web/login/oauth2/code/keycloak__oidc"
+      ],
+      "webOrigins": [
+        "http://localhost",
+        "http://localhost:*"
+      ],
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "geoserver roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "usermodel.realmRoleMapping.rolePrefix": ""
+          }
+        },
+        {
+          "name": "geoserver audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "geoserver",
+            "id.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
       "clientId": "mviewerstudio",
       "name": "mviewerstudio",
       "enabled": true,

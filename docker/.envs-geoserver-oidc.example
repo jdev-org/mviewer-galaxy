@@ -1,0 +1,7 @@
+# Copier vers .envs-geoserver-oidc et renseigner le secret du client Keycloak.
+GEOSERVER_OIDC_ENABLED=true
+GEOSERVER_OIDC_ISSUER=http://localhost/keycloak/realms/mviewer
+GEOSERVER_OIDC_BACKEND_ISSUER=http://keycloak:8080/keycloak/realms/mviewer
+GEOSERVER_OIDC_CLIENT_ID=geoserver
+GEOSERVER_OIDC_CLIENT_SECRET=
+GEOSERVER_OIDC_FILTER_NAME=keycloak

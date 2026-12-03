@@ -47,3 +47,10 @@ Dans `docker/.envs-keycloak`, le compte administrateur se configure avec `KC_BOO
 Le serveur fonctionne en mode développement ; ses données résident dans le
 conteneur. Sa recréation réimporte le realm et réinitialise les modifications
 faites dans la console.
+
+## Client GeoServer
+
+Le realm importé contient aussi le client `geoserver`. Renseigner le secret partagé
+dans `docker/.envs-geoserver-oidc` avant de démarrer Keycloak. Avec le profil
+`geoserver`, son extension et son filtre OIDC sont configurés automatiquement ;
+voir le [guide GeoServer](/mviewer-galaxy/guides/geoserver-docker/#keycloak-et-oidc-par-défaut).
