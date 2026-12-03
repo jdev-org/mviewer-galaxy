@@ -189,3 +189,4 @@ docs/src/content/docs/en/reference/indexation.md : Version anglaise : guide de g
 docs/src/content/docs/reference/indexation.md : Guide de génération, consultation et actualisation de l’index Universal Ctags.
 docs/src/content/docs/reference/oidc.md : Notions OIDC, parcours de connexion et correspondance des paramètres Studio Docker et Ansible.
 docs/src/content/docs/en/reference/oidc.md : Version anglaise : notions OIDC et paramètres Studio Docker et Ansible.
+docs/src/components/DocumentationFooter.astro : Pied de page commun avec mention de rédaction assistée par IA en français et en anglais.

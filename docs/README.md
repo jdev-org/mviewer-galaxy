@@ -52,6 +52,12 @@ Le workflow `.github/workflows/docs.yml` publie le site sur
 la documentation, ou après un déclenchement manuel. Dans les paramètres du dépôt,
 sélectionner **Pages → Source → GitHub Actions**.
 
+Le pied de page commun affiche une mention sur l’aide apportée par l’intelligence
+artificielle à la rédaction, suivie de la relecture et de la validation par
+l’auteur. Le composant `src/components/DocumentationFooter.astro` porte les textes
+français et anglais ; il apparaît sur toutes les pages, y compris l’accueil,
+et conserve le pied de page Starlight.
+
 ## Modifier les pages
 
 - `src/content/docs/index.mdx` : accueil.

@@ -3852,7 +3852,7 @@ Catalogue des cartes	catalogue/index.html	/^            <h1>Catalogue des cartes
 Catalogue des démonstrations Mviewer	catalogue/README.md	/^# Catalogue des démonstrations Mviewer$/;"	c	line:1
 Certificats TLS du reverse proxy externe	docs/src/content/docs/guides/commun/https.md	/^## Certificats TLS du reverse proxy externe$/;"	s	line:99
 Changer de version GeoServer	ansible/README.md	/^### Changer de version GeoServer$/;"	S	line:990	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
-Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:118	chapter:Documentation Mviewer Galaxy
+Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:124	chapter:Documentation Mviewer Galaxy
 Check and deploy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Check and deploy$/;"	s	line:483
 Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:312
 Check applications	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Check applications$/;"	s	line:194
@@ -4013,6 +4013,7 @@ Exécuter uniquement PostgreSQL ou GeoServer	ansible/README.md	/^## Exécuter un
 Faire écouter PostgreSQL sur les interfaces configurées	ansible/roles/postgres/tasks/access.yml	/^- name: Faire écouter PostgreSQL sur les interfaces configurées$/;"	p	line:18
 Fichier Vault ou secrets manquants	docs/src/content/docs/guides/ansible/depannage.md	/^## Fichier Vault ou secrets manquants$/;"	s	line:45
 Find Studio settings	docs/src/content/docs/en/reference/oidc.md	/^## Find Studio settings$/;"	s	line:42
+Footer	docs/astro.config.mjs	/^        Footer: '.\/src\/components\/DocumentationFooter.astro',$/;"	p	line:30	property:anonymousObject752077c20105.anonymousObject752077c20205.components
 GIS database and network access	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GIS database and network access$/;"	s	line:106
 Generate test settings	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Generate test settings$/;"	s	line:82
 Generate the index	docs/src/content/docs/en/reference/indexation.md	/^## Generate the index$/;"	s	line:28
@@ -4095,7 +4096,7 @@ Missing Vault or secrets	docs/src/content/docs/en/guides/ansible/depannage.md	/^
 Modifier la liste des extensions	ansible/README.md	/^### Modifier la liste des extensions$/;"	S	line:852	section:Installer Mviewer Galaxy avec Ansible""Ajouter ou mettre à jour les extensions GeoServer
 Modifier la liste des extensions	docs/src/content/docs/guides/ansible/environnement.md	/^### Modifier la liste des extensions$/;"	S	line:400	section:Ajouter ou mettre à jour les extensions GeoServer
 Modifier les identifiants PostgreSQL	ansible/README.md	/^### Modifier les identifiants PostgreSQL$/;"	S	line:974	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
-Modifier les pages	docs/README.md	/^## Modifier les pages$/;"	s	line:55	chapter:Documentation Mviewer Galaxy
+Modifier les pages	docs/README.md	/^## Modifier les pages$/;"	s	line:61	chapter:Documentation Mviewer Galaxy
 Mviewer Galaxy — Votre territoire, de nouvelles perspectives	home/index.html	/^    <title>Mviewer Galaxy — Votre territoire, de nouvelles perspectives<\/title>$/;"	j	line:8
 Mviewer | Catalogue des cartes	catalogue/index.html	/^    <title>Mviewer | Catalogue des cartes<\/title>$/;"	j	line:6
 Network access	docs/src/content/docs/en/guides/geoserver-docker.md	/^### Network access$/;"	S	line:79	section:Use the Compose PostgreSQL/PostGIS service
@@ -4212,7 +4213,7 @@ Sélectionner le cluster du port configuré	ansible/roles/postgres/tasks/detect_
 TLS certificates for the external reverse proxy	docs/src/content/docs/en/guides/commun/https.md	/^## TLS certificates for the external reverse proxy$/;"	s	line:62
 The `.index` directory	docs/src/content/docs/en/reference/indexation.md	/^## The `.index` directory$/;"	s	line:8
 The configured port does not change	docs/src/content/docs/en/guides/depannage.md	/^## The configured port does not change$/;"	s	line:50
-Traductions	docs/README.md	/^## Traductions$/;"	s	line:99	chapter:Documentation Mviewer Galaxy
+Traductions	docs/README.md	/^## Traductions$/;"	s	line:105	chapter:Documentation Mviewer Galaxy
 Troubleshoot the target	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Troubleshoot the target$/;"	s	line:222
 Télécharger et vérifier les archives des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Télécharger et vérifier les archives des extensions$/;"	p	line:31
 Télécharger la distribution officielle sur le poste de contrôle	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Télécharger la distribution officielle sur le poste de contrôle$/;"	p	line:21
@@ -4432,31 +4433,31 @@ anonymousObject28f4a1530405	home/assets/home.js	/^  track.addEventListener("scro
 anonymousObject28f4a1530505	home/assets/home.js	/^    track.scrollTo({ left: stops[Math.min(activeIndex, stops.length - 1)], behavior: "instant" }/;"	v	line:137
 anonymousObject752077c20105	docs/astro.config.mjs	/^export default defineConfig({$/;"	v	line:4
 anonymousObject752077c20205	docs/astro.config.mjs	/^    starlight({$/;"	v	line:18	variable:anonymousObject752077c20105
-anonymousObject752077c20305	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	v	line:30	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c20405	docs/astro.config.mjs	/^        {$/;"	v	line:31	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c20505	docs/astro.config.mjs	/^            { slug: 'guides\/demarrage' },$/;"	v	line:35	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-anonymousObject752077c20605	docs/astro.config.mjs	/^            { slug: 'guides\/environnement' },$/;"	v	line:36	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-anonymousObject752077c20705	docs/astro.config.mjs	/^            { slug: 'guides\/geoserver-docker' },$/;"	v	line:37	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-anonymousObject752077c20805	docs/astro.config.mjs	/^            {$/;"	v	line:38	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-anonymousObject752077c20905	docs/astro.config.mjs	/^                {$/;"	v	line:42	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
-anonymousObject752077c20a05	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	v	line:44	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905
-anonymousObject752077c20b05	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/geonode' },$/;"	v	line:46	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
-anonymousObject752077c20c05	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/georchestra-gateway' },$/;"	v	line:47	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
-anonymousObject752077c20d05	docs/astro.config.mjs	/^            { slug: 'guides\/exploitation' },$/;"	v	line:50	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-anonymousObject752077c20e05	docs/astro.config.mjs	/^            { slug: 'guides\/depannage' },$/;"	v	line:51	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-anonymousObject752077c20f05	docs/astro.config.mjs	/^        {$/;"	v	line:54	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c21005	docs/astro.config.mjs	/^            {$/;"	v	line:58	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-anonymousObject752077c21105	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	v	line:62	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
-anonymousObject752077c21205	docs/astro.config.mjs	/^                ].map(([section, label, en]) => ({$/;"	v	line:75	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
-anonymousObject752077c21305	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/environnement' },$/;"	v	line:82	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-anonymousObject752077c21405	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/depannage' },$/;"	v	line:83	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-anonymousObject752077c21505	docs/astro.config.mjs	/^            {$/;"	v	line:84	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-anonymousObject752077c21605	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	v	line:87	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
-anonymousObject752077c21705	docs/astro.config.mjs	/^        {$/;"	v	line:91	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c21805	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	v	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-anonymousObject752077c21905	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	v	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-anonymousObject752077c21a05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205
-anonymousObject752077c21b05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+anonymousObject752077c20305	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	v	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205
+anonymousObject752077c20405	docs/astro.config.mjs	/^        {$/;"	v	line:34	variable:anonymousObject752077c20105.anonymousObject752077c20205
+anonymousObject752077c20505	docs/astro.config.mjs	/^            { slug: 'guides\/demarrage' },$/;"	v	line:38	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+anonymousObject752077c20605	docs/astro.config.mjs	/^            { slug: 'guides\/environnement' },$/;"	v	line:39	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+anonymousObject752077c20705	docs/astro.config.mjs	/^            { slug: 'guides\/geoserver-docker' },$/;"	v	line:40	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+anonymousObject752077c20805	docs/astro.config.mjs	/^            {$/;"	v	line:41	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+anonymousObject752077c20905	docs/astro.config.mjs	/^                {$/;"	v	line:45	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
+anonymousObject752077c20a05	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	v	line:47	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905
+anonymousObject752077c20b05	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/geonode' },$/;"	v	line:49	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
+anonymousObject752077c20c05	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/georchestra-gateway' },$/;"	v	line:50	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
+anonymousObject752077c20d05	docs/astro.config.mjs	/^            { slug: 'guides\/exploitation' },$/;"	v	line:53	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+anonymousObject752077c20e05	docs/astro.config.mjs	/^            { slug: 'guides\/depannage' },$/;"	v	line:54	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+anonymousObject752077c20f05	docs/astro.config.mjs	/^        {$/;"	v	line:57	variable:anonymousObject752077c20105.anonymousObject752077c20205
+anonymousObject752077c21005	docs/astro.config.mjs	/^            {$/;"	v	line:61	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+anonymousObject752077c21105	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	v	line:65	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
+anonymousObject752077c21205	docs/astro.config.mjs	/^                ].map(([section, label, en]) => ({$/;"	v	line:78	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
+anonymousObject752077c21305	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/environnement' },$/;"	v	line:85	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+anonymousObject752077c21405	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/depannage' },$/;"	v	line:86	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+anonymousObject752077c21505	docs/astro.config.mjs	/^            {$/;"	v	line:87	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+anonymousObject752077c21605	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	v	line:90	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
+anonymousObject752077c21705	docs/astro.config.mjs	/^        {$/;"	v	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205
+anonymousObject752077c21805	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	v	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+anonymousObject752077c21905	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	v	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+anonymousObject752077c21a05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205
+anonymousObject752077c21b05	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	v	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
 anonymousObject8a0894fe0105	header/config.js	/^    { label: "Explorer", href: "\/catalogue\/" },$/;"	v	line:12	property:window.HEADER_CONFIG
 anonymousObject8a0894fe0205	header/config.js	/^    { label: "Mviewer", href: "\/mviewer\/" },$/;"	v	line:13	property:window.HEADER_CONFIG
 anonymousObject8a0894fe0305	header/config.js	/^    { label: "Studio", href: "\/mviewerstudio\/" },$/;"	v	line:14	property:window.HEADER_CONFIG
@@ -4516,8 +4517,8 @@ auth-link	home/index.html	/^        <a id="auth-link" class="auth-link" href="\/
 authLink	header/header.js	/^const authLink = document.getElementById("auth-link");$/;"	C	line:38
 authorization	docker/geoserver/ConfigureOidc.java	/^    private static String authorization;$/;"	f	line:26	class:ConfigureOidc	file:
 authorization	docker/geoserver/ConfigurePostgis.java	/^    private static String authorization;$/;"	f	line:27	class:ConfigurePostgis	file:
-autogenerate	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:44	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05
-autogenerate	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.anonymousObject752077c21b05
+autogenerate	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:47	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05
+autogenerate	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.anonymousObject752077c21b05
 aws4fetch	docs/package-lock.json	/^        "aws4fetch": "^1.0.20",$/;"	s	line:6572	object:packages.node_modules/unstorage.peerDependencies
 aws4fetch	docs/package-lock.json	/^        "aws4fetch": {$/;"	o	line:6621	object:packages.node_modules/unstorage.peerDependenciesMeta
 axobject-query	docs/package-lock.json	/^        "axobject-query": "^4.1.0",$/;"	s	line:2407	object:packages.node_modules/astro.dependencies
@@ -4678,6 +4679,7 @@ comma-separated-tokens	docs/package-lock.json	/^        "comma-separated-tokens"
 comma-separated-tokens	docs/package-lock.json	/^        "comma-separated-tokens": "^2.0.0",$/;"	s	line:3696	object:packages.node_modules/hastscript.dependencies
 commander	docs/package-lock.json	/^        "commander": "^11.1.0",$/;"	s	line:6257	object:packages.node_modules/svgo.dependencies
 common-ancestor-path	docs/package-lock.json	/^        "common-ancestor-path": "^2.0.0",$/;"	s	line:2410	object:packages.node_modules/astro.dependencies
+components	docs/astro.config.mjs	/^      components: {$/;"	p	line:29	variable:anonymousObject752077c20105.anonymousObject752077c20205
 conf_path_from_mviewer	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "conf_path_from_mviewer": "store\/",$/;"	s	line:10	object:app_conf
 conf_path_from_mviewer	resources/mviewerstudio/config.json	/^        "conf_path_from_mviewer": "apps\/store\/",$/;"	s	line:10	object:app_conf
 config	catalogue/data.json	/^  "config": {$/;"	o	line:2
@@ -5185,8 +5187,8 @@ directAccessGrantsEnabled	resources/keycloak/mviewer-realm.json	/^      "directA
 directAccessGrantsEnabled	resources/keycloak/mviewer-realm.json	/^      "directAccessGrantsEnabled": false,$/;"	b	line:462	object:clients.1
 direction	docs/package-lock.json	/^        "direction": "^2.0.0",$/;"	s	line:3535	object:packages.node_modules/hast-util-select.dependencies
 direction	docs/package-lock.json	/^        "direction": "cli.js"$/;"	s	line:2908	object:packages.node_modules/direction.bin
-directory	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:44	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05.autogenerate
-directory	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:96	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.anonymousObject752077c21b05.autogenerate
+directory	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:47	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05.autogenerate
+directory	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.anonymousObject752077c21b05.autogenerate
 display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:311	object:clientScopes.2.attributes
 display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:363	object:clientScopes.3.attributes
 display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "display.on.consent.screen": "false"$/;"	s	line:52	object:clientScopes.0.attributes
@@ -5214,17 +5216,17 @@ email	resources/keycloak/mviewer-realm.json	/^      "email": "test@example.local
 emailVerified	resources/keycloak/mviewer-realm.json	/^      "emailVerified": true,$/;"	b	line:623	object:users.0
 emailVerified	resources/keycloak/mviewer-realm.json	/^      "emailVerified": true,$/;"	b	line:650	object:users.1
 emailVerified	resources/keycloak/mviewer-realm.json	/^      "emailVerified": true,$/;"	b	line:677	object:users.2
-en	docs/astro.config.mjs	/^                  translations: { en },$/;"	p	line:77	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205.translations
-en	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:62	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105.translations
-en	docs/astro.config.mjs	/^              translations: { en: 'Authentication' },$/;"	p	line:40	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.translations
-en	docs/astro.config.mjs	/^              translations: { en: 'Developer' },$/;"	p	line:86	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505.translations
-en	docs/astro.config.mjs	/^              translations: { en: 'Installation' },$/;"	p	line:60	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.translations
-en	docs/astro.config.mjs	/^          translations: { en: 'Ansible guide' },$/;"	p	line:56	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.translations
-en	docs/astro.config.mjs	/^          translations: { en: 'Docker guide' },$/;"	p	line:33	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.translations
-en	docs/astro.config.mjs	/^          translations: { en: 'Shared configuration' },$/;"	p	line:93	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.translations
+en	docs/astro.config.mjs	/^                  translations: { en },$/;"	p	line:80	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205.translations
+en	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:65	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105.translations
+en	docs/astro.config.mjs	/^              translations: { en: 'Authentication' },$/;"	p	line:43	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.translations
+en	docs/astro.config.mjs	/^              translations: { en: 'Developer' },$/;"	p	line:89	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505.translations
+en	docs/astro.config.mjs	/^              translations: { en: 'Installation' },$/;"	p	line:63	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.translations
+en	docs/astro.config.mjs	/^          translations: { en: 'Ansible guide' },$/;"	p	line:59	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.translations
+en	docs/astro.config.mjs	/^          translations: { en: 'Docker guide' },$/;"	p	line:36	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.translations
+en	docs/astro.config.mjs	/^          translations: { en: 'Shared configuration' },$/;"	p	line:96	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.translations
 en	docs/astro.config.mjs	/^        en: { label: 'English', lang: 'en' },$/;"	p	line:26	property:anonymousObject752077c20105.anonymousObject752077c20205.locales
-en	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:30	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305.translations
-en	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:96	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.translations
+en	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305.translations
+en	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	property:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05.translations
 enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:401	object:clients.0
 enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:457	object:clients.1
 enabled	resources/keycloak/mviewer-realm.json	/^      "enabled": true,$/;"	b	line:622	object:users.0
@@ -6467,14 +6469,14 @@ is-docker	docs/package-lock.json	/^        "is-docker": "cli.js"$/;"	s	line:3821
 is-hexadecimal	docs/package-lock.json	/^        "is-hexadecimal": "^2.0.0"$/;"	s	line:5502	object:packages.node_modules/parse-entities.dependencies
 is-plain-obj	docs/package-lock.json	/^        "is-plain-obj": "^4.0.0",$/;"	s	line:6386	object:packages.node_modules/unified.dependencies
 isCaseSensitive	catalogue/js/search.js	/^      isCaseSensitive: false,$/;"	p	line:22	variable:search._getOptions.options
-items	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:44	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905
-items	docs/astro.config.mjs	/^              items: [$/;"	p	line:41	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
-items	docs/astro.config.mjs	/^              items: [$/;"	p	line:61	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
-items	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	p	line:87	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
-items	docs/astro.config.mjs	/^          items: [$/;"	p	line:34	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-items	docs/astro.config.mjs	/^          items: [$/;"	p	line:57	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-items	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-items	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+items	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:47	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905
+items	docs/astro.config.mjs	/^              items: [$/;"	p	line:44	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
+items	docs/astro.config.mjs	/^              items: [$/;"	p	line:64	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
+items	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	p	line:90	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
+items	docs/astro.config.mjs	/^          items: [$/;"	p	line:37	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+items	docs/astro.config.mjs	/^          items: [$/;"	p	line:60	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+items	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+items	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
 jiti	docs/package-lock.json	/^        "jiti": ">=1.21.0",$/;"	s	line:6726	object:packages.node_modules/vite.peerDependencies
 jiti	docs/package-lock.json	/^        "jiti": {$/;"	o	line:6746	object:packages.node_modules/vite.peerDependenciesMeta
 js-yaml	docs/package-lock.json	/^        "js-yaml": "^4.1.1",$/;"	s	line:381	object:packages.node_modules/@astrojs/starlight.dependencies
@@ -6514,19 +6516,19 @@ kbd kbd	catalogue/css/bootstrap.css	/^  kbd kbd {$/;"	s	line:428
 keys	catalogue/js/search.js	/^      keys: file.config.searchKeys,$/;"	p	line:32	variable:search._getOptions.options
 klona	docs/package-lock.json	/^        "klona": "^2.0.6",$/;"	s	line:382	object:packages.node_modules/@astrojs/starlight.dependencies
 label	catalogue/css/bootstrap.css	/^label {$/;"	s	line:189
-label	docs/astro.config.mjs	/^                  label,$/;"	p	line:76	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205
-label	docs/astro.config.mjs	/^                  label: 'Keycloak',$/;"	p	line:43	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905
-label	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:62	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105
-label	docs/astro.config.mjs	/^              label: 'Authentification',$/;"	p	line:39	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
-label	docs/astro.config.mjs	/^              label: 'Développeur',$/;"	p	line:85	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
-label	docs/astro.config.mjs	/^              label: 'Installation',$/;"	p	line:59	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
-label	docs/astro.config.mjs	/^          label: 'Configuration commune',$/;"	p	line:92	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-label	docs/astro.config.mjs	/^          label: 'Guide Ansible',$/;"	p	line:55	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-label	docs/astro.config.mjs	/^          label: 'Guide Docker',$/;"	p	line:32	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+label	docs/astro.config.mjs	/^                  label,$/;"	p	line:79	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205
+label	docs/astro.config.mjs	/^                  label: 'Keycloak',$/;"	p	line:46	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905
+label	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:65	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105
+label	docs/astro.config.mjs	/^              label: 'Authentification',$/;"	p	line:42	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
+label	docs/astro.config.mjs	/^              label: 'Développeur',$/;"	p	line:88	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
+label	docs/astro.config.mjs	/^              label: 'Installation',$/;"	p	line:62	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
+label	docs/astro.config.mjs	/^          label: 'Configuration commune',$/;"	p	line:95	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+label	docs/astro.config.mjs	/^          label: 'Guide Ansible',$/;"	p	line:58	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+label	docs/astro.config.mjs	/^          label: 'Guide Docker',$/;"	p	line:35	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
 label	docs/astro.config.mjs	/^        en: { label: 'English', lang: 'en' },$/;"	p	line:26	property:anonymousObject752077c20105.anonymousObject752077c20205.locales.en
 label	docs/astro.config.mjs	/^        root: { label: 'Français', lang: 'fr' },$/;"	p	line:25	property:anonymousObject752077c20105.anonymousObject752077c20205.locales.root
-label	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:30	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
-label	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+label	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
+label	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
 label	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^                "label": "OpenStreetMap classique",$/;"	s	line:40	object:app_conf.baselayers.osm
 label	header/config.js	/^    { label: "Explorer", href: "\/catalogue\/" },$/;"	p	line:12	variable:window.HEADER_CONFIG.anonymousObject8a0894fe0105
 label	header/config.js	/^    { label: "Mviewer", href: "\/mviewer\/" },$/;"	p	line:13	variable:window.HEADER_CONFIG.anonymousObject8a0894fe0205
@@ -7041,7 +7043,7 @@ lightningcss-linux-x64-gnu	docs/package-lock.json	/^        "lightningcss-linux-
 lightningcss-linux-x64-musl	docs/package-lock.json	/^        "lightningcss-linux-x64-musl": "1.33.0",$/;"	s	line:3913	object:packages.node_modules/lightningcss.optionalDependencies
 lightningcss-win32-arm64-msvc	docs/package-lock.json	/^        "lightningcss-win32-arm64-msvc": "1.33.0",$/;"	s	line:3914	object:packages.node_modules/lightningcss.optionalDependencies
 lightningcss-win32-x64-msvc	docs/package-lock.json	/^        "lightningcss-win32-x64-msvc": "1.33.0"$/;"	s	line:3915	object:packages.node_modules/lightningcss.optionalDependencies
-link	docs/astro.config.mjs	/^                  link: `\/guides\/installation-ansible\/#install-${section}`,$/;"	p	line:78	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205
+link	docs/astro.config.mjs	/^                  link: `\/guides\/installation-ansible\/#install-${section}`,$/;"	p	line:81	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205
 link	header/header.js	/^    const link = document.createElement("a");$/;"	C	line:26
 links	header/header.js	/^  const links = config.headerLinks.map(({ label, href, newTab }) => {$/;"	C	line:25
 loadFeaturedMaps	home/assets/home.js	/^async function loadFeaturedMaps() {$/;"	f	line:23
@@ -9112,7 +9114,7 @@ shiki	docs/package-lock.json	/^        "shiki": "^4.0.2",$/;"	s	line:2437	object
 shiki	docs/package-lock.json	/^        "shiki": "^4.5.0",$/;"	s	line:280	object:packages.node_modules/@astrojs/markdown-satteri/node_modules/@astrojs/internal-helpers.dependencies
 shiki	docs/package-lock.json	/^        "shiki": "^4.5.0",$/;"	s	line:320	object:packages.node_modules/@astrojs/mdx/node_modules/@astrojs/internal-helpers.dependencies
 shouldSort	catalogue/js/search.js	/^      shouldSort: true,$/;"	p	line:28	variable:search._getOptions.options
-sidebar	docs/astro.config.mjs	/^      sidebar: [$/;"	p	line:29	variable:anonymousObject752077c20105.anonymousObject752077c20205
+sidebar	docs/astro.config.mjs	/^      sidebar: [$/;"	p	line:32	variable:anonymousObject752077c20105.anonymousObject752077c20205
 signal	header/header.js	/^      signal: AbortSignal.timeout(8000),$/;"	p	line:48	variable:refreshSession.anonymousObjecta842b8510205
 signal	home/assets/home.js	/^      signal: AbortSignal.timeout(8000),$/;"	p	line:27	variable:loadFeaturedMaps.anonymousObject28f4a1530105
 sisteransi	docs/package-lock.json	/^        "sisteransi": "^1.0.5"$/;"	s	line:638	object:packages.node_modules/@clack/core.dependencies
@@ -9120,20 +9122,20 @@ sisteransi	docs/package-lock.json	/^        "sisteransi": "^1.0.5"$/;"	s	line:65
 site	docs/astro.config.mjs	/^  site: 'https:\/\/jdev-org.github.io',$/;"	p	line:5	variable:anonymousObject752077c20105
 sitemap	docs/package-lock.json	/^        "sitemap": "^9.0.0",$/;"	s	line:356	object:packages.node_modules/@astrojs/sitemap.dependencies
 sitemap	docs/package-lock.json	/^        "sitemap": "dist\/esm\/cli.js"$/;"	s	line:6172	object:packages.node_modules/sitemap.bin
-slug	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:62	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105
-slug	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/geonode' },$/;"	p	line:46	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20b05
-slug	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/georchestra-gateway' },$/;"	p	line:47	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20c05
-slug	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	p	line:87	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505.anonymousObject752077c21605
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/depannage' },$/;"	p	line:83	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21405
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/environnement' },$/;"	p	line:82	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21305
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/demarrage' },$/;"	p	line:35	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20505
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/depannage' },$/;"	p	line:51	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20e05
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/environnement' },$/;"	p	line:36	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20605
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/exploitation' },$/;"	p	line:50	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20d05
-slug	docs/astro.config.mjs	/^            { slug: 'guides\/geoserver-docker' },$/;"	p	line:37	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20705
-slug	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21805
-slug	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:94	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21905
-slug	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:30	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
+slug	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:65	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105
+slug	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/geonode' },$/;"	p	line:49	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20b05
+slug	docs/astro.config.mjs	/^                { slug: 'guides\/authentification\/georchestra-gateway' },$/;"	p	line:50	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20c05
+slug	docs/astro.config.mjs	/^              items: [{ slug: 'guides\/ansible\/developpeur\/tester-docker' }],$/;"	p	line:90	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505.anonymousObject752077c21605
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/depannage' },$/;"	p	line:86	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21405
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/ansible\/environnement' },$/;"	p	line:85	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21305
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/demarrage' },$/;"	p	line:38	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20505
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/depannage' },$/;"	p	line:54	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20e05
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/environnement' },$/;"	p	line:39	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20605
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/exploitation' },$/;"	p	line:53	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20d05
+slug	docs/astro.config.mjs	/^            { slug: 'guides\/geoserver-docker' },$/;"	p	line:40	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20705
+slug	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21805
+slug	docs/astro.config.mjs	/^          items: [{ slug: 'guides\/commun\/https' }, { slug: 'guides\/commun\/cors' }],$/;"	p	line:97	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705.anonymousObject752077c21905
+slug	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
 small	catalogue/css/bootstrap.css	/^small {$/;"	s	line:121
 small	catalogue/css/bootstrap.css	/^small,$/;"	s	line:354
 smol-toml	docs/package-lock.json	/^        "smol-toml": "^1.6.0",$/;"	s	line:224	object:packages.node_modules/@astrojs/internal-helpers.dependencies
@@ -9264,16 +9266,16 @@ title	resources/mviewerstudio/config.json	/^                "title": "OSM BZH",$
 title	resources/mviewerstudio/config.json	/^                "title": "OSM",$/;"	s	line:154	object:app_conf.baselayers.osm
 title	resources/mviewerstudio/config.json	/^                "title": "Serveur WMS de la Région",$/;"	s	line:184	object:app_conf.data_providers.wms.0
 tr	catalogue/css/bootstrap.css	/^  tr,$/;"	s	line:7129
-translations	docs/astro.config.mjs	/^                  translations: { en },$/;"	p	line:77	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205
-translations	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:62	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105
-translations	docs/astro.config.mjs	/^              translations: { en: 'Authentication' },$/;"	p	line:40	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
-translations	docs/astro.config.mjs	/^              translations: { en: 'Developer' },$/;"	p	line:86	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
-translations	docs/astro.config.mjs	/^              translations: { en: 'Installation' },$/;"	p	line:60	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
-translations	docs/astro.config.mjs	/^          translations: { en: 'Ansible guide' },$/;"	p	line:56	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
-translations	docs/astro.config.mjs	/^          translations: { en: 'Docker guide' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
-translations	docs/astro.config.mjs	/^          translations: { en: 'Shared configuration' },$/;"	p	line:93	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
-translations	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:30	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
-translations	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
+translations	docs/astro.config.mjs	/^                  translations: { en },$/;"	p	line:80	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21205
+translations	docs/astro.config.mjs	/^                { label: 'Vue d’ensemble', translations: { en: 'Overview' }, slug: 'guides\/in/;"	p	line:65	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005.anonymousObject752077c21105
+translations	docs/astro.config.mjs	/^              translations: { en: 'Authentication' },$/;"	p	line:43	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805
+translations	docs/astro.config.mjs	/^              translations: { en: 'Developer' },$/;"	p	line:89	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21505
+translations	docs/astro.config.mjs	/^              translations: { en: 'Installation' },$/;"	p	line:63	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05.anonymousObject752077c21005
+translations	docs/astro.config.mjs	/^          translations: { en: 'Ansible guide' },$/;"	p	line:59	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20f05
+translations	docs/astro.config.mjs	/^          translations: { en: 'Docker guide' },$/;"	p	line:36	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405
+translations	docs/astro.config.mjs	/^          translations: { en: 'Shared configuration' },$/;"	p	line:96	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21705
+translations	docs/astro.config.mjs	/^        { label: 'Accueil', translations: { en: 'Home' }, slug: '' },$/;"	p	line:33	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20305
+translations	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:99	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21a05
 trim-lines	docs/package-lock.json	/^        "trim-lines": "^3.0.0",$/;"	s	line:4479	object:packages.node_modules/mdast-util-to-hast.dependencies
 trough	docs/package-lock.json	/^        "trough": "^2.0.0",$/;"	s	line:6387	object:packages.node_modules/unified.dependencies
 tslib	docs/package-lock.json	/^        "tslib": "^2.4.0"$/;"	s	line:2192	object:packages.node_modules/@tybys/wasm-util.dependencies

@@ -26,6 +26,9 @@ export default defineConfig({
         en: { label: 'English', lang: 'en' },
       },
       customCss: ['./src/styles/custom.css'],
+      components: {
+        Footer: './src/components/DocumentationFooter.astro',
+      },
       sidebar: [
         { label: 'Accueil', translations: { en: 'Home' }, slug: '' },
         {
