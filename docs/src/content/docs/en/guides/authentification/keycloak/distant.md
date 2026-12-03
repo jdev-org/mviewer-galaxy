@@ -15,6 +15,16 @@ Provide the scopes and claims requested by Studio. The local realm supplied in `
 
 In `docker/.envs-mviewerstudio`, enter the remote server values:
 
+| Setting | Value to provide |
+|---|---|
+| `MVIEWERSTUDIO_AUTHLIB_ISSUER` | Public URL of the remote realm. |
+| `MVIEWERSTUDIO_AUTHLIB_METADATA_URL` | OIDC discovery URL for that realm, reachable from Studio. |
+| `MVIEWERSTUDIO_AUTHLIB_CLIENT_ID` | ID of the client created for Studio. |
+| `MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET` | Secret for that client. |
+| `SECRET_KEY` | Long random session key specific to Studio. |
+
+For example, for the `mviewer` realm:
+
 ```bash
 MVIEWERSTUDIO_AUTHLIB_ISSUER=https://sso.example.org/realms/mviewer
 MVIEWERSTUDIO_AUTHLIB_METADATA_URL=https://sso.example.org/realms/mviewer/.well-known/openid-configuration
@@ -26,17 +36,24 @@ SECRET_KEY=replace-with-a-long-random-secret
 Update `MVIEWERSTUDIO_AUTHLIB_METADATA_URL` for the remote server; the local value in `.envs-mviewerstudio` points to the `keycloak:8080` service.
 The remote server endpoints must be reachable from the browser for sign-in and from Studio for OIDC exchanges.
 
-The Keycloak client must allow the callback `https://your-domain/mviewerstudio/auth/callback`, or `http://localhost/mviewerstudio/auth/callback` for a local test.
-Also allow the post-logout redirect to `https://your-domain/mviewer/` (or `http://localhost/mviewer/` locally).
+Then configure the allowed return URLs in the Keycloak client:
+
+| Redirect | Remote site | Local test |
+|---|---|---|
+| After sign-in | `https://your-domain/mviewerstudio/auth/callback` | `http://localhost/mviewerstudio/auth/callback` |
+| After sign-out | `https://your-domain/mviewer/` | `http://localhost/mviewer/` |
+
 Claims must match the access control configured by `MVIEWERSTUDIO_AUTHLIB_ALLOWED_GROUPS` (`MVIEWER_ACCESS` by default).
 
-Start:
+Once the configuration is saved, start Studio:
 
 ```bash
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile studio up -d --build
 ```
 
 ## Switch from the local server to the remote server
+
+If Keycloak is already running locally, stop it first:
 
 ```bash
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak stop keycloak

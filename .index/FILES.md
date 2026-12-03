@@ -97,7 +97,7 @@ docker/mviewerstudio/render_config.py
 docker/mviewerstudio/templates/config.json.template
 docker/nginx/templates/authlib-keycloak-optional.conf.template : Proxy vers les services optionnels résolus à la demande et accueil sur Mviewer.
 docs/.gitignore
-docs/README.md : Organisation de la documentation et modèles des configurations Docker et OIDC.
+docs/README.md : Développement, traduction et conventions éditoriales des guides et tableaux de paramètres.
 docs/astro.config.mjs : Configuration Astro et navigation du site documentaire.
 docs/examples/ansible-docker/Dockerfile
 docs/examples/ansible-docker/mviewerstudio/src/static/config.json
@@ -111,34 +111,34 @@ docs/src/assets/mviewer-logo.svg
 docs/src/content.config.ts
 docs/src/content/docs/404.md
 docs/src/content/docs/en/404.md
-docs/src/content/docs/en/guides/ansible/depannage.md
-docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md
-docs/src/content/docs/en/guides/ansible/environnement.md
+docs/src/content/docs/en/guides/ansible/depannage.md : Version anglaise : diagnostic SSH, prérequis, secrets et services du déploiement Ansible.
+docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md : Version anglaise : guide de test Ansible dans Docker avec systemd, SSH et vérifications des services.
+docs/src/content/docs/en/guides/ansible/environnement.md : Version anglaise : guide des variables Ansible, du Vault, des accès PostgreSQL et des extensions GeoServer.
 docs/src/content/docs/en/guides/authentification/geonode/index.md
 docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md
-docs/src/content/docs/en/guides/authentification/keycloak/distant.md : Configuration Authlib de Studio optionnel avec Keycloak existant. Version anglaise.
-docs/src/content/docs/en/guides/authentification/keycloak/local.md : Traduction anglaise des clients Studio et GeoServer du realm local.
-docs/src/content/docs/en/guides/demarrage.md : Traduction anglaise du démarrage par profils et de la configuration OIDC.
-docs/src/content/docs/en/guides/depannage.md
-docs/src/content/docs/en/guides/environnement.md
-docs/src/content/docs/en/guides/exploitation.md
-docs/src/content/docs/en/guides/https.md
-docs/src/content/docs/en/guides/installation-ansible.md
+docs/src/content/docs/en/guides/authentification/keycloak/distant.md : Version anglaise : guide Keycloak distant, paramètres Authlib et tableaux des URL de retour Studio.
+docs/src/content/docs/en/guides/authentification/keycloak/local.md : Version anglaise : guide Keycloak local, tableaux des paramètres Studio et serveur, et comptes de test.
+docs/src/content/docs/en/guides/demarrage.md : Version anglaise : guide de démarrage Docker, choix des profils et accès aux applications.
+docs/src/content/docs/en/guides/depannage.md : Version anglaise : diagnostic des services Docker, de Studio et des retours de connexion Keycloak.
+docs/src/content/docs/en/guides/environnement.md : Version anglaise : guide des fichiers d’environnement Docker, du chargement Compose et des paramètres Studio.
+docs/src/content/docs/en/guides/exploitation.md : Version anglaise : guide des volumes partagés, des permissions et du cycle de vie des services Docker.
+docs/src/content/docs/en/guides/https.md : Version anglaise : guide du reverse proxy HTTPS, des en-têtes transmis et des certificats TLS.
+docs/src/content/docs/en/guides/installation-ansible.md : Version anglaise : guide pas à pas de l’installation native, des paramètres, du Vault et des vérifications.
 docs/src/content/docs/en/index.mdx
 docs/src/content/docs/en/reference/cookies.md
-docs/src/content/docs/guides/ansible/depannage.md
-docs/src/content/docs/guides/ansible/developpeur/tester-docker.md
-docs/src/content/docs/guides/ansible/environnement.md
+docs/src/content/docs/guides/ansible/depannage.md : Diagnostic SSH, prérequis, secrets et services du déploiement Ansible.
+docs/src/content/docs/guides/ansible/developpeur/tester-docker.md : Guide de test Ansible dans Docker avec systemd, SSH et vérifications des services.
+docs/src/content/docs/guides/ansible/environnement.md : Guide des variables Ansible, du Vault, des accès PostgreSQL et des extensions GeoServer.
 docs/src/content/docs/guides/authentification/geonode/index.md
 docs/src/content/docs/guides/authentification/georchestra-gateway/index.md
-docs/src/content/docs/guides/authentification/keycloak/distant.md : Configuration Authlib de Studio optionnel avec Keycloak existant.
-docs/src/content/docs/guides/authentification/keycloak/local.md : Configuration des clients Studio et GeoServer sur le Keycloak local.
-docs/src/content/docs/guides/demarrage.md : Profils Docker et préparation des accès PostgreSQL et du client OIDC GeoServer.
-docs/src/content/docs/guides/depannage.md
-docs/src/content/docs/guides/environnement.md
-docs/src/content/docs/guides/exploitation.md
-docs/src/content/docs/guides/https.md
-docs/src/content/docs/guides/installation-ansible.md
+docs/src/content/docs/guides/authentification/keycloak/distant.md : Guide Keycloak distant, paramètres Authlib et tableaux des URL de retour Studio.
+docs/src/content/docs/guides/authentification/keycloak/local.md : Guide Keycloak local, tableaux des paramètres Studio et serveur, et comptes de test.
+docs/src/content/docs/guides/demarrage.md : Guide de démarrage Docker, choix des profils et accès aux applications.
+docs/src/content/docs/guides/depannage.md : Diagnostic des services Docker, de Studio et des retours de connexion Keycloak.
+docs/src/content/docs/guides/environnement.md : Guide des fichiers d’environnement Docker, du chargement Compose et des paramètres Studio.
+docs/src/content/docs/guides/exploitation.md : Guide des volumes partagés, des permissions et du cycle de vie des services Docker.
+docs/src/content/docs/guides/https.md : Guide du reverse proxy HTTPS, des en-têtes transmis et des certificats TLS.
+docs/src/content/docs/guides/installation-ansible.md : Guide pas à pas de l’installation native, des paramètres, du Vault et des vérifications.
 docs/src/content/docs/index.mdx
 docs/src/content/docs/reference/cookies.md
 docs/src/styles/custom.css
@@ -169,8 +169,8 @@ docker/.gitignore : Exclusions des JAR et secrets locaux PostgreSQL, GeoServer e
 docker/.envs-postgres.example : Modèle de la base PostgreSQL, de son propriétaire et des mots de passe, à copier vers docker/.envs-postgres.
 docker/geoserver/site.example.yml : Paramètres du catalogue REST pour GeoServer Docker et base locale ou existante.
 docker/postgres/20-galaxy.sh : Initialisation du compte applicatif sans superutilisateur et de sa base PostGIS.
-docs/src/content/docs/en/guides/geoserver-docker.md : Traduction anglaise de GeoServer Docker, sec-oidc et Keycloak.
-docs/src/content/docs/guides/geoserver-docker.md : GeoServer Docker, sec-oidc automatique, Keycloak, administration locale et base PostGIS.
+docs/src/content/docs/en/guides/geoserver-docker.md : Version anglaise : guide GeoServer Docker, extensions, paramètres PostGIS, OIDC et administration.
+docs/src/content/docs/guides/geoserver-docker.md : Guide GeoServer Docker, extensions, paramètres PostGIS, OIDC et administration.
 docker/geoserver/extensions/.gitkeep : Dossier par défaut des JAR montés dans l’image officielle GeoServer.
 ansible/playbooks/geoserver_admin.yml : Remplacement du compte GeoServer initial avec les accès de docker/.envs-geoserver, sans modifier PostGIS.
 ansible/roles/geoserver/tasks/admin.yml : Création et validation du nouvel administrateur GeoServer avant suppression du compte initial.

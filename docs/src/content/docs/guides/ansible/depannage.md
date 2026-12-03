@@ -5,11 +5,10 @@ description: "Diagnostiquer SSH, sudo, les services systemd, PostgreSQL et GeoSe
 
 Cette page concerne l'installation native réalisée avec les rôles Ansible.
 
-- Exécuter les commandes Ansible depuis `ansible/` sur le poste de contrôle.
+Exécuter les commandes Ansible depuis `ansible/` sur le poste de contrôle. Exécuter les contrôles
+des services, des journaux et de PostgreSQL sur le serveur cible.
 
-- Exécuter les contrôles des services, des journaux et de PostgreSQL sur le serveur cible.
-
-- Pour un déploiement Compose, consulter le [Dépannage Docker](/mviewer-galaxy/guides/depannage/).
+Pour un déploiement Compose, consulter le [Dépannage Docker](/mviewer-galaxy/guides/depannage/).
 
 ## Vérifier la cible et les prérequis
 
@@ -27,31 +26,27 @@ ansible-playbook playbooks/install.yml --tags check -e @site.yml --ask-become-pa
 | `-e @site.yml` | Charge les paramètres personnalisés du site depuis le poste de contrôle. |
 | `--ask-become-pass` | Demande le mot de passe sudo du compte SSH ; omettre si sudo est sans mot de passe. |
 
-- Si SSH échoue, vérifier `ansible_host`, `ansible_port`, `ansible_user` et la clé privée dans l'inventaire.
+Si SSH échoue, commencer par tester la même connexion avec `ssh`, puis vérifier
+`ansible_host`, `ansible_port`, `ansible_user` et la clé privée dans l’inventaire.
 
-- Tester la même connexion avec `ssh`.
-
-- Si sudo échoue, contrôler les droits du compte SSH et utiliser `--ask-become-pass`.
-
-- Le compte applicatif `mviewer` n'est pas le compte SSH du déploiement.
+Si sudo échoue, contrôler les droits du compte SSH et utiliser `--ask-become-pass`. Le compte
+applicatif `mviewer` n'est pas le compte SSH du déploiement.
 
 Une cible Docker destinée à tester ce playbook doit réellement exécuter systemd : le rôle `check` refuse une cible sans `/run/systemd/system`.
 
 ## Python ou Java 21 absent des dépôts
 
-- Le contrôle exige Python 3.11+ et un paquet `openjdk-21-jre-headless` disponible dans APT.
+Le contrôle exige Python 3.11+ et un paquet `openjdk-21-jre-headless` disponible dans APT. Le rôle
+peut installer Python s'il est disponible, mais n'ajoute pas de dépôt Java. Vérifier les dépôts de
+la cible et l'accès réseau sortant.
 
-- Le rôle peut installer Python s'il est disponible, mais n'ajoute pas de dépôt Java.
-
-- Vérifier les dépôts de la cible et l'accès réseau sortant.
-
-- Le mode `--check` complet nécessite Python déjà installé.
+Le mode `--check` complet nécessite Python déjà installé.
 
 ## Fichier Vault ou secrets manquants
 
-- Les tâches de validation utilisent `no_log` ; un échec masqué peut indiquer une variable obligatoire absente.
-
-- Ouvrir le fichier sur le poste de contrôle avec `ansible-vault edit secrets.vault.yml` et vérifier les valeurs nécessaires au rôle demandé.
+Les tâches de validation utilisent `no_log` ; un échec masqué peut indiquer une variable obligatoire
+absente. Ouvrir le fichier sur le poste de contrôle avec `ansible-vault edit secrets.vault.yml` et
+vérifier les valeurs nécessaires au rôle demandé.
 
 | Exécution | Secrets applicatifs requis |
 |---|---|
@@ -60,13 +55,17 @@ Une cible Docker destinée à tester ce playbook doit réellement exécuter syst
 | `--tags geoserver` | `postgres_password`, `geoserver_admin_username`, `geoserver_admin_password` |
 | `--tags check`, `upgrade_mviewer.yml` | Aucun secret applicatif |
 
-- En mode `authlib`, l’installation complète exige aussi `mviewerstudio_oidc_client_secret`, l’identifiant client et l’URL de l’issuer.
+En mode `authlib`, l’installation complète exige aussi `mviewerstudio_oidc_client_secret`,
+l’identifiant client et l’URL de l’issuer.
 
-- Charger le Vault avec `-e @secrets.vault.yml --ask-vault-pass`. Vérifier le chemin, les droits du fichier et le mot de passe Vault si le déchiffrement échoue.
+Charger le Vault avec `-e @secrets.vault.yml --ask-vault-pass`. Vérifier le chemin, les droits du
+fichier et le mot de passe Vault si le déchiffrement échoue. Le mot de passe Vault déchiffre le
+fichier ; il est distinct des mots de passe PostgreSQL, GeoServer et sudo. Si les mots de passe
+SSH/sudo sont dans le Vault, le charger aussi pour les contrôles ou mises à jour qui en ont besoin.
 
-- Le mot de passe Vault déchiffre le fichier ; il est distinct des mots de passe PostgreSQL, GeoServer et sudo. Si les mots de passe SSH/sudo sont dans le Vault, le charger aussi pour les contrôles ou mises à jour qui en ont besoin.
-
-- Un mot de passe GeoServer absent est refusé avant l’installation des paquets, y compris avec `--check`. Renseigner les identifiants actuels du serveur ; le rôle ne fournit aucune valeur par défaut.
+Un mot de passe GeoServer absent est refusé avant l’installation des paquets, y compris avec
+`--check`. Renseigner les identifiants actuels du serveur ; le rôle ne fournit aucune valeur par
+défaut.
 
 ## Consulter les services et les journaux
 
@@ -87,9 +86,8 @@ sudo nginx -t
 | `/srv/logs/mviewerstudio/error.log` | Erreurs Gunicorn et de Studio. |
 | `/srv/logs/geoserver/jetty.log` | Sortie console de Java et Jetty, utile pour les erreurs de démarrage GeoServer. |
 
-- `journalctl` conserve notamment les événements de démarrage des unités.
-
-- Les journaux applicatifs sont sous `/srv/logs/<application>/`.
+`journalctl` conserve notamment les événements de démarrage des unités. Les journaux applicatifs
+sont sous `/srv/logs/<application>/`.
 
 ## nginx renvoie 502
 
@@ -106,11 +104,10 @@ curl -I http://127.0.0.1:8080/geoserver/web/
 | `5007/mviewerstudio/` | Port et préfixe internes de Studio à adapter si personnalisés. |
 | `8080/geoserver/web/` | Port interne et interface web de GeoServer. |
 
-- Adapter les ports et le préfixe s'ils ont été personnalisés.
+Adapter les ports et le préfixe s'ils ont été personnalisés. Vérifier que les services sont actifs
+et que nginx utilise les mêmes ports.
 
-- Vérifier que les services sont actifs et que nginx utilise les mêmes ports.
-
-- Pour Studio, contrôler les permissions des répertoires partagés et de son journal :
+Pour Studio, contrôler les permissions des répertoires partagés et de son journal :
 
 ```bash
 sudo -u mviewer test -w /srv/data/mviewer/store
@@ -150,35 +147,32 @@ sudo -u postgres psql --dbname=postgres --command='SELECT line_number, error FRO
 | `SHOW listen_addresses;` | Affiche les interfaces d’écoute configurées ; le rôle prévoit `*`. |
 | `pg_hba_file_rules` | Vue des règles d’accès ; cette requête affiche uniquement les lignes dont la syntaxe est invalide. |
 
-- Adapter les identifiants et ajouter le port si nécessaire.
+Adapter les identifiants et ajouter le port si nécessaire. Vérifier le mot de passe de
+`secrets.vault.yml`, les règles du template `pg_hba.conf.j2` et le pare-feu. Les clients autorisés
+doivent apparaître avant les règles `reject` : la première règle correspondante décide de l'accès.
 
-- Vérifier le mot de passe de `secrets.vault.yml`, les règles du template `pg_hba.conf.j2` et le pare-feu.
+Après modification du template, rejouer le rôle pour le déployer. Une modification manuelle du
+fichier cible sera remplacée.
 
-- Les clients autorisés doivent apparaître avant les règles `reject` : la première règle correspondante décide de l'accès.
-
-- Après modification du template, rejouer le rôle pour le déployer.
-
-- Une modification manuelle du fichier cible sera remplacée.
-
-- La base et le schéma `public` appartiennent à l'utilisateur configuré.
-
-- Cela ne réattribue pas les tables existantes appartenant à un autre utilisateur.
+La base et le schéma `public` appartiennent à l'utilisateur configuré. Cela ne réattribue pas les
+tables existantes appartenant à un autre utilisateur.
 
 ## Workspace ou entrepôt GeoServer non configuré
 
-- Le rôle attend l'API REST et valide la connexion PostGIS.
+Le rôle attend l'API REST et valide la connexion PostGIS. Une erreur HTTP 401 ou 403 indique
+notamment des identifiants administrateur à vérifier : `geoserver_admin_username` et
+`geoserver_admin_password` doivent correspondre au compte actuel de GeoServer.
 
-- Une erreur HTTP 401 ou 403 indique notamment des identifiants administrateur à vérifier : `geoserver_admin_username` et `geoserver_admin_password` doivent correspondre au compte actuel de GeoServer.
+Pour une erreur de connexion PostGIS, vérifier que le rôle `postgres` a été exécuté, que la base
+contient PostGIS, que les identifiants du `secrets.vault.yml` sont corrects et que `pg_hba.conf`
+autorise l'adresse utilisée par GeoServer. Vérifier aussi `geoserver_postgres_host` et
+`geoserver_postgres_port`.
 
-- Pour une erreur de connexion PostGIS, vérifier que le rôle `postgres` a été exécuté, que la base contient PostGIS, que les identifiants du `secrets.vault.yml` sont corrects et que `pg_hba.conf` autorise l'adresse utilisée par GeoServer.
+Après changement du mot de passe SQL, relancer le déploiement complet pour actualiser les deux
+services.
 
-- Vérifier aussi `geoserver_postgres_host` et `geoserver_postgres_port`.
-
-- Après changement du mot de passe SQL, relancer le déploiement complet pour actualiser les deux services.
-
-- Lire `/srv/logs/geoserver/geoserver.log` et `jetty.log` pour le détail.
-
-- Les tâches transportant les mots de passe sont masquées.
+Lire `/srv/logs/geoserver/geoserver.log` et `jetty.log` pour le détail. Les tâches transportant les
+mots de passe sont masquées.
 
 ## HTTPS inaccessible ou certificat invalide
 
@@ -218,19 +212,17 @@ Voir [son activation](/mviewer-galaxy/guides/installation-ansible/#configurer-ht
 
 ## URL HTTPS ou redirection OIDC incorrecte
 
-- Comparer le domaine public, `galaxy_public_scheme`, le port et le préfixe Studio aux URL autorisées chez le fournisseur OIDC.
-
-- Derrière un terminateur TLS, `galaxy_public_scheme` doit valoir `https`.
-
-- Vérifier l'accès à l'issuer depuis la cible et les claims/groupes attendus par Studio.
+Comparer le domaine public, `galaxy_public_scheme`, le port et le préfixe Studio aux URL autorisées
+chez le fournisseur OIDC. Derrière un terminateur TLS, `galaxy_public_scheme` doit valoir `https`.
+Vérifier l'accès à l'issuer depuis la cible et les claims/groupes attendus par Studio.
 
 ## Requête GeoServer bloquée par CORS
 
-- Comparer l'origine de la carte et l'URL du service : protocole, hôte et port doivent être pris en compte.
-
-- Vérifier les requêtes `OPTIONS` et les en-têtes de la réponse dans les outils réseau du navigateur.
-
-- Une erreur HTTP du service ou une redirection peut aussi être masquée par un message CORS.
+Commencer par comparer l’origine de la carte et l’URL du service, en tenant compte
+du protocole, de l’hôte et du port. Dans les outils réseau du navigateur, examiner
+ensuite les requêtes `OPTIONS` et les en-têtes de réponse. Vérifier également le
+statut HTTP et les éventuelles redirections : le message CORS peut masquer une
+erreur du service.
 
 Suivre la [section CORS de l'installation](/mviewer-galaxy/guides/installation-ansible/#install-cors).
 
@@ -246,8 +238,7 @@ sudo logrotate --debug /etc/logrotate.conf
 | `logrotate.timer` | Unité systemd qui planifie la rotation quotidienne des journaux. |
 | `/etc/logrotate.conf` | Configuration principale qui charge notamment les règles de `/etc/logrotate.d/`. |
 
-- Le mode `--debug` vérifie les règles sans effectuer de rotation.
-
-- Contrôler les propriétaires des répertoires de journaux si logrotate signale un problème de droits.
+Le mode `--debug` vérifie les règles sans effectuer de rotation. Contrôler les propriétaires des
+répertoires de journaux si logrotate signale un problème de droits.
 
 Voir aussi [Adapter à son environnement](/mviewer-galaxy/guides/ansible/environnement/).

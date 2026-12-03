@@ -5,7 +5,19 @@ sidebar:
   order: 5
 ---
 
-An existing nginx server can terminate TLS and forward requests to the `proxy` service's HTTP port. Forward `Host`, `X-Forwarded-For` and `X-Forwarded-Proto: https` so that Studio builds its public callback URL. Match the allowed callback in Keycloak.
+## Docker deployment with an external reverse proxy
+
+If an existing nginx server handles TLS, configure it to forward requests to the
+`proxy` service’s HTTP port. Forward these headers so Studio can build its public
+callback URL:
+
+| Header | Value to forward |
+|---|---|
+| `Host` | Public hostname from the request. |
+| `X-Forwarded-For` | Client address, preserving the proxy chain. |
+| `X-Forwarded-Proto` | `https` when the browser uses HTTPS. |
+
+Then allow the same callback URL in the Keycloak client.
 
 Set the published port using `PROXY_HTTP_PORT`; Compose publishes it on the host interfaces. The nginx template resolves the local Keycloak hostname when receiving requests, allowing startup in either mode.
 
@@ -40,10 +52,12 @@ Alternatively, if the deployed nginx is already configured for the domain:
 sudo certbot --nginx -d maps.example.org
 ```
 
-The resulting files are usually:
+Once the certificate has been issued, use these files in nginx:
 
-- `/etc/letsencrypt/live/maps.example.org/fullchain.pem`
-- `/etc/letsencrypt/live/maps.example.org/privkey.pem`
+| File | Contents |
+|---|---|
+| `/etc/letsencrypt/live/maps.example.org/fullchain.pem` | Certificate and certificate chain. |
+| `/etc/letsencrypt/live/maps.example.org/privkey.pem` | Certificate private key. |
 
 These certificates are used by the nginx server already deployed on the host.
 

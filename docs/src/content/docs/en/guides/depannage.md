@@ -5,9 +5,9 @@ sidebar:
   order: 2
 ---
 
-This page covers Docker Compose deployments.
-
-For a native installation, see [Ansible troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/).
+To diagnose a Docker Compose deployment, start with the service status and logs,
+then follow the section that matches the symptom. For a native installation,
+use [Ansible troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/).
 
 ## Check the logs
 
@@ -26,8 +26,10 @@ The readiness check waits for the realm import before starting Studio with the `
 
 Compare the URL rejected in the Keycloak logs with the URLs allowed for the Studio client. Check the protocol, hostname, port and path:
 
-- Sign-in: `http://localhost/mviewerstudio/auth/callback`.
-- Post-logout redirect: `http://localhost/mviewer/`.
+| Redirect | Allowed local URL |
+|---|---|
+| After sign-in | `http://localhost/mviewerstudio/auth/callback` |
+| After sign-out | `http://localhost/mviewer/` |
 
 Adapt these addresses to the public domain for a remote deployment. Nginx adjusts the post-logout redirect to `/mviewer/` while preserving the public protocol.
 

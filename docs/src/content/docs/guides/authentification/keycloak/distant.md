@@ -15,6 +15,16 @@ Prévoir les scopes et claims demandés par Studio. Le realm local fourni dans `
 
 Dans `docker/.envs-mviewerstudio`, renseigner les valeurs du serveur distant :
 
+| Paramètre | Valeur à renseigner |
+|---|---|
+| `MVIEWERSTUDIO_AUTHLIB_ISSUER` | URL publique du realm distant. |
+| `MVIEWERSTUDIO_AUTHLIB_METADATA_URL` | URL de découverte OIDC de ce realm, accessible depuis Studio. |
+| `MVIEWERSTUDIO_AUTHLIB_CLIENT_ID` | Identifiant du client créé pour Studio. |
+| `MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET` | Secret de ce client. |
+| `SECRET_KEY` | Clé de session aléatoire longue, propre à Studio. |
+
+Par exemple, pour le realm `mviewer` :
+
 ```bash
 MVIEWERSTUDIO_AUTHLIB_ISSUER=https://sso.example.org/realms/mviewer
 MVIEWERSTUDIO_AUTHLIB_METADATA_URL=https://sso.example.org/realms/mviewer/.well-known/openid-configuration
@@ -28,21 +38,25 @@ locale renseignée dans `.envs-mviewerstudio` cible le service `keycloak:8080`.
 Les endpoints du serveur distant doivent être accessibles depuis le navigateur
 pour la connexion, et depuis Studio pour les échanges OIDC.
 
-Le client Keycloak doit autoriser le callback
-`https://votre-domaine/mviewerstudio/auth/callback`, ou
-`http://localhost/mviewerstudio/auth/callback` pour un test local.
-Autoriser également le retour après déconnexion vers
-`https://votre-domaine/mviewer/` (ou `http://localhost/mviewer/` en local).
+Configurer ensuite les URL de retour autorisées dans le client Keycloak :
+
+| Retour | Site distant | Test local |
+|---|---|---|
+| Après connexion | `https://votre-domaine/mviewerstudio/auth/callback` | `http://localhost/mviewerstudio/auth/callback` |
+| Après déconnexion | `https://votre-domaine/mviewer/` | `http://localhost/mviewer/` |
+
 Les claims doivent correspondre au contrôle d'accès configuré par
 `MVIEWERSTUDIO_AUTHLIB_ALLOWED_GROUPS` (par défaut `MVIEWER_ACCESS`).
 
-Démarrer :
+Une fois la configuration enregistrée, démarrer Studio :
 
 ```bash
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile studio up -d --build
 ```
 
 ## Passer du serveur local au serveur distant
+
+Si Keycloak fonctionne déjà localement, commencer par l’arrêter :
 
 ```bash
 docker compose --env-file docker/.env.docker -f docker/docker-compose.yml --profile keycloak stop keycloak

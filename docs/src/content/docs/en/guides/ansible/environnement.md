@@ -3,9 +3,8 @@ title: "Adapt to your environment"
 description: "Customize the inventory, variables, PostgreSQL, GeoServer and paths for an Ansible deployment."
 ---
 
-- Run commands from `ansible/` to load `ansible.cfg` and its local modules.
-
-- For the full procedure, see [Installation](/mviewer-galaxy/en/guides/installation-ansible/).
+Run commands from `ansible/` to load `ansible.cfg` and its local modules. For the full procedure,
+see [Installation](/mviewer-galaxy/en/guides/installation-ansible/).
 
 ## Choose the right file
 
@@ -17,9 +16,8 @@ description: "Customize the inventory, variables, PostgreSQL, GeoServer and path
 | `secrets.vault.yml` | PostgreSQL and GeoServer credentials, Studio session key and optional OIDC/SSH/sudo secrets |
 | `roles/postgres/templates/pg_hba.conf.j2` | PostgreSQL access rules to prepare before installation |
 
-- Variables passed with `-e` take precedence over playbook values.
-
-- Ansible reads `secrets.vault.yml` on the control machine without executing it through a shell.
+Variables passed with `-e` take precedence over playbook values. Ansible reads `secrets.vault.yml`
+on the control machine without executing it through a shell.
 
 ## Variables by application
 
@@ -33,11 +31,12 @@ description: "Customize the inventory, variables, PostgreSQL, GeoServer and path
 | `group_vars/all/geoserver.yml` | Version, archive checksum, Java, paths, ports and PostGIS catalog |
 | `group_vars/all/geoserver_extensions.yml` | Extension list with URLs and SHA-256 checksums |
 
-- Both main playbooks explicitly load these files through `vars_files`, including when using a different inventory.
+Both main playbooks explicitly load these files through `vars_files`, including when using a
+different inventory. Keep deployment overrides in `site.yml`, loaded with `-e @site.yml`. Extra
+variables override the supplied values; when several `-e @…` files define the same variable, the
+last file takes precedence.
 
-- Keep deployment overrides in `site.yml`, loaded with `-e @site.yml`. Extra variables override the supplied values; when several `-e @…` files define the same variable, the last file takes precedence.
-
-- Only the reusable `logging` role retains internal defaults in `roles/logging/defaults/main.yml`.
+Only the reusable `logging` role retains internal defaults in `roles/logging/defaults/main.yml`.
 
 ## SSH connection and public domain
 
@@ -76,13 +75,11 @@ galaxy_public_scheme: http
 | `geoserver_port` | Internal Jetty port; `8080` by default. |
 | `galaxy_public_scheme` | Public `http` or `https` scheme forwarded to applications by nginx. |
 
-- Nginx serves `/accueil/`, `/header/`, `/catalogue/`, `/mviewer/`, `/mviewerstudio/` and `/geoserver/`.
+Nginx serves `/accueil/`, `/header/`, `/catalogue/`, `/mviewer/`, `/mviewerstudio/` and
+`/geoserver/`. Studio and GeoServer listen locally by default.
 
-- Studio and GeoServer listen locally by default.
-
-- Behind a TLS terminator, use `galaxy_public_scheme: https`.
-
-- This variable does not install a certificate.
+Behind a TLS terminator, use `galaxy_public_scheme: https`. This variable does not install a
+certificate.
 
 ## One Vault for application secrets
 
@@ -95,15 +92,16 @@ galaxy_public_scheme: http
 | `mviewerstudio_oidc_client_secret` | Full deployment in `authlib` mode, together with the issuer and client ID |
 | `ansible_password`, `ansible_become_password` | Optional SSH/sudo passwords, if required for connection |
 
-- Copy `secrets.example.yml` once, fill in the required values and encrypt it with `ansible-vault encrypt secrets.vault.yml`.
+Copy `secrets.example.yml` once, fill in the required values and encrypt it with `ansible-vault encrypt secrets.vault.yml`. For later changes, use `ansible-vault edit secrets.vault.yml`; keep the
+existing secrets and database identifiers.
 
-- For later changes, use `ansible-vault edit secrets.vault.yml`; keep the existing secrets and database identifiers.
+Load it explicitly with `-e @secrets.vault.yml --ask-vault-pass`. The `.vault.yml` suffix alone does
+not encrypt a file or make Ansible load it. Use separate Vault files for separate environments,
+selecting the matching inventory and Vault at deployment time.
 
-- Load it explicitly with `-e @secrets.vault.yml --ask-vault-pass`. The `.vault.yml` suffix alone does not encrypt a file or make Ansible load it.
-
-- Use separate Vault files for separate environments, selecting the matching inventory and Vault at deployment time.
-
-- Secret-bearing tasks use `no_log`; Studio environment rendering also disables `--diff` and writes a root-only `0600` file under `/etc/mviewerstudio/` (`0700`). Vault encryption protects the source file on the control machine.
+Secret-bearing tasks use `no_log`; Studio environment rendering also disables `--diff` and writes a
+root-only `0600` file under `/etc/mviewerstudio/` (`0700`). Vault encryption protects the source
+file on the control machine.
 
 ## GIS database and network access
 
@@ -121,43 +119,53 @@ postgres_password: ""
 | `postgres_username` | SQL account owning the database and `public` schema; `usersig` is the default. |
 | `postgres_password` | Required SQL password to fill in; do not leave it empty. |
 
-- Enter a password.
+Enter the password before encrypting the file. Database and user names accept
+1 to 63 lowercase letters, digits and underscores, without a leading digit.
+Values follow YAML syntax: `$`, `%`, `#` and `=` remain literal. For strings
+containing special characters, use single quotes and double embedded single quotes.
 
-- Database and user names accept 1 to 63 lowercase letters, digits and underscores, without a leading digit.
+Then encrypt the file with `ansible-vault encrypt secrets.vault.yml` and load it
+with `-e @secrets.vault.yml --ask-vault-pass`. Use
+`ansible-vault edit secrets.vault.yml` for later changes.
 
-- Values may be quoted.
+Set the server and network access parameters in `site.yml`:
 
-- `$`, `%`, `#` and `=` remain literal.
+| Setting | Default | Purpose |
+|---|---|---|
+| `postgres_port` | See `group_vars/all/postgres.yml` | Port of the local PostgreSQL cluster to configure. |
+| `postgres_socket_dir` | See `group_vars/all/postgres.yml` | Socket of the local PostgreSQL server. |
+| `postgres_install` | `true` | Set to `false` to reuse installed PostgreSQL/PostGIS without installing their packages. |
+| `postgres_minimum_version` | `14` | Minimum PostgreSQL major version. |
+| `postgres_minimum_postgis_version` | `3` | Minimum PostGIS version. |
+| `postgres_allowed_clients` | `[]` | Allowed remote clients in CIDR format, for example `[192.0.2.10/32, 10.0.0.0/24]`. |
+| `postgres_listen_addresses` | `['127.0.0.1', '::1']` | Server interfaces to listen on; add `192.0.2.20`, for example, for a network interface. |
 
-- Values follow YAML syntax; use single quotes for literal strings containing special characters and double any embedded single quote.
+Before installing packages, the role detects the cluster on `postgres_port` and
+keeps its major version. Only that cluster is started and configured; a port
+mismatch stops deployment. With `postgres_install: false`, a missing cluster also
+stops check mode, and the `check` tag excludes PostgreSQL/PostGIS packages from
+its APT check. Ansible still manages versions, the database, SQL credentials,
+logging and network access.
 
-- Encrypt with `ansible-vault encrypt secrets.vault.yml`, then load with `-e @secrets.vault.yml --ask-vault-pass`. Edit it with `ansible-vault edit secrets.vault.yml`.
+Versions are checked before SQL writes. An incompatible version stops deployment
+without automatic migration or extension upgrade. An existing database is reused,
+and PostGIS is enabled only if absent. SQL credentials and ownership of the
+database and `public` schema are reconciled with the configuration; existing
+tables retain their own owners.
 
-- `postgres_port` and `postgres_socket_dir` select the local PostgreSQL server to configure.
+To allow remote connections, configure clients, listening interfaces and the
+firewall together. `postgres_listen_addresses` contains server addresses; keep
+loopback if GeoServer uses it. Changing interfaces restarts the affected cluster.
 
-- Set `postgres_install: false` in `site.yml` to reuse PostgreSQL/PostGIS already installed on the target, without installing their packages. The default is `true`. A missing cluster stops deployment even in check mode. Version checks, database creation/reuse, SQL credentials, logging and network configuration remain managed by Ansible. The `check` tag excludes PostgreSQL/PostGIS packages from its APT check when this option is false.
+The role replaces the whole `pg_hba.conf` file using the configured template.
+The default template preserves local administration and inserts
+`postgres_allowed_clients` before the `reject` rules for the SIG database and
+user. A custom template must include the required rules and handle this variable
+explicitly.
 
-- Before installing packages, the role detects an existing cluster on `postgres_port` and keeps its major version. Only that cluster is started and configured; a port mismatch stops deployment.
-
-- The minimum versions are `postgres_minimum_version: 14` and `postgres_minimum_postgis_version: 3`, configurable in `site.yml`. Versions are checked before SQL writes. An incompatible version stops deployment without automatic migration or extension upgrade. An existing database is reused; PostGIS is enabled only if absent. SQL credentials and database/schema ownership are still reconciled.
-
-- Set `postgres_allowed_clients` in `site.yml` to a list of client IPs/networks in CIDR format, such as `[192.0.2.10/32, 10.0.0.0/24]`. The default is `[]` (no remote clients).
-
-- The role replaces the whole `pg_hba.conf` file with this template: keep local administration and include any required rules.
-
-- The default template inserts configured clients before the `reject` rules for the SIG database and user. A custom template must handle `postgres_allowed_clients` itself.
-
-- Set `postgres_listen_addresses` to the server interfaces, for example `['127.0.0.1', '::1', '192.0.2.20']`. These are server addresses, not allowed client IPs. The default is `['127.0.0.1', '::1']` (local interfaces only). Keep loopback if GeoServer uses it; changing interfaces restarts the affected cluster.
-
-- Configure the firewall for the desired access.
-
-- The SQL user owns the database and the `public` schema.
-
-- To change the password, run `ansible-vault edit secrets.vault.yml` and rerun the full deployment to update both PostgreSQL and GeoServer.
-
-- Changing a database name does not migrate the old database's data.
-
-- Existing tables retain their own owners.
+To change the password, edit Vault and rerun the full deployment to update both
+PostgreSQL and GeoServer. Changing a database name does not migrate the old
+database’s data.
 
 ## GeoServer and Studio
 
@@ -177,19 +185,21 @@ mviewerstudio_auth_mode: public
 | `geoserver_postgres_port` | SQL port used by the GeoServer store; must match the PostgreSQL server port. |
 | `mviewerstudio_auth_mode` | `public` allows access without signing in; `authlib` enables OIDC. |
 
-- The GeoServer role creates the default workspace and a store connected to the database from `secrets.vault.yml`, without publishing layers.
+The GeoServer role creates the default workspace and a store connected to the database from
+`secrets.vault.yml`, without publishing layers.
 
-- Supply `geoserver_admin_username` and `geoserver_admin_password` in Vault from the first installation. By default these are existing credentials. With `geoserver_manage_admin: true`, they are the desired credentials; provide the current password in `geoserver_bootstrap_admin_password` for the first migration. The old account (`geoserver_bootstrap_admin_username`, default `admin`) is removed after the new administrator is verified, unless `geoserver_remove_bootstrap_admin: false`. See [administrator replacement](/mviewer-galaxy/en/guides/installation-ansible/#automatically-replace-the-geoserver-administrator).
+Supply `geoserver_admin_username` and `geoserver_admin_password` in Vault from the first
+installation. By default these are existing credentials. With `geoserver_manage_admin: true`, they
+are the desired credentials; provide the current password in `geoserver_bootstrap_admin_password`
+for the first migration. The old account (`geoserver_bootstrap_admin_username`, default `admin`) is
+removed after the new administrator is verified, unless `geoserver_remove_bootstrap_admin: false`.
+See [administrator
+replacement](/mviewer-galaxy/en/guides/installation-ansible/#automatically-replace-the-geoserver-administrator).
+The role uses this password without changing it.
 
-- The role uses this password without changing it.
-
-- Studio always requires `mviewerstudio_secret_key`.
-
-- For OIDC, set `mviewerstudio_auth_mode: authlib`.
-
-- Configure the issuer, client and secret through `mviewerstudio_oidc_*`.
-
-- The callback must match the domain, public scheme and `mviewerstudio_url_prefix`.
+Studio always requires `mviewerstudio_secret_key`. For OIDC, set `mviewerstudio_auth_mode: authlib`.
+Configure the issuer, client and secret through `mviewerstudio_oidc_*`. The callback must match the
+domain, public scheme and `mviewerstudio_url_prefix`.
 
 ## Install without the home portal
 
@@ -221,19 +231,26 @@ as Jinja templates.
 | `header/` | `galaxy_header_dir` | `/header/` |
 | `catalogue/` | `galaxy_catalogue_dir` | `/catalogue/` |
 
-- Edit `header/config.js` for branding and navigation, `home/config.js` for the hero image and `catalogue/data.json` for maps and favorites.
+Edit `header/config.js` for branding and navigation, `home/config.js` for the hero image and
+`catalogue/data.json` for maps and favorites.
 
-- When the catalogue is empty, the home page links to `/apps/default.xml`. The `nginx` role provisions it from `resources/mviewer/apps/default.xml` only if missing. Existing maps are preserved; set `mviewer_default_map_source` to use a different initial example.
+When the catalogue is empty, the home page links to `/apps/default.xml`. The `nginx` role provisions
+it from `resources/mviewer/apps/default.xml` only if missing. Existing maps are preserved; set
+`mviewer_default_map_source` to use a different initial example. Override `galaxy_home_source_dir`,
+`galaxy_header_source_dir` and `galaxy_catalogue_source_dir` in `site.yml` when using different
+local source directories.
 
-- Override `galaxy_home_source_dir`, `galaxy_header_source_dir` and `galaxy_catalogue_source_dir` in `site.yml` when using different local source directories.
+On an installed server, run `ansible-playbook playbooks/update_home.yml -e @site.yml --ask-become-pass` to update the home page, shared header and catalogue. Omit the site file if
+absent; load Vault only if connection passwords require it. Add `--check --diff` to preview changes.
+This playbook copies static files only and requires no service restart. Reload the page to see
+changes. Use `playbooks/install.yml --tags nginx` when nginx routes or configuration also need
+updating.
 
-- On an installed server, run `ansible-playbook playbooks/update_home.yml -e @site.yml --ask-become-pass` to update the home page, shared header and catalogue. Omit the site file if absent; load Vault only if connection passwords require it. Add `--check --diff` to preview changes.
-
-- This playbook copies static files only and requires no service restart. Reload the page to see changes. Use `playbooks/install.yml --tags nginx` when nginx routes or configuration also need updating.
-
-- The Studio link points directly to `/mviewerstudio/`. If its prefix is customized, update `header/config.js`, `home/index.html` and `catalogue/index.html`. The `/portal/login`, `/portal/logout` and `/portal/session` routes use the configured Studio prefix.
-
-- For OIDC, allow the public `https://your-domain/accueil/` post-logout redirect. A full deployment updates the Studio environment so anonymous visitors return to the home page.
+The Studio link points directly to `/mviewerstudio/`. If its prefix is customized, update
+`header/config.js`, `home/index.html` and `catalogue/index.html`. The `/portal/login`,
+`/portal/logout` and `/portal/session` routes use the configured Studio prefix. For OIDC, allow the
+public `https://your-domain/accueil/` post-logout redirect. A full deployment updates the Studio
+environment so anonymous visitors return to the home page.
 
 ## Add or update GeoServer extensions
 
@@ -379,17 +396,14 @@ creating a raster store. OGC API Features is served at `/geoserver/ogc/features/
 | `geoserver_data_dir` | `/srv/data/geoserver/datadir` | GeoServer catalog, data and security configuration |
 | `galaxy_logs_dir` | `/srv/logs` | Log root with one directory per application |
 
-- Mviewer links, nginx and Studio permissions follow these variables.
+Mviewer links, nginx and Studio permissions follow these variables. Back up the existing data
+directories. Move existing data before changing paths: the playbook does not migrate data
+automatically.
 
-- Back up the existing data directories.
+Pin `mviewer_version` and `mviewerstudio_version` to tags or SHAs for reproducible deployments. For
+GeoServer, update `geoserver_version` together with `geoserver_archive_checksum`.
 
-- Move existing data before changing paths: the playbook does not migrate data automatically.
-
-- Pin `mviewer_version` and `mviewerstudio_version` to tags or SHAs for reproducible deployments.
-
-- For GeoServer, update `geoserver_version` together with `geoserver_archive_checksum`.
-
-- `logging_rotate` sets the number of retained log archives (14 by default).
+`logging_rotate` sets the number of retained log archives (14 by default).
 
 ## Run a single role or upgrade
 
@@ -400,8 +414,9 @@ ansible-playbook playbooks/install.yml --tags geoserver -e @site.yml -e @secrets
 ansible-playbook playbooks/upgrade_mviewer.yml -e @site.yml --ask-become-pass
 ```
 
-- Omit `-e @site.yml` if no site file was created, and `--ask-become-pass` when sudo does not require a password.
+Omit `-e @site.yml` if no site file was created, and `--ask-become-pass` when sudo does not require
+a password.
 
-- The `postgres` and `geoserver` tags do not require Studio secrets. GeoServer needs an existing PostGIS database; run `postgres` first if necessary.
-
-- Checks and Mviewer upgrades need no application secrets; load Vault if it contains the SSH/sudo passwords required for connection.
+The `postgres` and `geoserver` tags do not require Studio secrets. GeoServer needs an existing
+PostGIS database; run `postgres` first if necessary. Checks and Mviewer upgrades need no application
+secrets; load Vault if it contains the SSH/sudo passwords required for connection.

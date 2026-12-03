@@ -10,12 +10,11 @@ Il partage le noyau de l'hôte ; il ne valide donc pas tous les comportements d'
 ## Préparer le poste de contrôle
 
 - Utiliser un hôte Linux avec Docker Engine, cgroups v2 et les droits d'accès au démon Docker. Cette procédure vise Docker classique ; Docker rootless et Docker Desktop ne sont pas couverts.
-
 - Installer Ansible Core 2.16+, Python 3 et le client OpenSSH sur ce poste.
-
 - Cloner le dépôt et disposer d'un accès réseau aux dépôts APT, Git et aux téléchargements des applications.
 
-- Exécuter les premières commandes à la racine du dépôt, dans le même terminal pour conserver `MVIEWER_TEST_DIR`.
+Une fois ces prérequis réunis, exécuter les premières commandes à la racine du
+dépôt. Conserver le même terminal pour réutiliser `MVIEWER_TEST_DIR` aux étapes suivantes.
 
 Le conteneur utilise `--privileged` pour exécuter systemd. Réserver cette cible à un poste de développement de confiance : ce mode donne des droits étendus sur l'hôte. Voir la [documentation Docker](https://docs.docker.com/reference/cli/docker/container/run/#privileged).
 
@@ -211,13 +210,12 @@ docker exec --user postgres mviewer-galaxy-ansible-test \
   psql -d donneessig --command='SELECT PostGIS_Full_Version();'
 ```
 
-- `nginx`, `mviewerstudio`, `geoserver`, `postgresql` : services installés par les rôles.
-
-- `logrotate.timer` : planification de la rotation des journaux.
-
-- `donneessig` : base SIG créée pour le test.
-
-- `PostGIS_Full_Version()` : confirme la présence et la version de PostGIS dans cette base.
+| Élément | Vérification |
+|---|---|
+| `nginx`, `mviewerstudio`, `geoserver`, `postgresql` | Services installés par les rôles, à vérifier avec `systemctl`. |
+| `logrotate.timer` | Planification de la rotation des journaux. |
+| `donneessig` | Base SIG créée pour le test. |
+| `PostGIS_Full_Version()` | Confirme la présence et la version de PostGIS dans cette base. |
 
 Les données et les journaux utilisent les [répertoires de l'installation native](/mviewer-galaxy/guides/installation-ansible/#install-components).
 
@@ -229,13 +227,15 @@ docker exec mviewer-galaxy-ansible-test systemctl status ssh --no-pager
 docker info --format '{{.CgroupVersion}} {{.CgroupDriver}}'
 ```
 
-- `ssh` : service nécessaire à la connexion Ansible.
+| Élément | Résultat attendu |
+|---|---|
+| `ssh` | Service actif pour permettre la connexion Ansible. |
+| `CgroupVersion` | Valeur `2` pour la configuration décrite ici. |
 
-- `CgroupVersion` : doit afficher `2` pour la configuration décrite ici.
-
-- Si systemd ne démarre pas, vérifier le mode Docker et les options de lancement avant d'exécuter Ansible : la cible doit fournir `/run/systemd/system`.
-
-- Si les ports 2222 ou 8088 sont occupés, adapter les ports publiés ; répercuter le port SSH dans `ansible_port` et le port HTTP dans les URL.
+Si systemd ne démarre pas, vérifier le mode Docker et les options de lancement
+avant d’exécuter Ansible : la cible doit fournir `/run/systemd/system`.
+Si les ports 2222 ou 8088 sont occupés, adapter les ports publiés, puis répercuter
+le port SSH dans `ansible_port` et le port HTTP dans les URL.
 
 Pour les erreurs d'installation ou les journaux applicatifs, consulter le [Dépannage Ansible](/mviewer-galaxy/guides/ansible/depannage/).
 
@@ -247,8 +247,9 @@ rm -rf "${MVIEWER_TEST_DIR:?}"
 unset MVIEWER_TEST_DIR
 ```
 
-- `mviewer-galaxy-ansible-test` : sa suppression efface les applications, la base et les données contenues dans cette cible sans volumes.
-
-- `MVIEWER_TEST_DIR` : sa suppression retire les clés SSH, les secrets et l'inventaire de test du poste de contrôle.
+La suppression du conteneur `mviewer-galaxy-ansible-test` efface les applications,
+la base et les données de cette cible, qui n’utilise pas de volumes. Supprimer
+également `MVIEWER_TEST_DIR` retire les clés SSH, les secrets et l’inventaire de
+test du poste de contrôle.
 
 L'image Docker reste disponible pour recommencer avec une cible neuve.

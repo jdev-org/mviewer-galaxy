@@ -10,12 +10,11 @@ It shares the host kernel, so it does not validate every aspect of a VM or physi
 ## Prepare the control machine
 
 - Use Linux with Docker Engine, cgroups v2 and access to the Docker daemon. This procedure targets regular Docker; rootless Docker and Docker Desktop are outside its scope.
-
 - Install Ansible Core 2.16+, Python 3 and the OpenSSH client on the control machine.
-
 - Clone the repository and provide network access to APT repositories, Git repositories and application downloads.
 
-- Start at the repository root and keep the same terminal open to preserve `MVIEWER_TEST_DIR`.
+Once these prerequisites are met, run the first commands from the repository
+root. Keep the same terminal open to reuse `MVIEWER_TEST_DIR` in the following steps.
 
 The container uses `--privileged` to run systemd. Use a trusted development machine: this mode grants extensive host privileges. See the [Docker documentation](https://docs.docker.com/reference/cli/docker/container/run/#privileged).
 
@@ -211,13 +210,12 @@ docker exec --user postgres mviewer-galaxy-ansible-test \
   psql -d donneessig --command='SELECT PostGIS_Full_Version();'
 ```
 
-- `nginx`, `mviewerstudio`, `geoserver`, `postgresql`: services installed by the roles.
-
-- `logrotate.timer`: schedules log rotation.
-
-- `donneessig`: GIS database created for the test.
-
-- `PostGIS_Full_Version()`: confirms the presence and version of PostGIS in this database.
+| Item | Check |
+|---|---|
+| `nginx`, `mviewerstudio`, `geoserver`, `postgresql` | Services installed by the roles; check them with `systemctl`. |
+| `logrotate.timer` | Schedules log rotation. |
+| `donneessig` | GIS database created for the test. |
+| `PostGIS_Full_Version()` | Confirms the presence and version of PostGIS in this database. |
 
 Data and logs use the [native installation directories](/mviewer-galaxy/en/guides/installation-ansible/#install-components).
 
@@ -229,13 +227,15 @@ docker exec mviewer-galaxy-ansible-test systemctl status ssh --no-pager
 docker info --format '{{.CgroupVersion}} {{.CgroupDriver}}'
 ```
 
-- `ssh`: service required for the Ansible connection.
+| Item | Expected result |
+|---|---|
+| `ssh` | Active service to allow the Ansible connection. |
+| `CgroupVersion` | Value `2` for this setup. |
 
-- `CgroupVersion`: must show `2` for this setup.
-
-- If systemd fails to start, check the Docker mode and startup options before running Ansible: the target must provide `/run/systemd/system`.
-
-- If ports 2222 or 8088 are busy, change the published ports; update `ansible_port` for SSH and the URLs for HTTP accordingly.
+If systemd fails to start, check the Docker mode and startup options before
+running Ansible: the target must provide `/run/systemd/system`. If ports 2222
+or 8088 are busy, change the published ports, then update `ansible_port` for SSH
+and the HTTP URLs accordingly.
 
 For installation failures or application logs, see [Ansible troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/).
 
@@ -247,8 +247,9 @@ rm -rf "${MVIEWER_TEST_DIR:?}"
 unset MVIEWER_TEST_DIR
 ```
 
-- `mviewer-galaxy-ansible-test`: deleting this container removes its applications, database and data because this setup uses no volumes.
-
-- `MVIEWER_TEST_DIR`: deleting this directory removes the SSH keys, secrets and test inventory from the control machine.
+Deleting the `mviewer-galaxy-ansible-test` container removes its applications,
+database and data because this target uses no volumes. Deleting
+`MVIEWER_TEST_DIR` also removes the SSH keys, secrets and test inventory from
+the control machine.
 
 The Docker image remains available to start again with a fresh target.

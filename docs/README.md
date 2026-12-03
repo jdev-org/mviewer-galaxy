@@ -65,13 +65,22 @@ sélectionner **Pages → Source → GitHub Actions**.
 
 Chaque page Markdown contient un frontmatter `title` et `description`.
 
-- Expliquer dans un tableau ou une liste les valeurs propres au déploiement : inventaire, variables, fichiers, services et paramètres SQL ou CORS.
+Les pages suivent une forme de guide : présenter l’objectif, les prérequis,
+puis les étapes de configuration et les vérifications attendues. Employer un ton
+naturel et direct, avec l’infinitif pour les consignes en français.
 
-- Éviter les explications génériques des commandes du terminal Linux, comme `cd`, `cp`, `chmod`, `sudo` ou `tail`.
+Relier les phrases et les étapes pour expliquer quand et pourquoi agir. Regrouper
+les explications liées dans des paragraphes courts ; réserver les listes aux
+étapes, aux choix et aux vérifications qui gagnent à être présentés séparément.
 
-- Présenter chaque explication sur une ligne de tableau ou une puce distincte.
+Pour décrire des paramètres, privilégier un tableau avec le nom, la valeur par
+défaut ou un exemple, et l’usage. Préciser le fichier à modifier avant le tableau,
+puis fournir un bloc de configuration ou une commande lorsque cela aide à appliquer
+les réglages. Conserver les tableaux existants lorsqu’ils facilitent la lecture.
 
-- Séparer les consignes par des lignes vides pour éviter les paragraphes qui enchaînent plusieurs instructions.
+Expliquer les valeurs propres au déploiement : inventaire, variables, fichiers,
+services et paramètres SQL ou CORS. Éviter les explications génériques des
+commandes du terminal Linux, comme `cd`, `cp`, `chmod`, `sudo` ou `tail`.
 
 La navigation est définie dans `astro.config.mjs` ; les guides Keycloak et les
 pages de référence sont générés à partir des dossiers, dans l’ordre de `sidebar.order`.

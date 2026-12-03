@@ -11,7 +11,9 @@ This guide covers Docker. For a native installation with systemd,
 PostgreSQL/PostGIS and GeoServer, follow the
 [installation guide](/mviewer-galaxy/en/guides/installation-ansible/).
 
-Use Docker with the Compose plugin. The `mviewer/` and `mviewerstudio/` directories provide the applications; Studio is built from `mviewerstudio/docker/Dockerfile`.
+Before you begin, check that Docker and the Compose plugin are available.
+The `mviewer/` and `mviewerstudio/` directories provide the applications; Studio
+is built from `mviewerstudio/docker/Dockerfile`.
 
 Configure the following files:
 
@@ -36,11 +38,19 @@ Mviewer and nginx always start. The `keycloak`, `geoserver`, `postgres` and
 | Existing Keycloak, GeoServer and PostgreSQL | None |
 | Add Mviewer Studio to any deployment | Add `studio` |
 
-- For local GeoServer, follow the [GeoServer and PostGIS guide](/mviewer-galaxy/en/guides/geoserver-docker/) to configure database credentials and the OIDC secret. The profile automatically prepares `sec-oidc` in the mount and configures the Keycloak filter after startup.
+Once you have chosen your profiles, prepare the database credentials and OIDC
+secret for local GeoServer by following the
+[GeoServer and PostGIS guide](/mviewer-galaxy/en/guides/geoserver-docker/).
+The profile automatically prepares `sec-oidc` in the mount and configures the
+Keycloak filter after startup.
 
-- If Studio is enabled, configure Authlib for [local Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/local/) or [existing Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/distant/).
+If Studio is also enabled, configure Authlib for
+[local Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/local/) or
+[existing Keycloak](/mviewer-galaxy/en/guides/authentification/keycloak/distant/).
 
-- Existing services keep their own URLs: set the Keycloak issuer in Authlib, GeoServer service URLs in maps and Studio, and database access in the GeoServer catalogue.
+For existing services, keep their own URLs: set the Keycloak issuer in Authlib,
+GeoServer service URLs in maps and Studio, and database access in the GeoServer
+catalogue.
 
 ## Start the services
 
@@ -84,9 +94,11 @@ you no longer want to run locally.
 The root URL `/` redirects to `/mviewer/`. Routes for disabled local services
 return a proxy error; use the existing services’ own URLs.
 
-- [Studio](http://localhost/mviewerstudio/) with the `studio` profile
-- [Mviewer](http://localhost/mviewer/)
-- [GeoServer](http://localhost/geoserver/web/) with the `geoserver` profile
-- [Local Keycloak administration](http://localhost/keycloak/admin/) with the `keycloak` profile
+| Application | Local address | Required profile |
+|---|---|---|
+| Mviewer | [Open Mviewer](http://localhost/mviewer/) | Always enabled |
+| Studio | [Open Studio](http://localhost/mviewerstudio/) | `studio` |
+| GeoServer | [Open GeoServer](http://localhost/geoserver/web/) | `geoserver` |
+| Keycloak administration | [Open the console](http://localhost/keycloak/admin/) | `keycloak` |
 
 These URLs use HTTP port `80`. For a different port, also update the public URLs and the allowed redirects in Keycloak.

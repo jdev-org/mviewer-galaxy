@@ -85,24 +85,25 @@ POSTGRES_LISTEN_ADDRESSES=*
 POSTGRES_ALLOWED_CLIENTS=samenet
 ```
 
-`POSTGRES_LISTEN_ADDRESSES` controls the **container interfaces** used by
-PostgreSQL (`listen_addresses` in `postgresql.conf`). Use `*` to allow GeoServer
-to reach PostgreSQL over the Docker network, or a comma-separated list of local
-interface IPs, such as `127.0.0.1,::1`. Client IPs do not belong in this variable.
+These two settings control complementary aspects of network access:
 
-`POSTGRES_ALLOWED_CLIENTS` controls the **client IPs or CIDR networks** allowed
-in `pg_hba.conf`, separated by commas or spaces. For example:
+| Setting | Default | Purpose |
+|---|---|---|
+| `POSTGRES_LISTEN_ADDRESSES` | `*` | Container interfaces PostgreSQL listens on (`listen_addresses` in `postgresql.conf`). Keep `*` for GeoServer access over Docker, or provide comma-separated local IPs such as `127.0.0.1,::1`. |
+| `POSTGRES_ALLOWED_CLIENTS` | `samenet` | Client IPs or CIDR networks allowed in `pg_hba.conf`, separated by commas or spaces. |
+
+To allow specific clients, adapt this example to your networks, including
+GeoServer’s Docker network:
 
 ```dotenv
 POSTGRES_ALLOWED_CLIENTS=172.18.0.0/16,192.168.1.20,2001:db8::/64
 ```
 
-Replace these example addresses with your networks, including the Docker network
-used by GeoServer. The default `samenet` permits directly connected networks;
-`samehost` permits the server's own addresses. An empty value permits only
-loopback TCP connections. Other clients are rejected, and allowed TCP connections
-require a password with `scram-sha-256`. Local socket administration uses `peer`.
-These network rules apply to all databases and roles.
+Place client IPs in `POSTGRES_ALLOWED_CLIENTS`. The `samenet` value allows directly
+connected networks, while `samehost` allows the server’s own addresses. An empty
+value limits TCP connections to loopback addresses; other clients are rejected.
+Allowed TCP connections require a password with `scram-sha-256`. Local socket
+administration uses `peer`. These network rules apply to all databases and roles.
 
 The startup script generates `/etc/galaxy-postgres/pg_hba.conf` and
 `/etc/galaxy-postgres/postgresql.conf`. The latter includes the existing cluster

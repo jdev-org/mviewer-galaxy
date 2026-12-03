@@ -36,10 +36,17 @@ et [le dépannage](/mviewer-galaxy/guides/ansible/depannage/#https-inaccessible-
 
 ## Déploiement Docker avec un reverse proxy externe
 
-Un nginx existant peut terminer TLS et relayer vers le port HTTP du service
-`proxy`. Transmettre `Host`, `X-Forwarded-For` et `X-Forwarded-Proto: https` pour
-que Studio construise son URL de retour publique. Aligner le callback autorisé
-côté Keycloak.
+Si un nginx existant prend en charge TLS, le configurer pour relayer les requêtes
+vers le port HTTP du service `proxy`. Transmettre les en-têtes suivants afin que
+Studio puisse construire son URL de retour publique :
+
+| En-tête | Valeur à transmettre |
+|---|---|
+| `Host` | Nom d’hôte public de la requête. |
+| `X-Forwarded-For` | Adresse du client, en conservant la chaîne des proxys. |
+| `X-Forwarded-Proto` | `https` lorsque le navigateur utilise HTTPS. |
+
+Autoriser ensuite cette même URL de retour dans le client Keycloak.
 
 Le port publié se règle avec `PROXY_HTTP_PORT` ; le Compose le publie sur les
 interfaces de l'hôte. Le template nginx résout le nom du Keycloak local à la
@@ -76,10 +83,12 @@ Alternative si le nginx déjà déployé est déjà configuré sur le domaine :
 sudo certbot --nginx -d maps.example.org
 ```
 
-Fichiers obtenus en général :
+Une fois le certificat émis, utiliser les fichiers suivants dans nginx :
 
-- `/etc/letsencrypt/live/maps.example.org/fullchain.pem`
-- `/etc/letsencrypt/live/maps.example.org/privkey.pem`
+| Fichier | Contenu |
+|---|---|
+| `/etc/letsencrypt/live/maps.example.org/fullchain.pem` | Certificat et chaîne de certification. |
+| `/etc/letsencrypt/live/maps.example.org/privkey.pem` | Clé privée du certificat. |
 
 Ces certificats restent utilisés par le nginx déjà déployé sur le serveur, pas par la stack Docker applicative.
 
@@ -91,4 +100,5 @@ Let's Encrypt délivre des certificats à durée limitée. Le renouvellement se 
 sudo certbot renew
 ```
 
-Après renouvellement, rechargez le nginx déjà déployé pour qu'il relise les certificats.
+Après le renouvellement, recharger le nginx déjà déployé pour qu’il utilise les
+certificats actualisés.

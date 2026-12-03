@@ -5,9 +5,10 @@ sidebar:
   order: 2
 ---
 
-Cette page concerne le déploiement Docker Compose.
-
-Pour l'installation native, consulter le [Dépannage Ansible](/mviewer-galaxy/guides/ansible/depannage/).
+Pour diagnostiquer un déploiement Docker Compose, commencer par consulter l’état
+des services et leurs journaux, puis suivre la section correspondant au symptôme
+rencontré. Pour une installation native, utiliser le
+[Dépannage Ansible](/mviewer-galaxy/guides/ansible/depannage/).
 
 ## Consulter les journaux
 
@@ -26,8 +27,10 @@ Le contrôle de disponibilité attend l'import du realm avant de démarrer Studi
 
 Comparer l'URL rejetée dans les journaux Keycloak aux URL autorisées pour le client Studio. Vérifier protocole, nom d'hôte, port et chemin :
 
-- connexion : `http://localhost/mviewerstudio/auth/callback` ;
-- retour après déconnexion : `http://localhost/mviewer/`.
+| Retour | URL locale autorisée |
+|---|---|
+| Après connexion | `http://localhost/mviewerstudio/auth/callback` |
+| Après déconnexion | `http://localhost/mviewer/` |
 
 Adapter ces adresses au domaine public pour un déploiement distant. Nginx adapte le retour après déconnexion vers `/mviewer/` en conservant le protocole public.
 

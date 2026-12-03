@@ -5,7 +5,9 @@ sidebar:
   order: 1
 ---
 
-You can adapt the installation to your environment using the variables in these files:
+To adapt the Docker deployment, start by finding the file for each setting in
+the table below. The following sections explain how to load these files and
+check Studio’s configuration.
 
 | File | Settings |
 |---|---|
@@ -16,7 +18,7 @@ You can adapt the installation to your environment using the variables in these 
 
 Keep the same `MVIEWERSTUDIO_URL_PATH_PREFIX` in the proxy and Studio files.
 
-### Understand the two loading mechanisms
+## Understand the two loading mechanisms
 
 The `env_file` setting in a service provides variables to the **container**. For example, nginx receives its settings from:
 
@@ -36,7 +38,7 @@ ports:
 
 Compose defaults are `80` for the port and `1000:1000` for Studio's UID/GID. Variables exported in the terminal take precedence over those loaded with `--env-file`.
 
-### Put the port in the proxy file
+## Put the port in the proxy file
 
 To group the port with the nginx settings, move `PROXY_HTTP_PORT` from `docker/.env.docker` to `docker/.envs-proxy`:
 

@@ -5,7 +5,9 @@ sidebar:
   order: 1
 ---
 
-Vous pouvez adapter l'installation à votre environnement à partir des variables disponibles dans ces fichiers :
+Pour adapter le déploiement Docker, commencer par repérer le fichier qui porte
+chaque réglage. Les sections suivantes expliquent comment charger ces fichiers,
+puis vérifier la configuration de Studio.
 
 | Fichier | Paramètres |
 |---|---|
@@ -16,7 +18,7 @@ Vous pouvez adapter l'installation à votre environnement à partir des variable
 
 Conserver le même `MVIEWERSTUDIO_URL_PATH_PREFIX` dans les fichiers du proxy et de Studio.
 
-### Comprendre les deux chargements
+## Comprendre les deux chargements
 
 `env_file` dans un service fournit des variables au **conteneur**. Par exemple,
 nginx reçoit ses paramètres depuis :
@@ -42,7 +44,7 @@ Les valeurs par défaut du Compose sont `80` pour le port et `1000:1000` pour
 l'UID/GID de Studio. Les variables exportées dans le terminal sont prioritaires
 sur celles chargées par `--env-file`.
 
-### Placer le port dans le fichier du proxy
+## Placer le port dans le fichier du proxy
 
 Pour regrouper le port et les paramètres nginx, déplacer `PROXY_HTTP_PORT` de
 `docker/.env.docker` vers `docker/.envs-proxy` :
