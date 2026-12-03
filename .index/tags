@@ -3815,6 +3815,7 @@ Access the applications	docs/src/content/docs/en/guides/installation-ansible.md	
 Accueil, en-tête et catalogue	docs/src/content/docs/guides/ansible/environnement.md	/^## Accueil, en-tête et catalogue$/;"	s	line:297
 Accès	README.md	/^## Accès$/;"	s	line:60	chapter:mviewer-galaxy
 Accès refusé après connexion	docs/src/content/docs/guides/depannage.md	/^## Accès refusé après connexion$/;"	s	line:44
+Accès réseau	docs/src/content/docs/guides/geoserver-docker.md	/^### Accès réseau$/;"	S	line:79	section:Utiliser le PostgreSQL/PostGIS de la composition
 Accéder aux applications	docs/src/content/docs/guides/installation-ansible.md	/^## Accéder aux applications$/;"	s	line:657
 Activer et démarrer Studio	ansible/roles/mviewerstudio/tasks/main.yml	/^- name: Activer et démarrer Studio$/;"	p	line:114
 Activer et démarrer nginx	ansible/roles/nginx/tasks/main.yml	/^- name: Activer et démarrer nginx$/;"	p	line:35
@@ -3835,6 +3836,7 @@ Apply changes to an installed GeoServer	docs/src/content/docs/en/guides/ansible/
 Arrêter GeoServer avant de modifier ses bibliothèques	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Arrêter GeoServer avant de modifier ses bibliothèques$/;"	p	line:57
 Assembler la distribution GeoServer	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Assembler la distribution GeoServer$/;"	p	line:47
 Attendre le retour de l'interface GeoServer après redémarrage	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Attendre le retour de l'interface GeoServer après redémarrage$/;"	p	line:85
+Automatic Docker PostGIS connection	docs/src/content/docs/en/guides/geoserver-docker.md	/^### Automatic Docker PostGIS connection$/;"	S	line:260	section:Configure the catalogue
 Automatically replace the GeoServer administrator	docs/src/content/docs/en/guides/installation-ansible.md	/^#### Automatically replace the GeoServer administrator$/;"	t	line:310	subsection:Customize the installation""Customize service and application accounts
 Base SIG et accès réseau	docs/src/content/docs/guides/ansible/environnement.md	/^## Base SIG et accès réseau$/;"	s	line:192
 Browse the index	docs/src/content/docs/en/reference/indexation.md	/^## Browse the index$/;"	s	line:63
@@ -3849,7 +3851,7 @@ Certificats TLS	docs/src/content/docs/guides/https.md	/^## Certificats TLS$/;"	s
 Changer de version GeoServer	ansible/README.md	/^### Changer de version GeoServer$/;"	S	line:990	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
 Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:99	chapter:Documentation Mviewer Galaxy
 Check and deploy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Check and deploy$/;"	s	line:497
-Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:251
+Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:311
 Check applications	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Check applications$/;"	s	line:195
 Check prerequisites	docs/src/content/docs/en/guides/installation-ansible.md	/^### Check prerequisites$/;"	S	line:85	section:Prerequisites
 Check services and logs	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Check services and logs$/;"	s	line:71
@@ -3876,9 +3878,10 @@ Configure GeoServer	docs/src/content/docs/en/guides/installation-ansible.md	/^##
 Configure SSH	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure SSH$/;"	s	line:50
 Configure Studio	docs/src/content/docs/en/guides/authentification/keycloak/distant.md	/^## Configure Studio$/;"	s	line:14
 Configure the Studio front end	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Configure the Studio front end$/;"	s	line:160
-Configure the catalogue	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the catalogue$/;"	s	line:212
+Configure the catalogue	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the catalogue$/;"	s	line:258
 Configure the official image and extensions	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Configure the official image and extensions$/;"	s	line:8
 ConfigureOidc	docker/geoserver/ConfigureOidc.java	/^class ConfigureOidc {$/;"	c	line:22
+ConfigurePostgis	docker/geoserver/ConfigurePostgis.java	/^class ConfigurePostgis {$/;"	c	line:23
 Configurer GeoServer	docs/src/content/docs/guides/installation-ansible.md	/^### Configurer GeoServer$/;"	S	line:725	section:CORS : accéder à GeoServer depuis une autre origine
 Configurer HTTPS après l'installation de Galaxy	ansible/playbooks/install.yml	/^- name: Configurer HTTPS après l'installation de Galaxy$/;"	p	line:54
 Configurer HTTPS avec Let's Encrypt	ansible/README.md	/^## Configurer HTTPS avec Let's Encrypt$/;"	s	line:696	chapter:Installer Mviewer Galaxy avec Ansible
@@ -3887,7 +3890,7 @@ Configurer Studio	docs/src/content/docs/guides/authentification/keycloak/distant
 Configurer l'environnement de Studio	ansible/roles/mviewerstudio/tasks/main.yml	/^- name: Configurer l'environnement de Studio$/;"	p	line:93
 Configurer la connexion SSH	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Configurer la connexion SSH$/;"	s	line:50
 Configurer la rotation des journaux de l'application	ansible/roles/logging/tasks/main.yml	/^- name: Configurer la rotation des journaux de l'application$/;"	p	line:36
-Configurer le catalogue	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer le catalogue$/;"	s	line:213
+Configurer le catalogue	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer le catalogue$/;"	s	line:262
 Configurer le catalogue d'un GeoServer Docker ou distant	ansible/playbooks/configure_geoserver.yml	/^- name: Configurer le catalogue d'un GeoServer Docker ou distant$/;"	p	line:2
 Configurer le certificat HTTPS	docs/src/content/docs/guides/ansible/environnement.md	/^## Configurer le certificat HTTPS$/;"	s	line:116
 Configurer le certificat Let's Encrypt et HTTPS	ansible/playbooks/configure_https.yml	/^- name: Configurer le certificat Let's Encrypt et HTTPS$/;"	p	line:2
@@ -3902,6 +3905,7 @@ Configurer les journaux et leur rotation pour nginx	ansible/roles/nginx/tasks/ma
 Configurer l’image officielle et les extensions	docs/src/content/docs/guides/geoserver-docker.md	/^## Configurer l’image officielle et les extensions$/;"	s	line:8
 Confirmer les droits administrateur effectifs	ansible/roles/check/tasks/main.yml	/^- name: Confirmer les droits administrateur effectifs$/;"	p	line:10
 Connection to Keycloak refused	docs/src/content/docs/en/guides/depannage.md	/^## Connection to Keycloak refused$/;"	s	line:19
+Connexion PostGIS automatique avec Docker	docs/src/content/docs/guides/geoserver-docker.md	/^### Connexion PostGIS automatique avec Docker$/;"	S	line:264	section:Configurer le catalogue
 Connexion PostgreSQL refusée	docs/src/content/docs/guides/ansible/depannage.md	/^## Connexion PostgreSQL refusée$/;"	s	line:130
 Connexion SSH et domaine public	docs/src/content/docs/guides/ansible/environnement.md	/^## Connexion SSH et domaine public$/;"	s	line:42
 Connexion refusée vers Keycloak	docs/src/content/docs/guides/depannage.md	/^## Connexion refusée vers Keycloak$/;"	s	line:19
@@ -3937,8 +3941,10 @@ Créer les répertoires statiques du site	ansible/roles/nginx/tasks/static.yml	/
 Créer un espace temporaire de préparation	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Créer un espace temporaire de préparation$/;"	p	line:40
 Customize service and application accounts	docs/src/content/docs/en/guides/installation-ansible.md	/^### Customize service and application accounts$/;"	S	line:284	section:Customize the installation
 Customize the installation	docs/src/content/docs/en/guides/installation-ansible.md	/^## Customize the installation$/;"	s	line:145
+DOCKER_DIR	docker/tests/test_geoserver_postgis.py	/^DOCKER_DIR = Path(__file__).resolve().parents[1]$/;"	v	line:16
+DOCKER_DIR	docker/tests/test_postgres.py	/^DOCKER_DIR = Path(__file__).resolve().parents[1]$/;"	v	line:15
 Data, logs and services	docs/src/content/docs/en/guides/installation-ansible.md	/^## Data, logs and services$/;"	s	line:711
-Default Keycloak and OIDC configuration	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Default Keycloak and OIDC configuration$/;"	s	line:109
+Default Keycloak and OIDC configuration	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Default Keycloak and OIDC configuration$/;"	s	line:155
 Dependencies and versions	docs/src/content/docs/en/guides/installation-ansible.md	/^## Dependencies and versions$/;"	s	line:35
 Diriger la sortie des clusters vers leur journal géré par Debian	ansible/roles/postgres/tasks/main.yml	/^- name: Diriger la sortie des clusters vers leur journal géré par Debian$/;"	p	line:50
 Diriger les journaux des clusters vers le répertoire partagé	ansible/roles/postgres/tasks/main.yml	/^- name: Diriger les journaux des clusters vers le répertoire partagé$/;"	p	line:63
@@ -4001,14 +4007,17 @@ GeoServer client	docs/src/content/docs/en/guides/authentification/keycloak/local
 GeoServer et Studio	docs/src/content/docs/guides/ansible/environnement.md	/^## GeoServer et Studio$/;"	s	line:248
 GeoServer request blocked by CORS	docs/src/content/docs/en/guides/ansible/depannage.md	/^## GeoServer request blocked by CORS$/;"	s	line:191
 GeoServer workspace or store not configured	docs/src/content/docs/en/guides/ansible/depannage.md	/^## GeoServer workspace or store not configured$/;"	s	line:167
-Guides	docker/README.md	/^## Guides$/;"	s	line:75	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
+GeoServerPostgisTests	docker/tests/test_geoserver_postgis.py	/^class GeoServerPostgisTests(unittest.TestCase):$/;"	c	line:21
+Guides	docker/README.md	/^## Guides$/;"	s	line:116	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
 Générer les paramètres de test	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Générer les paramètres de test$/;"	s	line:83
 Générer l’index	docs/src/content/docs/reference/indexation.md	/^## Générer l’index$/;"	s	line:27
 Gérer les cartes depuis un dépôt Git	ansible/README.md	/^## Gérer les cartes depuis un dépôt Git$/;"	s	line:526	chapter:Installer Mviewer Galaxy avec Ansible
 Gérer les services	docs/src/content/docs/guides/exploitation.md	/^## Gérer les services$/;"	s	line:37
 HTTP	docker/geoserver/ConfigureOidc.java	/^    private static final HttpClient HTTP = HttpClient.newBuilder()$/;"	f	line:23	class:ConfigureOidc	file:
+HTTP	docker/geoserver/ConfigurePostgis.java	/^    private static final HttpClient HTTP = HttpClient.newBuilder()$/;"	f	line:24	class:ConfigurePostgis	file:
 HTTPS inaccessible ou certificat invalide	docs/src/content/docs/guides/ansible/depannage.md	/^## HTTPS inaccessible ou certificat invalide$/;"	s	line:183
 Home page, header and catalogue	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Home page, header and catalogue$/;"	s	line:211
+IMAGE	docker/tests/test_geoserver_postgis.py	/^IMAGE = 'docker.osgeo.org\/geoserver:3.0.2'$/;"	v	line:17
 Identifier l'ancien fichier géré par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancien fichier géré par Galaxy$/;"	p	line:7
 Identifier l'ancienne rotation gérée par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancienne rotation gérée par Galaxy$/;"	p	line:45
 Identifier le cluster créé lors d'une première installation	ansible/roles/postgres/tasks/main.yml	/^- name: Identifier le cluster créé lors d'une première installation$/;"	p	line:29
@@ -4041,7 +4050,7 @@ Installer uniquement les bibliothèques nouvelles ou modifiées	ansible/roles/ge
 Invalid redirect uri	docs/src/content/docs/en/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:25
 Invalid redirect uri	docs/src/content/docs/guides/depannage.md	/^## Invalid redirect uri$/;"	s	line:25
 Isoler le site nginx Galaxy	docs/src/content/docs/guides/ansible/environnement.md	/^## Isoler le site nginx Galaxy$/;"	s	line:104
-Keycloak et OIDC par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Keycloak et OIDC par défaut$/;"	s	line:109
+Keycloak et OIDC par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Keycloak et OIDC par défaut$/;"	s	line:158
 Le dossier `.index`	docs/src/content/docs/reference/indexation.md	/^## Le dossier `.index`$/;"	s	line:8
 Le port configuré ne change pas	docs/src/content/docs/guides/depannage.md	/^## Le port configuré ne change pas$/;"	s	line:48
 Lier les répertoires partagés dans Mviewer	ansible/roles/mviewer/tasks/main.yml	/^- name: Lier les répertoires partagés dans Mviewer$/;"	p	line:72
@@ -4069,6 +4078,7 @@ Modifier les identifiants PostgreSQL	ansible/README.md	/^### Modifier les identi
 Modifier les pages	docs/README.md	/^## Modifier les pages$/;"	s	line:49	chapter:Documentation Mviewer Galaxy
 Mviewer Galaxy — Votre territoire, de nouvelles perspectives	home/index.html	/^    <title>Mviewer Galaxy — Votre territoire, de nouvelles perspectives<\/title>$/;"	j	line:8
 Mviewer | Catalogue des cartes	catalogue/index.html	/^    <title>Mviewer | Catalogue des cartes<\/title>$/;"	j	line:6
+Network access	docs/src/content/docs/en/guides/geoserver-docker.md	/^### Network access$/;"	S	line:79	section:Use the Compose PostgreSQL/PostGIS service
 NoRedirect	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^class NoRedirect(urllib.request.HTTPRedirectHandler):$/;"	c	line:15
 Obtenir ou conserver le certificat Let's Encrypt	ansible/roles/nginx/tasks/https.yml	/^- name: Obtenir ou conserver le certificat Let's Encrypt$/;"	p	line:31
 One Vault for application secrets	docs/src/content/docs/en/guides/ansible/environnement.md	/^## One Vault for application secrets$/;"	s	line:87
@@ -4085,6 +4095,7 @@ Personnaliser les comptes de service et applicatifs	docs/src/content/docs/guides
 Placer le port dans le fichier du proxy	docs/src/content/docs/guides/environnement.md	/^### Placer le port dans le fichier du proxy$/;"	S	line:45
 Plan général des étapes d'installation	docs/src/content/docs/guides/installation-ansible.md	/^## Plan général des étapes d'installation$/;"	s	line:19
 PostgreSQL connection refused	docs/src/content/docs/en/guides/ansible/depannage.md	/^## PostgreSQL connection refused$/;"	s	line:130
+PostgresDeploymentTests	docker/tests/test_postgres.py	/^class PostgresDeploymentTests(unittest.TestCase):$/;"	c	line:24
 Prepare network access before installation	docs/src/content/docs/en/guides/installation-ansible.md	/^### Prepare network access before installation$/;"	S	line:426	section:Prepare the GIS database
 Prepare the GIS database	docs/src/content/docs/en/guides/installation-ansible.md	/^## Prepare the GIS database$/;"	s	line:379
 Prepare the GeoServer archive with extensions	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Prepare the GeoServer archive with extensions$/;"	S	line:240	section:Add or update GeoServer extensions
@@ -4128,11 +4139,11 @@ Remove the test environment	docs/src/content/docs/en/guides/ansible/developpeur/
 Remplacer automatiquement l’administrateur GeoServer	ansible/README.md	/^### Remplacer automatiquement l’administrateur GeoServer$/;"	S	line:292	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
 Remplacer automatiquement l’administrateur GeoServer	docs/src/content/docs/guides/installation-ansible.md	/^#### Remplacer automatiquement l’administrateur GeoServer$/;"	t	line:311	subsection:Personnalisation de l’installation""Personnaliser les comptes de service et applicatifs
 Remplacer l'administrateur GeoServer par défaut	ansible/playbooks/geoserver_admin.yml	/^- name: Remplacer l'administrateur GeoServer par défaut$/;"	p	line:2
-Remplacer l’administrateur par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Remplacer l’administrateur par défaut$/;"	s	line:185
+Remplacer l’administrateur par défaut	docs/src/content/docs/guides/geoserver-docker.md	/^## Remplacer l’administrateur par défaut$/;"	s	line:234
 Renewal	docs/src/content/docs/en/guides/https.md	/^### Renewal$/;"	S	line:50	section:TLS certificates
 Renouvellement	docs/src/content/docs/guides/https.md	/^### Renouvellement$/;"	S	line:86	section:Certificats TLS
 Renseigner les valeurs obligatoires	ansible/README.md	/^### Renseigner les valeurs obligatoires$/;"	S	line:252	section:Installer Mviewer Galaxy avec Ansible""5. Renseigner et chiffrer les secrets
-Replace the default administrator	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Replace the default administrator$/;"	s	line:184
+Replace the default administrator	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Replace the default administrator$/;"	s	line:230
 Requête GeoServer bloquée par CORS	docs/src/content/docs/guides/ansible/depannage.md	/^## Requête GeoServer bloquée par CORS$/;"	s	line:227
 Restart geoserver	ansible/roles/geoserver/handlers/main.yml	/^- name: Restart geoserver$/;"	p	line:2
 Restart mviewerstudio	ansible/roles/mviewerstudio/handlers/main.yml	/^- name: Restart mviewerstudio$/;"	p	line:2
@@ -4185,10 +4196,10 @@ Understand the two loading mechanisms	docs/src/content/docs/en/guides/environnem
 Update Mviewer	docs/src/content/docs/en/guides/installation-ansible.md	/^## Update Mviewer$/;"	s	line:774
 Update and keep the index locally	docs/src/content/docs/en/reference/indexation.md	/^## Update and keep the index locally$/;"	s	line:90
 Update the home-page colors and image	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Update the home-page colors and image$/;"	s	line:148
-Use an existing database	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Use an existing database$/;"	s	line:97
+Use an existing database	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Use an existing database$/;"	s	line:143
 Use the Compose PostgreSQL/PostGIS service	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Use the Compose PostgreSQL\/PostGIS service$/;"	s	line:53
 Utiliser le PostgreSQL/PostGIS de la composition	docs/src/content/docs/guides/geoserver-docker.md	/^## Utiliser le PostgreSQL\/PostGIS de la composition$/;"	s	line:53
-Utiliser une base existante	docs/src/content/docs/guides/geoserver-docker.md	/^## Utiliser une base existante$/;"	s	line:97
+Utiliser une base existante	docs/src/content/docs/guides/geoserver-docker.md	/^## Utiliser une base existante$/;"	s	line:146
 VAR_PATTERN	docker/mviewerstudio/render_config.py	/^VAR_PATTERN = re.compile(r"\\$\\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\\}")$/;"	v	line:8
 Valider la configuration avant le démarrage	ansible/roles/nginx/tasks/main.yml	/^- name: Valider la configuration avant le démarrage$/;"	p	line:30
 Valider la liste des extensions et leur version	ansible/roles/geoserver_extensions/tasks/validate.yml	/^- name: Valider la liste des extensions et leur version$/;"	p	line:2
@@ -4204,7 +4215,8 @@ Volumes and permissions	docs/src/content/docs/en/guides/exploitation.md	/^## Vol
 Volumes et permissions	docs/src/content/docs/guides/exploitation.md	/^## Volumes et permissions$/;"	s	line:8
 Votre territoire.De nouvellesperspectives.	home/index.html	/^          <h1 id="hero-title">Votre territoire.<br>De nouvelles<br><em>perspectives.<\/em><\/h1>$/;"	h	line:42
 Vérifier APT et les téléchargements sans modifier les caches du système	ansible/roles/check/tasks/main.yml	/^- name: Vérifier APT et les téléchargements sans modifier les caches du système$/;"	p	line:57
-Vérifier et conserver les données	docs/src/content/docs/guides/geoserver-docker.md	/^## Vérifier et conserver les données$/;"	s	line:251
+Vérifier PostgreSQL et la connexion GeoServer	docker/README.md	/^## Vérifier PostgreSQL et la connexion GeoServer$/;"	s	line:100	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
+Vérifier et conserver les données	docs/src/content/docs/guides/geoserver-docker.md	/^## Vérifier et conserver les données$/;"	s	line:317
 Vérifier l'accès aux dépôts Git depuis la cible	ansible/roles/check/tasks/git.yml	/^- name: Vérifier l'accès aux dépôts Git depuis la cible$/;"	p	line:2
 Vérifier l'accès aux dépôts si Git est installé	ansible/roles/check/tasks/main.yml	/^- name: Vérifier l'accès aux dépôts si Git est installé$/;"	p	line:108
 Vérifier l'archive locale avant toute installation	ansible/roles/geoserver_extensions/tasks/inspect_bundle.yml	/^- name: Vérifier l'archive locale avant toute installation$/;"	p	line:5
@@ -4473,6 +4485,7 @@ auth-link	catalogue/index.html	/^        <a id="auth-link" class="auth-link" hre
 auth-link	home/index.html	/^        <a id="auth-link" class="auth-link" href="\/portal\/login">Se connecter <span aria-hidde/;"	I	line:33
 authLink	header/header.js	/^const authLink = document.getElementById("auth-link");$/;"	C	line:38
 authorization	docker/geoserver/ConfigureOidc.java	/^    private static String authorization;$/;"	f	line:26	class:ConfigureOidc	file:
+authorization	docker/geoserver/ConfigurePostgis.java	/^    private static String authorization;$/;"	f	line:27	class:ConfigurePostgis	file:
 autogenerate	docs/astro.config.mjs	/^                  items: [{ autogenerate: { directory: 'guides\/authentification\/keycloak' } }]/;"	p	line:42	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c20405.anonymousObject752077c20805.anonymousObject752077c20905.anonymousObject752077c20a05
 autogenerate	docs/astro.config.mjs	/^        { label: 'Référence', translations: { en: 'Reference' }, items: [{ autogenerate: { dir/;"	p	line:91	variable:anonymousObject752077c20105.anonymousObject752077c20205.anonymousObject752077c21805.anonymousObject752077c21905
 aws4fetch	docs/package-lock.json	/^        "aws4fetch": "^1.0.20",$/;"	s	line:6572	object:packages.node_modules/unstorage.peerDependencies
@@ -4481,6 +4494,7 @@ axobject-query	docs/package-lock.json	/^        "axobject-query": "^4.1.0",$/;"	
 b	catalogue/css/bootstrap.css	/^b,$/;"	s	line:117
 bail	docs/package-lock.json	/^        "bail": "^2.0.0",$/;"	s	line:6383	object:packages.node_modules/unified.dependencies
 base	docker/geoserver/ConfigureOidc.java	/^    private static String base;$/;"	f	line:25	class:ConfigureOidc	file:
+base	docker/geoserver/ConfigurePostgis.java	/^    private static String base;$/;"	f	line:26	class:ConfigurePostgis	file:
 base	docs/astro.config.mjs	/^  base: '\/mviewer-galaxy',$/;"	p	line:6	variable:anonymousObject752077c20105
 baselayers	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "baselayers": {$/;"	o	line:35	object:app_conf
 baselayers	resources/mviewerstudio/config.json	/^        "baselayers": {$/;"	o	line:32	object:app_conf
@@ -4587,6 +4601,7 @@ character-entities-legacy	docs/package-lock.json	/^        "character-entities-l
 character-entities-legacy	docs/package-lock.json	/^        "character-entities-legacy": "^3.0.0",$/;"	s	line:5497	object:packages.node_modules/parse-entities.dependencies
 character-reference-invalid	docs/package-lock.json	/^        "character-reference-invalid": "^2.0.0",$/;"	s	line:5498	object:packages.node_modules/parse-entities.dependencies
 checksum	ansible/roles/geoserver_extensions/library/galaxy_geoserver_bundle.py	/^def checksum(path):$/;"	f	line:19
+child	docker/geoserver/ConfigurePostgis.java	/^    private static Element child(Element parent, String name) {$/;"	m	line:82	class:ConfigurePostgis	file:
 chokidar	docs/package-lock.json	/^        "chokidar": "^5.0.0",$/;"	s	line:6549	object:packages.node_modules/unstorage.dependencies
 ci-info	docs/package-lock.json	/^        "ci-info": "^4.4.0",$/;"	s	line:2408	object:packages.node_modules/astro.dependencies
 ci-info	docs/package-lock.json	/^        "ci-info": "^4.4.0",$/;"	s	line:411	object:packages.node_modules/@astrojs/telemetry.dependencies
@@ -4670,6 +4685,8 @@ config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:578	
 config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:590	object:clients.1.protocolMappers.7
 config	resources/keycloak/mviewer-realm.json	/^      "config": {$/;"	o	line:605	object:clients.1.protocolMappers.8
 configure	docker/geoserver/ConfigureOidc.java	/^    private static void configure() throws Exception {$/;"	m	line:95	class:ConfigureOidc	file:
+configure	docker/geoserver/ConfigurePostgis.java	/^    private static void configure() throws Exception {$/;"	m	line:91	class:ConfigurePostgis	file:
+configure	docker/tests/test_geoserver_postgis.py	/^    def configure(self, **overrides):$/;"	m	line:58	class:GeoServerPostgisTests
 consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:100	object:clientScopes.1.protocolMappers.0
 consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:112	object:clientScopes.1.protocolMappers.1
 consentRequired	resources/keycloak/mviewer-realm.json	/^          "consentRequired": false,$/;"	b	line:127	object:clientScopes.1.protocolMappers.2
@@ -4810,6 +4827,7 @@ cpu	docs/package-lock.json	/^      "cpu": [$/;"	a	line:977	object:packages.node_
 cpu	docs/package-lock.json	/^      "cpu": [$/;"	a	line:993	object:packages.node_modules/@esbuild/netbsd-x64
 createCards	catalogue/js/catalogue.js	/^function createCards(template, contain) {$/;"	f	line:46
 credentials	docker/geoserver/ConfigureOidc.java	/^    private static String credentials(String user, String password) {$/;"	m	line:39	class:ConfigureOidc	file:
+credentials	docker/geoserver/ConfigurePostgis.java	/^    private static String credentials(String user, String password) {$/;"	m	line:40	class:ConfigurePostgis	file:
 credentials	header/header.js	/^      credentials: "same-origin",$/;"	p	line:45	variable:refreshSession.anonymousObjecta842b8510205
 credentials	resources/keycloak/mviewer-realm.json	/^      "credentials": [$/;"	a	line:639	object:users.0
 credentials	resources/keycloak/mviewer-realm.json	/^      "credentials": [$/;"	a	line:666	object:users.1
@@ -5075,6 +5093,7 @@ dependencies	docs/package-lock.json	/^      "dependencies": {$/;"	o	line:675	obj
 dependencies	docs/package-lock.json	/^      "dependencies": {$/;"	o	line:686	object:packages.node_modules/@emnapi/runtime
 dependencies	docs/package-lock.json	/^      "dependencies": {$/;"	o	line:697	object:packages.node_modules/@emnapi/wasi-threads
 dependencies	docs/package.json	/^  "dependencies": {$/;"	o	line:14
+deploy	docker/tests/test_postgres.py	/^    def deploy(self, database=None, username=None, allowed_clients=None,$/;"	m	line:25	class:PostgresDeploymentTests
 dequal	docs/package-lock.json	/^        "dequal": "^2.0.0"$/;"	s	line:2886	object:packages.node_modules/devlop.dependencies
 description	docs/astro.config.mjs	/^      description: 'Déployer Mviewer Galaxy avec Docker ou Ansible : Mviewer, Studio et GeoServ/;"	p	line:20	variable:anonymousObject752077c20105.anonymousObject752077c20205
 description	home/assets/home.js	/^        description: map.description,$/;"	p	line:42	variable:loadFeaturedMaps.anonymousObject28f4a1530205
@@ -5145,6 +5164,8 @@ display.on.consent.screen	resources/keycloak/mviewer-realm.json	/^        "displ
 displayAll	catalogue/js/catalogue.js	/^function displayAll() {$/;"	f	line:94
 distance	catalogue/js/search.js	/^      distance: 100,$/;"	p	line:31	variable:search._getOptions.options
 dl	catalogue/css/bootstrap.css	/^dl {$/;"	s	line:97
+docker	docker/tests/test_geoserver_postgis.py	/^docker = test_postgres.docker$/;"	v	line:18
+docker	docker/tests/test_postgres.py	/^def docker(*args):$/;"	f	line:18
 dom-serializer	docs/package-lock.json	/^        "dom-serializer": "^2.0.0",$/;"	s	line:2974	object:packages.node_modules/domutils.dependencies
 domains	resources/keycloak/mviewer-realm.json	/^      "domains": [$/;"	a	line:11	object:organizations.0
 domelementtype	docs/package-lock.json	/^        "domelementtype": "^2.3.0"$/;"	s	line:2959	object:packages.node_modules/domhandler.dependencies
@@ -5361,6 +5382,7 @@ engines	docs/package.json	/^  "engines": {$/;"	o	line:11
 entities	docs/package-lock.json	/^        "entities": "^4.2.0"$/;"	s	line:2923	object:packages.node_modules/dom-serializer.dependencies
 entities	docs/package-lock.json	/^        "entities": "^6.0.0"$/;"	s	line:5539	object:packages.node_modules/parse5.dependencies
 env	docker/geoserver/ConfigureOidc.java	/^    private static String env(String name, String fallback) {$/;"	m	line:28	class:ConfigureOidc	file:
+env	docker/geoserver/ConfigurePostgis.java	/^    private static String env(String name, String fallback) {$/;"	m	line:29	class:ConfigurePostgis	file:
 es-module-lexer	docs/package-lock.json	/^        "es-module-lexer": "^2.0.0",$/;"	s	line:2415	object:packages.node_modules/astro.dependencies
 es-module-lexer	docs/package-lock.json	/^        "es-module-lexer": "^3.0.3"$/;"	s	line:294	object:packages.node_modules/@astrojs/mdx.dependencies
 esast-util-from-estree	docs/package-lock.json	/^        "esast-util-from-estree": "^2.0.0",$/;"	s	line:3033	object:packages.node_modules/esast-util-from-js.dependencies
@@ -7013,6 +7035,7 @@ main	ansible/roles/postgres/library/galaxy_postgres.py	/^def main():$/;"	f	line:
 main	ansible/roles/postgres/library/galaxy_postgres_remove.py	/^def main():$/;"	f	line:36
 main	catalogue/css/bootstrap.css	/^article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {$/;"	s	line:53
 main	docker/geoserver/ConfigureOidc.java	/^    public static void main(String[] args) {$/;"	m	line:191	class:ConfigureOidc
+main	docker/geoserver/ConfigurePostgis.java	/^    public static void main(String[] args) {$/;"	m	line:177	class:ConfigurePostgis
 main	docker/mviewerstudio/render_config.py	/^def main() -> int:$/;"	f	line:22	typeref:typename:int
 map	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        "map": {$/;"	o	line:28	object:app_conf
 map	resources/mviewerstudio/config.json	/^        "map": {$/;"	o	line:28	object:app_conf
@@ -8516,13 +8539,17 @@ remark-rehype	docs/package-lock.json	/^        "remark-rehype": "^11.0.0",$/;"	s
 remark-rehype	docs/package-lock.json	/^        "remark-rehype": "^11.1.2",$/;"	s	line:248	object:packages.node_modules/@astrojs/markdown-remark.dependencies
 remark-smartypants	docs/package-lock.json	/^        "remark-smartypants": "^3.0.2",$/;"	s	line:249	object:packages.node_modules/@astrojs/markdown-remark.dependencies
 remark-stringify	docs/package-lock.json	/^        "remark-stringify": "^11.0.0",$/;"	s	line:5853	object:packages.node_modules/remark-gfm.dependencies
+remote_connection	docker/tests/test_postgres.py	/^    def remote_connection(self, container):$/;"	m	line:107	class:PostgresDeploymentTests
 removal_plan	ansible/roles/postgres/library/galaxy_postgres_remove.py	/^def removal_plan(query, database, username):$/;"	f	line:11
 renderFeaturedMaps	home/assets/home.js	/^function renderFeaturedMaps(featuredMaps) {$/;"	f	line:55
 replace_var	docker/mviewerstudio/render_config.py	/^def replace_var(match: re.Match[str]) -> str:$/;"	f	line:11	typeref:typename:str
 request	ansible/roles/geoserver/library/galaxy_geoserver.py	/^    def request(path, method='GET', root=None, allow_missing=False):$/;"	f	line:52	function:main	file:
 request	ansible/roles/geoserver/library/galaxy_geoserver_admin.py	/^    def request(self, credentials, path, method='GET', payload=None):$/;"	m	line:25	class:Client
 request	docker/geoserver/ConfigureOidc.java	/^    private static HttpResponse<byte[]> request(String path, String method, byte[] body) throws /;"	m	line:44	class:ConfigureOidc	file:
+request	docker/geoserver/ConfigurePostgis.java	/^    private static HttpResponse<byte[]> request(String path, String method, byte[] body) throws /;"	m	line:45	class:ConfigurePostgis	file:
+request	docker/tests/test_geoserver_postgis.py	/^    def request(cls, path):$/;"	m	line:52	class:GeoServerPostgisTests
 required	docker/geoserver/ConfigureOidc.java	/^    private static String required(String name) {$/;"	m	line:33	class:ConfigureOidc	file:
+required	docker/geoserver/ConfigurePostgis.java	/^    private static String required(String name) {$/;"	m	line:34	class:ConfigurePostgis	file:
 requires	docs/package-lock.json	/^  "requires": true,$/;"	b	line:5
 resolve-pkg-maps	docs/package-lock.json	/^        "resolve-pkg-maps": "^1.0.0"$/;"	s	line:3309	object:packages.node_modules/get-tsconfig.dependencies
 resolved	docs/package-lock.json	/^      "resolved": "https:\/\/registry.npmjs.org\/@astrojs\/compiler-binding-android-arm64\/-\/co/;"	s	line:42	object:packages.node_modules/@astrojs/compiler-binding-android-arm64
@@ -9033,12 +9060,14 @@ semver	docs/package-lock.json	/^        "semver": "^7.7.4",$/;"	s	line:2436	obje
 semver	docs/package-lock.json	/^        "semver": "^7.8.5"$/;"	s	line:6094	object:packages.node_modules/sharp.dependencies
 semver	docs/package-lock.json	/^        "semver": "bin\/semver.js"$/;"	s	line:6079	object:packages.node_modules/semver.bin
 serialize	docker/geoserver/ConfigureOidc.java	/^    private static byte[] serialize(Document document) throws Exception {$/;"	m	line:71	class:ConfigureOidc	file:
+serialize	docker/geoserver/ConfigurePostgis.java	/^    private static byte[] serialize(Document document) throws Exception {$/;"	m	line:73	class:ConfigurePostgis	file:
 serviceAccountsEnabled	resources/keycloak/mviewer-realm.json	/^      "serviceAccountsEnabled": false,$/;"	b	line:407	object:clients.0
 serviceAccountsEnabled	resources/keycloak/mviewer-realm.json	/^      "serviceAccountsEnabled": false,$/;"	b	line:463	object:clients.1
 session-status	catalogue/index.html	/^    <p id="session-status" class="session-status" role="status"><\/p>$/;"	I	line:48
 session-status	home/index.html	/^      <p id="session-status" class="session-status" role="status"><\/p>$/;"	I	line:60
 sessionStatus	header/header.js	/^const sessionStatus = document.getElementById("session-status");$/;"	C	line:40
 set	docker/geoserver/ConfigureOidc.java	/^    private static void set(Element root, String name, String value) {$/;"	m	line:80	class:ConfigureOidc	file:
+setUpClass	docker/tests/test_geoserver_postgis.py	/^    def setUpClass(cls):$/;"	m	line:23	class:GeoServerPostgisTests
 shadow	docs/src/assets/galaxy-map-en.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	d	line:2
 shadow	docs/src/assets/galaxy-map-en.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	i	line:2
 shadow	docs/src/assets/galaxy-map.svg	/^<defs><linearGradient id="bg" x1="35" y1="0" x2="510" y2="470" gradientUnits="userSpaceOnUse"><s/;"	d	line:2
@@ -9121,6 +9150,7 @@ sub	catalogue/css/bootstrap.css	/^sub,$/;"	s	line:124
 subtitle	header/config.js	/^    subtitle: "GALAXY",$/;"	p	line:5	property:window.HEADER_CONFIG.brand
 success	catalogue/js/catalogue.js	/^  success: function (result) {$/;"	m	line:14	variable:anonymousObjectff128ef50105
 successful	docker/geoserver/ConfigureOidc.java	/^    private static byte[] successful(HttpResponse<byte[]> response) {$/;"	m	line:55	class:ConfigureOidc	file:
+successful	docker/geoserver/ConfigurePostgis.java	/^    private static byte[] successful(HttpResponse<byte[]> response) {$/;"	m	line:56	class:ConfigurePostgis	file:
 sugarss	docs/package-lock.json	/^        "sugarss": "^5.0.0",$/;"	s	line:6731	object:packages.node_modules/vite.peerDependencies
 sugarss	docs/package-lock.json	/^        "sugarss": {$/;"	o	line:6761	object:packages.node_modules/vite.peerDependenciesMeta
 summary	catalogue/css/bootstrap.css	/^summary {$/;"	s	line:290
@@ -9147,6 +9177,14 @@ temporary	resources/keycloak/mviewer-realm.json	/^          "temporary": false$/
 temporary	resources/keycloak/mviewer-realm.json	/^          "temporary": false$/;"	b	line:697	object:users.2.credentials.0
 terser	docs/package-lock.json	/^        "terser": "^5.16.0",$/;"	s	line:6732	object:packages.node_modules/vite.peerDependencies
 terser	docs/package-lock.json	/^        "terser": {$/;"	o	line:6764	object:packages.node_modules/vite.peerDependenciesMeta
+test_create_update_and_connect_using_database_owner	docker/tests/test_geoserver_postgis.py	/^    def test_create_update_and_connect_using_database_owner(self):$/;"	m	line:75	class:GeoServerPostgisTests
+test_custom_database_and_owner_survive_restart	docker/tests/test_postgres.py	/^    def test_custom_database_and_owner_survive_restart(self):$/;"	m	line:90	class:PostgresDeploymentTests
+test_defaults_for_existing_password_only_env_files	docker/tests/test_postgres.py	/^    def test_defaults_for_existing_password_only_env_files(self):$/;"	m	line:103	class:PostgresDeploymentTests
+test_disabled_task_and_absent_local_postgres	docker/tests/test_geoserver_postgis.py	/^    def test_disabled_task_and_absent_local_postgres(self):$/;"	m	line:112	class:GeoServerPostgisTests
+test_invalid_network_variable_is_rejected	docker/tests/test_postgres.py	/^    def test_invalid_network_variable_is_rejected(self):$/;"	m	line:149	class:PostgresDeploymentTests
+test_listen_addresses_and_empty_client_list	docker/tests/test_postgres.py	/^    def test_listen_addresses_and_empty_client_list(self):$/;"	m	line:134	class:PostgresDeploymentTests
+test_network_variables_apply_to_existing_volume	docker/tests/test_postgres.py	/^    def test_network_variables_apply_to_existing_volume(self):$/;"	m	line:115	class:PostgresDeploymentTests
+test_reject_invalid_names_and_administrator_credentials	docker/tests/test_geoserver_postgis.py	/^    def test_reject_invalid_names_and_administrator_credentials(self):$/;"	m	line:100	class:GeoServerPostgisTests
 textarea	catalogue/css/bootstrap.css	/^textarea {$/;"	s	line:204
 textarea	catalogue/css/bootstrap.css	/^textarea {$/;"	s	line:248
 textarea.form-control	catalogue/css/bootstrap.css	/^textarea.form-control {$/;"	c	line:1509
@@ -9878,6 +9916,7 @@ value	resources/keycloak/mviewer-realm.json	/^          "value": "admin",$/;"	s	
 value	resources/keycloak/mviewer-realm.json	/^          "value": "john",$/;"	s	line:669	object:users.1.credentials.0
 value	resources/keycloak/mviewer-realm.json	/^          "value": "test",$/;"	s	line:696	object:users.2.credentials.0
 verify_bundle	ansible/roles/geoserver_extensions/library/galaxy_geoserver_bundle.py	/^def verify_bundle(archive, version, extensions):$/;"	f	line:24
+verify_owner	docker/tests/test_postgres.py	/^    def verify_owner(self, container, database, username):$/;"	m	line:75	class:PostgresDeploymentTests
 version	docs/package-lock.json	/^      "version": "0.1.0",$/;"	s	line:3251	object:packages.node_modules/find-proc
 version	docs/package-lock.json	/^      "version": "0.1.0",$/;"	s	line:5645	object:packages.node_modules/process-ancestry
 version	docs/package-lock.json	/^      "version": "0.1.0",$/;"	s	line:6639	object:packages.node_modules/url-extras
@@ -10384,6 +10423,7 @@ wms	docs/examples/ansible-docker/mviewerstudio/src/static/config.json	/^        
 wms	resources/mviewerstudio/config.json	/^            "wms": [{$/;"	a	line:183	object:app_conf.data_providers
 workspaces	docs/package-lock.json	/^      "workspaces": [$/;"	a	line:6780	object:packages.node_modules/vitefu
 xml	docker/geoserver/ConfigureOidc.java	/^    private static Document xml(byte[] bytes) throws Exception {$/;"	m	line:63	class:ConfigureOidc	file:
+xml	docker/geoserver/ConfigurePostgis.java	/^    private static Document xml(byte[] bytes) throws Exception {$/;"	m	line:65	class:ConfigurePostgis	file:
 xxhash-wasm	docs/package-lock.json	/^        "xxhash-wasm": "^1.1.0",$/;"	s	line:2448	object:packages.node_modules/astro.dependencies
 yaml	docs/package-lock.json	/^        "yaml": "^2.4.2"$/;"	s	line:6734	object:packages.node_modules/vite.peerDependencies
 yaml	docs/package-lock.json	/^        "yaml": "^2.9.1"$/;"	s	line:283	object:packages.node_modules/@astrojs/markdown-satteri/node_modules/@astrojs/internal-helpers.dependencies

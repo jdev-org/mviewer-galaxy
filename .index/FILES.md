@@ -87,9 +87,9 @@ catalogue/lib/jquery-3.4.1/jquery.min.js
 catalogue/lib/mustache-2.3.0/mustache.min.js
 catalogue/lib/popper-1.16.0/popper.min.js
 catalogue/template/catalogue.mst
-docker/.env.docker : Profils Docker, chemins partagés, paramètres PostgreSQL et URL publique GeoServer pour OIDC.
+docker/.env.docker : Profils Docker, chemins partagés, URL publique GeoServer pour OIDC.
 docker/README.md : Démarrage par profils et préparation des secrets GeoServer OIDC partagés avec Keycloak.
-docker/docker-compose.yml : Profils Docker et tâches de préparation des extensions et de configuration OIDC GeoServer.
+docker/docker-compose.yml : Profils Docker, extensions et configuration REST GeoServer OIDC et PostGIS.
 docker/.envs-keycloak : Configuration du Keycloak local à la racine Docker.
 docker/.envs-mviewerstudio : Configuration Authlib, chemins et session Studio à la racine Docker.
 docker/.envs-proxy : Paramètres nginx et préfixe Studio à la racine Docker.
@@ -166,7 +166,7 @@ schemas/archi_oauth2-proxy_schema_logout.md
 ansible/playbooks/configure_geoserver.yml : Configuration REST du catalogue et des administrateurs GeoServer Docker ou distant.
 ansible/roles/geoserver/tasks/catalog.yml : Configuration des administrateurs et du catalogue PostGIS avec les tâches partagées.
 docker/.gitignore : Exclusions des JAR et secrets locaux PostgreSQL, GeoServer et client OIDC.
-docker/.envs-postgres.example : Modèle des mots de passe PostgreSQL, à copier vers docker/.envs-postgres.
+docker/.envs-postgres.example : Modèle de la base PostgreSQL, de son propriétaire et des mots de passe, à copier vers docker/.envs-postgres.
 docker/geoserver/site.example.yml : Paramètres du catalogue REST pour GeoServer Docker et base locale ou existante.
 docker/postgres/20-galaxy.sh : Initialisation du compte applicatif sans superutilisateur et de sa base PostGIS.
 docs/src/content/docs/en/guides/geoserver-docker.md : Traduction anglaise de GeoServer Docker, sec-oidc et Keycloak.
@@ -174,8 +174,12 @@ docs/src/content/docs/guides/geoserver-docker.md : GeoServer Docker, sec-oidc au
 docker/geoserver/extensions/.gitkeep : Dossier par défaut des JAR montés dans l’image officielle GeoServer.
 ansible/playbooks/geoserver_admin.yml : Remplacement du compte GeoServer initial avec les accès de docker/.envs-geoserver, sans modifier PostGIS.
 ansible/roles/geoserver/tasks/admin.yml : Création et validation du nouvel administrateur GeoServer avant suppression du compte initial.
-docker/.envs-geoserver.example : Modèle des accès REST, du nouvel administrateur et du compte GeoServer à supprimer.
+docker/.envs-geoserver.example : Modèle des accès administrateur REST et des paramètres de connexion PostGIS GeoServer.
 AGENTS.md : Consignes de développement, de documentation et de maintenance des index du dépôt.
 docker/.envs-geoserver-oidc.example : Modèle des URL publiques et internes Keycloak, du client GeoServer et de son secret partagé.
 docker/geoserver/ConfigureOidc.java : Configuration REST OIDC avec gestion du filtre absent et des identifiants attribués par GeoServer.
 docker/geoserver/prepare-oidc.sh : Préparation des JAR sec-oidc correspondant à l’image officielle dans le montage des extensions.
+docker/tests/test_postgres.py : Tests Docker isolés de la base PostGIS, de son propriétaire et des règles réseau sur volume neuf ou existant.
+docker/postgres/configure-network.sh : Génération des règles pg_hba.conf et des interfaces d’écoute PostgreSQL depuis les variables réseau à chaque démarrage.
+docker/geoserver/ConfigurePostgis.java : Création ou mise à jour REST de l’entrepôt PostGIS avec les accès GALAXY_* et vérification de la connexion.
+docker/tests/test_geoserver_postgis.py : Tests Docker isolés du catalogue GeoServer et de sa connexion au propriétaire PostGIS.
