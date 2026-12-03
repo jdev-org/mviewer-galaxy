@@ -56,7 +56,7 @@ sélectionner **Pages → Source → GitHub Actions**.
 - `examples/ansible-docker/Dockerfile` : image de développement utilisée par ce guide.
 - `examples/ansible-docker/mviewerstudio/src/static/config.json` : configuration Studio pour la cible de test, avec le WMS GeoServer local.
 - `src/content/docs/guides/authentification/` : guides séparés par technologie ; Keycloak local et distant sont documentés, GeoNode et geOrchestra Gateway sont à venir.
-- `src/content/docs/reference/` : confidentialité et cookies.
+- `src/content/docs/reference/` : indexation locale des fichiers avec Universal Ctags (`.index/tags`), confidentialité et cookies.
 - `astro.config.mjs` : langue, navigation et titre.
 - `src/styles/custom.css` : couleurs.
 
