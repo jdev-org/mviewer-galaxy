@@ -55,12 +55,51 @@ Le mode Ansible par défaut, `public`, donne accès à Studio sans authentificat
 | Secret client | `MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET` | `mviewerstudio_oidc_client_secret` dans le Vault |
 | Scopes | `MVIEWERSTUDIO_AUTHLIB_SCOPE` | `mviewerstudio_oidc_scope` |
 | Groupes autorisés | `MVIEWERSTUDIO_AUTHLIB_ALLOWED_GROUPS` | `mviewerstudio_oidc_allowed_groups` |
+| Mapping des claims | `MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING` | `mviewerstudio_oidc_claims_mapping` |
 | Clé de session Studio | `SECRET_KEY` | `mviewerstudio_secret_key` dans le Vault |
 
 La clé de session appartient à Studio et reste distincte du secret client OIDC.
 Une connexion réussie ne suffit pas à autoriser l’accès : les claims reçus doivent
 aussi correspondre aux groupes autorisés et au format attendu par l’application.
 Le realm `resources/keycloak/mviewer-realm.json` fournit un exemple de mappers.
+
+## Organisation Studio
+
+Studio utilise un nom d’organisation sous forme de chaîne pour ranger les cartes.
+Le realm fourni expose ce nom dans le claim applicatif `studio_organization`,
+avec le mapper standard Keycloak **User Attribute** :
+
+| Option du mapper | Valeur |
+|---|---|
+| User Attribute | `organizations` |
+| Token Claim Name | `studio_organization` |
+| Claim JSON Type | `String` |
+| Multivalued | Désactivé |
+| Add to ID token / access token / userinfo | Activé |
+
+Le mapper utilise la première valeur de l’attribut utilisateur `organizations`.
+Ce contrat concerne l’organisation de classement de Studio ; il ne remplace pas
+le claim natif Keycloak `organization`, qui décrit les appartenances sous forme
+d’objet et reste disponible avec son scope.
+
+La configuration fournie associe ce claim au champ interne de Studio :
+
+```dotenv
+MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING='{"organization":"studio_organization"}'
+```
+
+Avec Ansible, la valeur correspondante dans `site.yml` est :
+
+```yaml
+mviewerstudio_oidc_claims_mapping:
+  organization: studio_organization
+```
+
+Pour un fournisseur existant, créer ce mapper ou adapter le chemin au claim
+texte réellement émis. Si le fournisseur émet une liste, `organization[0]` peut
+sélectionner son premier élément ; ce chemin ne convient pas à l’objet natif
+Keycloak. En l’absence de valeur, Studio utilise `DEFAULT_ORG` (`public` dans
+la configuration fournie). Définir les attributs avant d’ouvrir l’accès aux utilisateurs.
 
 ## Passer à la configuration
 

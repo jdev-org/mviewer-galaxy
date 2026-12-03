@@ -16,6 +16,28 @@ for users.
 | Studio with Authlib | Maintain the application session. |
 | Keycloak | Maintain the session with the identity provider. |
 
+## Record the deployment's cookie inventory
+
+The default Flask session cookie name is `session`. Studio uses server-side
+sessions (`SESSION_TYPE=filesystem`) with `SESSION_PERMANENT=False`: the cookie
+contains a signed session identifier, while tokens and claims stay on the server.
+Studio does not configure a persistent browser lifetime for this session cookie.
+
+| Component | Names to look for | Lifetime and attributes to record |
+|---|---|---|
+| Studio | `session`, unless Flask is customized | Session cookie; record `Domain`, `Path`, `Secure`, `HttpOnly` and `SameSite` on the public site. |
+| Keycloak | Typically `AUTH_SESSION_ID`, `KEYCLOAK_IDENTITY`, `KEYCLOAK_SESSION` and, depending on the flow, `KC_RESTART` | Depend on the version, flow and realm SSO settings; record `Expires` / `Max-Age` and browser attributes. |
+
+Keycloak names are pointers, not a guaranteed list for every flow. To complete
+the inventory, open a private browser window and inspect **Storage / Application
+→ Cookies** before sign-in, after sign-in and after logout. Document the actual
+cookies by domain and path, along with realm SSO lifetimes. Do not publish cookie
+values or session identifiers.
+
+TLS termination alone does not prove that `Secure` is set: inspect public
+responses. This page describes the supplied settings and inventory method; it
+does not claim to measure a particular deployment.
+
 ## Prepare information for users
 
 Cookies strictly necessary for authentication and session continuity are generally

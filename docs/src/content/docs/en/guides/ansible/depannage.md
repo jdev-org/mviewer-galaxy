@@ -171,6 +171,33 @@ After changing the SQL password, rerun the full deployment to update both servic
 Read `/srv/logs/geoserver/geoserver.log` and `jetty.log` for details. Tasks carrying passwords are
 hidden.
 
+## HTTPS unreachable or invalid certificate
+
+From the control machine, check IPv4 and IPv6 separately when DNS publishes an AAAA record:
+
+```bash
+curl -4 -IL --max-time 15 https://maps.example.org/mviewerstudio/
+curl -6 -IL --max-time 15 https://maps.example.org/mviewerstudio/
+```
+
+On the target, inspect nginx and Certbot:
+
+```bash
+sudo nginx -t
+sudo ss -lntp
+sudo certbot certificates
+sudo systemctl status certbot.timer
+sudo certbot renew --dry-run
+sudo tail -n 80 /var/log/letsencrypt/letsencrypt.log
+```
+
+An active Studio service does not imply nginx listens on 443. Check the listener
+and firewall first. For certificate issuance errors, check DNS, port 80 and the
+`python3-certbot-nginx` plugin. If the certificate has a different name, set
+`nginx_https_certificate_name` instead of relying on `nginx_server_name`.
+Retain `nginx_https_enabled: true` in `site.yml` on later deployments to keep
+local TLS enabled. See the [shared HTTPS guide](/mviewer-galaxy/en/guides/commun/https/).
+
 ## Incorrect HTTPS URL or OIDC redirect
 
 Compare the public domain, `galaxy_public_scheme`, port and Studio prefix with the URLs allowed by

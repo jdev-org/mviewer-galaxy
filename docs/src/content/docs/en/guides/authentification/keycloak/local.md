@@ -9,6 +9,11 @@ Use this guide to test Studio sign-in with the `mviewer` realm supplied in the
 repository. Configure Studio first, then start the services and sign in with
 one of the test accounts.
 
+The supplied realm uses the standard **User Attribute** mapper to emit
+`studio_organization` as text. For an existing realm, configure the same claim or
+adapt Studio mapping as described in the
+[OIDC reference](/mviewer-galaxy/en/reference/oidc/#studio-organization).
+
 ## Configure Studio
 
 In `docker/.envs-mviewerstudio`, use the test realm values:
@@ -27,6 +32,7 @@ Apply these settings in the file:
 MVIEWERSTUDIO_AUTHLIB_ISSUER=http://localhost/keycloak/realms/mviewer
 MVIEWERSTUDIO_AUTHLIB_METADATA_URL=http://keycloak:8080/keycloak/realms/mviewer/.well-known/openid-configuration
 MVIEWERSTUDIO_AUTHLIB_CLIENT_ID=mviewerstudio
+MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING='{"organization":"studio_organization"}'
 MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET=mviewerstudio-local-secret
 SECRET_KEY=replace-with-a-long-random-secret
 ```
@@ -76,3 +82,8 @@ The imported realm also includes the `geoserver` client. Set the shared secret i
 `docker/.envs-geoserver-oidc` before starting Keycloak. With the `geoserver`
 profile, its extension and OIDC filter are configured automatically; see the
 [GeoServer guide](/mviewer-galaxy/en/guides/geoserver-docker/#default-keycloak-and-oidc-configuration).
+
+If the development container already exists, recreate it to import the updated
+realm. Recreation resets its data; to retain an existing server, add the mapper
+in its console and update user attributes. A restart does not import changes
+to an existing realm.

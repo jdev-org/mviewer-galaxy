@@ -10,6 +10,30 @@ PostGIS et Keycloak. La base de données peut fonctionner dans la même composit
 ou sur un serveur existant ; les sections suivantes précisent les réglages
 propres à chaque cas.
 
+## Préparer les accès avant le démarrage
+
+Depuis la racine du dépôt, créer les fichiers locaux à partir des modèles s’ils
+n’existent pas encore. Conserver les fichiers déjà personnalisés :
+
+```bash
+cp -n docker/.envs-geoserver.example docker/.envs-geoserver
+cp -n docker/.envs-geoserver-oidc.example docker/.envs-geoserver-oidc
+cp -n docker/.envs-postgres.example docker/.envs-postgres
+```
+
+Dans `.envs-geoserver`, renseigner `GEOSERVER_ADMIN_USER` et
+`GEOSERVER_ADMIN_PASSWORD` avec les accès administrateur souhaités. Sur une
+installation vierge, renseigner également `GEOSERVER_BOOTSTRAP_ADMIN_USER=admin`
+et `GEOSERVER_BOOTSTRAP_ADMIN_PASSWORD=geoserver`, les accès initiaux officiels.
+Sur un serveur existant, utiliser les accès actuels. Les tâches OIDC et PostGIS
+peuvent ainsi fonctionner avant le remplacement du compte initial ; elles ne
+créent pas le nouvel administrateur. La procédure dédiée ci-dessous le fait
+après le démarrage de GeoServer.
+
+Renseigner aussi le secret client dans `.envs-geoserver-oidc` et les accès
+`GALAXY_*` dans `.envs-postgres`. Pour une base locale, renseigner en plus
+`POSTGRES_PASSWORD`. Les fichiers locaux sont ignorés par Git.
+
 ## Configurer l’image officielle et les extensions
 
 La composition utilise `docker.osgeo.org/geoserver:3.0.2`. Les extensions sont
@@ -68,7 +92,7 @@ Le profil `postgres` ajoute PostgreSQL 17 et PostGIS 3.7. Le service reste
 accessible sur le réseau Docker, sans publier de port SQL sur l’hôte.
 
 ```bash
-cp docker/.envs-postgres.example docker/.envs-postgres
+cp -n docker/.envs-postgres.example docker/.envs-postgres
 ```
 
 Configurer la base, son administrateur propriétaire et les deux mots de passe
@@ -162,9 +186,11 @@ et sans `--profile postgres`. Préparer une base PostgreSQL avec PostGIS et un
 compte disposant des droits nécessaires ; le conteneur PostgreSQL local n’est
 alors pas requis.
 
-Dans le fichier de configuration du catalogue ci-dessous, renseigner
-`geoserver_postgres_host` avec l’adresse accessible **depuis le conteneur GeoServer**,
-puis adapter le port, la base et le compte. Si la base se trouve sur l’hôte Docker,
+Dans `docker/.envs-geoserver`, renseigner
+`GEOSERVER_POSTGIS_HOST` avec l’adresse accessible **depuis le conteneur GeoServer**,
+puis adapter `GEOSERVER_POSTGIS_PORT`. Renseigner la base, le compte et son mot
+de passe avec `GALAXY_DATABASE`, `GALAXY_USERNAME` et `GALAXY_PASSWORD` dans
+`docker/.envs-postgres`, également chargé lorsque le profil `postgres` est absent. Si la base se trouve sur l’hôte Docker,
 utiliser `host.docker.internal`, car `127.0.0.1` désigne le conteneur GeoServer
 lui-même. Configurer également les interfaces PostgreSQL et `pg_hba.conf` pour
 autoriser le réseau Docker.
@@ -188,7 +214,7 @@ depuis le montage, sans construction d’une image personnalisée.
 
 Avant le premier démarrage, copier `docker/.envs-geoserver-oidc.example` vers
 `docker/.envs-geoserver-oidc` et renseigner le secret client. Le fichier est
-ignoré par Git et partagé uniquement entre Keycloak et la tâche OIDC.
+ignoré par Git et chargé par Keycloak, la préparation des extensions et la tâche OIDC.
 
 | Variable | Valeur locale ou rôle |
 |---|---|
@@ -226,8 +252,11 @@ L’import au démarrage ignore un realm déjà présent.
 Pour un Keycloak existant, créer le client avec ces mêmes paramètres, remplacer
 les URL et le secret dans `.envs-geoserver-oidc`, puis omettre le profil `keycloak`.
 Adapter aussi les callbacks Keycloak si le domaine, le port ou le nom du filtre
-change. Pour un déploiement HTTPS, les URL publiques et internes doivent pointer
-vers les endpoints HTTPS correspondants ; la validation des signatures reste active.
+change. Les URL publiques doivent utiliser HTTPS lorsque le site est publié en HTTPS.
+Avec une terminaison TLS sur un proxy, les échanges internes peuvent rester en
+HTTP sur un réseau de confiance ; `GEOSERVER_OIDC_BACKEND_ISSUER` doit viser les
+endpoints réellement accessibles depuis GeoServer. La validation des signatures
+reste active dans les deux cas.
 
 La tâche utilise le nouvel administrateur de `.envs-geoserver`. Lors de la toute
 première installation, elle peut utiliser les accès du compte initial renseignés
@@ -255,7 +284,7 @@ lui attribue le rôle administrateur, vérifie ses accès REST, puis supprime
 le compte initial et ses associations de rôles. Si les nouveaux accès ne sont
 pas validés, le compte initial est conservé.
 
-Créer `docker/.envs-geoserver` à partir de `docker/.envs-geoserver.example` :
+Dans `docker/.envs-geoserver`, préparé avant le démarrage, vérifier les paramètres :
 
 | Variable | Usage |
 |---|---|
@@ -265,7 +294,9 @@ Créer `docker/.envs-geoserver` à partir de `docker/.envs-geoserver.example` :
 | `GEOSERVER_BOOTSTRAP_ADMIN_USER` | Compte à supprimer, `admin` par défaut. |
 | `GEOSERVER_BOOTSTRAP_ADMIN_PASSWORD` | Mot de passe actuel de l’ancien compte ; `geoserver` sur une distribution vierge officielle. |
 
-Depuis `ansible/` :
+Installer Ansible Core sur le poste de contrôle selon les
+[prérequis Ansible](/mviewer-galaxy/guides/installation-ansible/#install-prerequisites),
+puis exécuter depuis `ansible/` :
 
 ```bash
 ansible-playbook playbooks/geoserver_admin.yml

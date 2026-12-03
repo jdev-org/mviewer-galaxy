@@ -97,6 +97,7 @@ root = Path(sys.argv[1])
     "geoserver_admin_username": "admin",
     "geoserver_admin_password": "geoserver",
     "nginx_server_name": "localhost",
+    "galaxy_home_enabled": True,
 }))
 (root / "vars.json").chmod(0o600)
 PY
@@ -150,11 +151,12 @@ Edit `header/theme.css`, `header/custom.css` or `home/config.js`, then copy the
 files to the container from `ansible/`:
 
 ```bash
-ansible-playbook playbooks/update_home.yml -i "$MVIEWER_TEST_DIR/hosts.ini"
+ansible-playbook playbooks/update_home.yml -i "$MVIEWER_TEST_DIR/hosts.ini" \
+  -e @"$MVIEWER_TEST_DIR/vars.json" --ask-vault-pass
 ```
 
-The test SSH account has passwordless sudo. This command requires no application
-secrets. Reload `http://localhost:8088/accueil/` afterwards.
+The test SSH account has passwordless sudo. Reload the variables file to retain
+`galaxy_home_enabled: true`; this playbook does not use its application secrets. Reload `http://localhost:8088/accueil/` afterwards.
 
 ## Configure the Studio front end
 

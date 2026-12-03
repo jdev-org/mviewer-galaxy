@@ -38,6 +38,10 @@ ports:
 
 Compose defaults are `80` for the port and `1000:1000` for Studio's UID/GID. Variables exported in the terminal take precedence over those loaded with `--env-file`.
 
+
+If GeoServer is also enabled, its published REST port already uses `8080`. Choose
+another proxy port, such as `8081`, or change `GEOSERVER_HTTP_PORT`.
+
 ## Put the port in the proxy file
 
 To group the port with the nginx settings, move `PROXY_HTTP_PORT` from `docker/.env.docker` to `docker/.envs-proxy`:
@@ -51,7 +55,7 @@ MVIEWERSTUDIO_URL_PATH_PREFIX=mviewerstudio
 Then load this file in the command as well. From the repository root:
 
 ```bash
-docker compose --env-file docker/.env.docker --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak --profile studio up -d --build
 ```
 
 The first file provides the UID/GID; the second provides the port. When a variable appears in both, the last file specified takes precedence. The `proxy` service continues to load `.envs-proxy` through its `env_file` for its internal variables.
@@ -59,16 +63,16 @@ The first file provides the UID/GID; the second provides the port. When a variab
 If the default UID/GID `1000:1000` suits your setup, the proxy file is enough for the command:
 
 ```bash
-docker compose --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak --profile studio up -d --build
 ```
 
 From `docker/`, the same command becomes:
 
 ```bash
-docker compose --env-file .envs-proxy --profile keycloak up -d --build
+docker compose --env-file .envs-proxy --profile keycloak --profile studio up -d --build
 ```
 
-To use remote Keycloak, run the chosen command without `--profile keycloak`, after configuring Studio for that server.
+To use remote Keycloak, run the chosen command without `--profile keycloak` and keep `--profile studio`, after configuring Studio for that server.
 Keep the same `--env-file` options for `config`, `up`, `logs` and `down`. Other examples in this guide use the file layout in the table above.
 
 ## Studio connection settings

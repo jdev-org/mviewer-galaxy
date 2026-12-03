@@ -11,10 +11,10 @@
     - ../group_vars/all/postgres.yml
     - ../group_vars/all/geoserver.yml
   vars:
-    full: true
-    delete_data: true
-    delete_service_user: true
-    delete_mviwer_apps: true
+    full: false
+    delete_data: false
+    delete_service_user: false
+    delete_mviwer_apps: false
     # Compatibilité avec l'ancienne option et avec l'orthographe mviewer.
     galaxy_uninstall_delete_data: "{{ full | bool or delete_data | bool or galaxy_uninstall_remove_data | default(false) | bool }}"
     galaxy_uninstall_delete_apps: "{{ full | bool or delete_mviwer_apps | bool or delete_mviewer_apps | default(false) | bool or galaxy_uninstall_remove_data | default(false) | bool }}"

@@ -11,7 +11,14 @@ This guide covers Docker. For a native installation with systemd,
 PostgreSQL/PostGIS and GeoServer, follow the
 [installation guide](/mviewer-galaxy/en/guides/installation-ansible/).
 
-Before you begin, check that Docker and the Compose plugin are available.
+Use Docker Engine, Git and Docker Compose **2.24.0 or later**: optional
+environment files require this Compose version. From the repository root,
+initialize submodules before building Studio:
+
+```bash
+git submodule update --init --recursive
+```
+
 The `mviewer/` and `mviewerstudio/` directories provide the applications; Studio
 is built from `mviewerstudio/docker/Dockerfile`.
 
@@ -23,9 +30,15 @@ Configure the following files:
 | `docker/.envs-proxy` | nginx server name and Studio prefix |
 | `docker/.envs-mviewerstudio` | Authlib, session and application paths |
 | `docker/.envs-keycloak` | Local Keycloak server |
+| `docker/.envs-postgres` | PostGIS database and credentials; copy the template for a local or external database |
+| `docker/.envs-geoserver` | Administrator REST credentials and PostGIS connection; prepare before starting GeoServer |
 | `docker/.envs-geoserver-oidc` | GeoServer Keycloak client and OIDC URLs; create from the template and fill in |
 
 ## Choose the profiles
+
+The supplied `docker/.env.docker` leaves `COMPOSE_PROFILES` empty: a command
+without profiles starts only Mviewer and nginx. Enable optional services with
+`--profile` or set `COMPOSE_PROFILES`.
 
 Mviewer and nginx always start. The `keycloak`, `geoserver`, `postgres` and
 `studio` profiles are independent and can be combined.

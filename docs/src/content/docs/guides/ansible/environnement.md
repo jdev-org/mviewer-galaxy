@@ -77,8 +77,9 @@ galaxy_public_scheme: http
 | `geoserver_port` | Port interne de Jetty ; `8080` par défaut. |
 | `galaxy_public_scheme` | Schéma public `http` ou `https` transmis aux applications par nginx. |
 
-Nginx sert `/accueil/`, `/header/`, `/catalogue/`, `/mviewer/`, `/mviewerstudio/`
-et `/geoserver/`, tandis que Studio et GeoServer écoutent localement par défaut.
+Nginx sert `/mviewer/`, `/mviewerstudio/` et `/geoserver/`. Les routes `/accueil/`,
+`/header/` et `/catalogue/` s’ajoutent avec `galaxy_home_enabled: true`. Studio et
+GeoServer écoutent localement par défaut.
 Derrière un terminateur TLS, définir `galaxy_public_scheme: https` pour transmettre
 le schéma public aux applications. La configuration du certificat reste une étape
 distincte, décrite dans le guide commun [Reverse proxy et HTTPS](/mviewer-galaxy/guides/commun/https/).
@@ -283,10 +284,15 @@ les accès souhaités ; fournir le mot de passe actuel dans `geoserver_bootstrap
 premier remplacement. L’ancien compte (`geoserver_bootstrap_admin_username`, `admin` par défaut) est
 supprimé après vérification du nouvel administrateur, sauf avec `geoserver_remove_bootstrap_admin: false`. Voir [le remplacement de
 l’administrateur](/mviewer-galaxy/guides/installation-ansible/#remplacer-automatiquement-ladministrateur-geoserver).
-Le rôle utilise ce mot de passe sans le modifier.
+Sans gestion du compte administrateur, le rôle utilise ces accès sans les modifier.
 
 Studio exige toujours `mviewerstudio_secret_key`. Pour OIDC, définir `mviewerstudio_auth_mode: authlib`. Renseigner l'issuer, le client et son secret dans les variables `mviewerstudio_oidc_*`. Le
 callback doit correspondre au domaine, au schéma public et à `mviewerstudio_url_prefix`.
+
+Le mapping par défaut lit le claim texte `studio_organization`. Configurer le
+mapper **User Attribute** dans le fournisseur ou adapter
+`mviewerstudio_oidc_claims_mapping` au format reçu, en suivant la
+[référence OIDC](/mviewer-galaxy/reference/oidc/#organisation-studio).
 
 ## Installer sans portail d’accueil
 
@@ -296,7 +302,8 @@ Définir cette option dans `site.yml`, chargé avec `-e @site.yml` :
 galaxy_home_enabled: false
 ```
 
-La valeur par défaut est `true`. Quand l’option est désactivée, Ansible ignore
+La valeur par défaut est `false`. Pour activer le portail, utiliser
+`galaxy_home_enabled: true`. Quand l’option est désactivée, Ansible ignore
 la copie de l’accueil, de l’en-tête partagé, du catalogue et de la carte de
 repli. nginx redirige `/` vers `/mviewer/`, et Studio utilise le même retour.
 
@@ -307,7 +314,7 @@ ignore la copie lorsque l’option est désactivée ; il ne modifie pas les rout
 
 ## Accueil, en-tête et catalogue
 
-Ansible copie les répertoires locaux `home/`, `header/` et `catalogue/` sur la
+Avec `galaxy_home_enabled: true`, Ansible copie les répertoires locaux `home/`, `header/` et `catalogue/` sur la
 cible. Les conserver à côté de `ansible/` dans la copie du dépôt sur le poste
 de contrôle. Le rôle `nginx` conserve leur contenu sans interpréter le
 JavaScript ou les templates Mustache comme du Jinja.

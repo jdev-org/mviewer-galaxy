@@ -1,0 +1,6 @@
+# Surcharge facultative : définir l'adresse réelle du proxy sur le réseau Docker.
+# Copier vers docker-compose.proxy.yml et charger après docker-compose.yml.
+services:
+  geoserver:
+    environment:
+      GEOSERVER_TRUSTED_PROXIES: "${GEOSERVER_TRUSTED_PROXIES:?Définir l'adresse du proxy de confiance}"

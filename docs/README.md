@@ -71,7 +71,7 @@ et conserve le pied de page Starlight.
 - `src/content/docs/guides/ansible/developpeur/` : tests du déploiement sur une cible Docker avec systemd et SSH.
 - `examples/ansible-docker/Dockerfile` : image de développement utilisée par ce guide.
 - `examples/ansible-docker/mviewerstudio/src/static/config.json` : configuration Studio pour la cible de test, avec le WMS GeoServer local.
-- `src/content/docs/guides/authentification/` : guides séparés par technologie ; Keycloak local et distant sont documentés, GeoNode et geOrchestra Gateway sont à venir.
+- `src/content/docs/guides/authentification/` : guides séparés par technologie ; Keycloak local et distant sont documentés ; GeoNode et geOrchestra Gateway précisent les contrats attendus et les limites de prise en charge.
 - `src/content/docs/reference/` : indexation locale des fichiers avec Universal Ctags (`.index/tags`), notions OIDC et correspondance des paramètres Docker/Ansible, confidentialité et cookies.
 - `astro.config.mjs` : langue, navigation et titre.
 - `src/styles/custom.css` : couleurs.
@@ -100,7 +100,11 @@ commandes du terminal Linux, comme `cd`, `cp`, `chmod`, `sudo` ou `tail`.
 
 La navigation est définie dans `astro.config.mjs` ; les guides Keycloak et les
 pages de référence sont générés à partir des dossiers, dans l’ordre de `sidebar.order`.
-Utiliser des valeurs d'exemple pour les secrets dans la documentation.
+Utiliser des valeurs d’exemple pour les secrets dans la documentation. Les
+exemples de déploiement utilisent les domaines réservés `example.org`, des comptes
+comme `deploy` et les chemins standards `inventories/dev/hosts.ini`, `site.yml` et
+`secrets.vault.yml`. Ne pas recopier une adresse de serveur, une clé SSH ou un
+chemin propre à une installation réelle dans les procédures générales.
 
 ## Traductions
 

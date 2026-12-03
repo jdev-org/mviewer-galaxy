@@ -92,5 +92,8 @@ symbol under the cursor and `Ctrl-t` returns to the previous position.
 After adding, editing or deleting files, rerun the full generation command.
 The same command also recreates the `.index/` directory if it has been deleted.
 
-To keep this index only in your working copy, add a `/.index/` line to the
-repository’s `.git/info/exclude` file.
+This repository tracks `.index/FILES.md` and `.index/tags`: updates appear in
+`git diff` and can accompany source changes. `.git/info/exclude` cannot hide changes
+to a tracked file. For a strictly local index, choose another path, such as
+`tags.local`, use `-f tags.local` and add `/tags.local` to `.git/info/exclude`.
+Keep the repository indexes tracked when setting up this local alternative.

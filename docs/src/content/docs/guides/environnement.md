@@ -44,6 +44,10 @@ Les valeurs par défaut du Compose sont `80` pour le port et `1000:1000` pour
 l'UID/GID de Studio. Les variables exportées dans le terminal sont prioritaires
 sur celles chargées par `--env-file`.
 
+
+Si GeoServer est aussi activé, son port REST publié vaut déjà `8080`. Choisir
+un autre port pour le proxy, par exemple `8081`, ou modifier `GEOSERVER_HTTP_PORT`.
+
 ## Placer le port dans le fichier du proxy
 
 Pour regrouper le port et les paramètres nginx, déplacer `PROXY_HTTP_PORT` de
@@ -58,7 +62,7 @@ MVIEWERSTUDIO_URL_PATH_PREFIX=mviewerstudio
 Charger alors ce fichier aussi dans la commande. Depuis la racine du dépôt :
 
 ```bash
-docker compose --env-file docker/.env.docker --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.env.docker --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak --profile studio up -d --build
 ```
 
 Dans cette commande, Compose lit l’UID/GID dans le premier fichier et le port
@@ -70,17 +74,18 @@ Si l'UID/GID par défaut `1000:1000` convient, le fichier du proxy suffit pour
 la commande :
 
 ```bash
-docker compose --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak up -d --build
+docker compose --env-file docker/.envs-proxy -f docker/docker-compose.yml --profile keycloak --profile studio up -d --build
 ```
 
 Depuis `docker/`, la même commande devient :
 
 ```bash
-docker compose --env-file .envs-proxy --profile keycloak up -d --build
+docker compose --env-file .envs-proxy --profile keycloak --profile studio up -d --build
 ```
 
 Pour utiliser le Keycloak distant, exécuter la commande choisie sans
-`--profile keycloak`, après avoir configuré Studio pour ce serveur.
+`--profile keycloak` et en conservant `--profile studio`, après avoir configuré
+Studio pour ce serveur.
 Conserver les mêmes options `--env-file` pour `config`, `up`, `logs` et `down`.
 Les autres exemples de ce guide utilisent la répartition du tableau ci-dessus.
 

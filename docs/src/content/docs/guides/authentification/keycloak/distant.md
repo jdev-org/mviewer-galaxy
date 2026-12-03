@@ -14,6 +14,11 @@ par code (Standard Flow). Son identifiant et son secret serviront ensuite
 
 Prévoir les scopes et claims demandés par Studio. Le realm local fourni dans `resources/keycloak/mviewer-realm.json` peut servir de référence pour les mappers.
 
+Le realm fourni utilise le mapper standard **User Attribute** pour émettre
+`studio_organization` comme texte. Pour un realm existant, configurer le même
+claim ou adapter le mapping de Studio, comme décrit dans la
+[référence OIDC](/mviewer-galaxy/reference/oidc/#organisation-studio).
+
 ## Configurer Studio
 
 Dans `docker/.envs-mviewerstudio`, renseigner les valeurs du serveur distant :
@@ -32,6 +37,7 @@ Par exemple, pour le realm `mviewer` :
 MVIEWERSTUDIO_AUTHLIB_ISSUER=https://sso.example.org/realms/mviewer
 MVIEWERSTUDIO_AUTHLIB_METADATA_URL=https://sso.example.org/realms/mviewer/.well-known/openid-configuration
 MVIEWERSTUDIO_AUTHLIB_CLIENT_ID=mviewerstudio
+MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING='{"organization":"studio_organization"}'
 MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET=secret-du-client
 SECRET_KEY=remplacer-par-un-secret-aleatoire-long
 ```

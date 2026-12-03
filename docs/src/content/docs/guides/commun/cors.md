@@ -66,6 +66,10 @@ cette gestion dans GeoServer : configurer en parallèle les mêmes en-têtes dan
 des valeurs dupliquées, refusées par le navigateur. Voir [les erreurs
 CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors).
 
+Le menu **Security > CORS** correspond à la distribution 3.0.2. La page amont
+sur les conteneurs peut encore décrire **Server > Global Settings** ; les options
+et l’obligation de redémarrage restent celles de la version installée.
+
 ### Vérifier la réponse et le preflight
 
 Tester avec l'origine réelle de l'application cliente :

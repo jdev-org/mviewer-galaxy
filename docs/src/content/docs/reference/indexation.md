@@ -94,5 +94,9 @@ Après un ajout, une modification ou une suppression de fichiers, relancer la
 commande de génération complète. Cette même commande permet de recréer le dossier
 `.index/` s’il a été supprimé.
 
-Pour conserver cet index uniquement dans votre copie de travail, ajouter une ligne
-`/.index/` au fichier `.git/info/exclude` du dépôt.
+Dans ce dépôt, `.index/FILES.md` et `.index/tags` sont versionnés : leur mise à
+jour apparaît dans `git diff` et peut accompagner les changements de sources.
+Une entrée dans `.git/info/exclude` ne masque pas les modifications d’un fichier
+déjà suivi. Pour un index strictement local, choisir un autre chemin, par exemple
+`tags.local`, utiliser `-f tags.local` et ajouter `/tags.local` à `.git/info/exclude`.
+Ne pas retirer les index du suivi Git pour cette configuration locale.

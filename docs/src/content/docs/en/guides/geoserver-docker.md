@@ -5,6 +5,29 @@ sidebar:
   order: 2
 ---
 
+## Prepare credentials before startup
+
+From the repository root, copy the templates if the local files do not exist yet.
+Keep any files you have already customized:
+
+```bash
+cp -n docker/.envs-geoserver.example docker/.envs-geoserver
+cp -n docker/.envs-geoserver-oidc.example docker/.envs-geoserver-oidc
+cp -n docker/.envs-postgres.example docker/.envs-postgres
+```
+
+Set the desired `GEOSERVER_ADMIN_USER` and `GEOSERVER_ADMIN_PASSWORD` in
+`.envs-geoserver`. For a fresh installation, also set
+`GEOSERVER_BOOTSTRAP_ADMIN_USER=admin` and `GEOSERVER_BOOTSTRAP_ADMIN_PASSWORD=geoserver`,
+the official initial credentials. For an existing server, use its current
+credentials. This lets OIDC and PostGIS tasks run before the initial account is
+replaced; they do not create the new administrator. The dedicated procedure below
+replaces it after GeoServer starts.
+
+Set the client secret in `.envs-geoserver-oidc` and the `GALAXY_*` credentials in
+`.envs-postgres`. For a local database, also set `POSTGRES_PASSWORD`. Git ignores
+these local files.
+
 ## Configure the official image and extensions
 
 Compose uses `docker.osgeo.org/geoserver:3.0.2`. Extensions are supplied as JAR
@@ -56,7 +79,7 @@ The `postgres` profile adds PostgreSQL 17 and PostGIS 3.7. The service is
 accessible on the Docker network without publishing an SQL port on the host.
 
 ```bash
-cp docker/.envs-postgres.example docker/.envs-postgres
+cp -n docker/.envs-postgres.example docker/.envs-postgres
 ```
 
 Configure the database, its owner administrator and both passwords in the copied
@@ -147,7 +170,7 @@ to include Mviewer Studio.
 
 - Prepare a PostgreSQL database with PostGIS and an account with the required permissions.
 
-- In the catalogue configuration file below, set `geoserver_postgres_host` to the address reachable **from the GeoServer container**, then adjust the port, database and account.
+- In `docker/.envs-geoserver`, set `GEOSERVER_POSTGIS_HOST` to the address reachable **from the GeoServer container**, then set `GEOSERVER_POSTGIS_PORT`. Set the database and credentials using `GALAXY_DATABASE`, `GALAXY_USERNAME` and `GALAXY_PASSWORD` in `docker/.envs-postgres`, which is also loaded without the `postgres` profile.
 
 - For a database on the Docker host, use `host.docker.internal`; `127.0.0.1` refers to the GeoServer container itself. Configure the PostgreSQL interfaces and `pg_hba.conf` to allow the Docker network.
 
@@ -168,7 +191,7 @@ mount without building a custom image.
 
 Before the first startup, copy `docker/.envs-geoserver-oidc.example` to
 `docker/.envs-geoserver-oidc` and set the client secret. This file is ignored
-by Git and shared only between Keycloak and the OIDC task.
+by Git and loaded by Keycloak, extension preparation and the OIDC task.
 
 | Variable | Local value or purpose |
 |---|---|
@@ -206,8 +229,10 @@ Startup import skips an existing realm.
 For an existing Keycloak server, create the client with the same settings,
 replace URLs and the secret in `.envs-geoserver-oidc`, then omit the `keycloak`
 profile. Also update Keycloak callbacks when changing the domain, port or filter
-name. For HTTPS deployments, public and internal URLs must point to the matching
-HTTPS endpoints; signature validation remains enabled.
+name. Public URLs must use HTTPS when the site uses HTTPS. With TLS terminated
+at a reverse proxy, internal exchanges can use HTTP over a trusted network;
+`GEOSERVER_OIDC_BACKEND_ISSUER` must target endpoints reachable from GeoServer.
+Signature validation remains enabled.
 
 The task uses the new administrator from `.envs-geoserver`. On the very first
 installation it can use the initial account credentials supplied in that file.
@@ -235,7 +260,7 @@ account, grants the administrator role, verifies its REST access, then removes
 the initial account and its role associations. If the new credentials cannot
 be verified, the initial account is kept.
 
-Create `docker/.envs-geoserver` from `docker/.envs-geoserver.example`:
+In `docker/.envs-geoserver`, prepared before startup, check these settings:
 
 | Variable | Purpose |
 |---|---|
@@ -245,7 +270,9 @@ Create `docker/.envs-geoserver` from `docker/.envs-geoserver.example`:
 | `GEOSERVER_BOOTSTRAP_ADMIN_USER` | Account to remove, `admin` by default. |
 | `GEOSERVER_BOOTSTRAP_ADMIN_PASSWORD` | Current password for the old account; `geoserver` on a fresh official distribution. |
 
-From `ansible/`:
+Install Ansible Core on the control machine as described in the
+[Ansible prerequisites](/mviewer-galaxy/en/guides/installation-ansible/#install-prerequisites),
+then run from `ansible/`:
 
 ```bash
 ansible-playbook playbooks/geoserver_admin.yml

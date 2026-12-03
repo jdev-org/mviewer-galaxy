@@ -14,7 +14,9 @@ used for OIDC callbacks.
 
 For a systemd installation, `install.yml` runs `playbooks/configure_https.yml`
 after nginx starts when `nginx_https_enabled: true`. With `false`, the default,
-it leaves HTTPS unchanged. The playbook can also run on an existing installation.
+the standalone HTTPS playbook makes no changes. A full deployment does regenerate
+the nginx site without TLS when this option is `false`: keep it set to `true`
+to retain local HTTPS. The playbook can also run on an existing installation.
 
 Point the public DNS name to the server and make ports 80 and 443 reachable,
 including over IPv6 if you publish an AAAA record. Set these values in `site.yml`:
@@ -59,6 +61,76 @@ Then allow the same callback URL in the Keycloak client.
 
 Set the published port using `PROXY_HTTP_PORT`; Compose publishes it on the host interfaces. The nginx template resolves the local Keycloak hostname when receiving requests, allowing startup in either mode.
 
+### Client addresses and trusted proxies
+
+Since GeoServer 3.0.2, forwarded client addresses are trusted by default only
+from a local proxy. The Docker proxy runs in another container: declare it with
+`GEOSERVER_TRUSTED_PROXIES` to use the address it forwards to GeoServer. This
+setting controls client addresses, not OIDC or TLS.
+
+Find the `proxy` service address with `docker network inspect mviewer-galaxy_default`
+and set it in `docker/.env.docker`. For example, if its address is `172.30.0.5`:
+
+```dotenv
+GEOSERVER_TRUSTED_PROXIES=172.30.0.5
+```
+
+Replace this example with the real address, which can change when recreating the
+container. Trust only the proxy address or a dedicated network whose members you
+control, never all addresses. Load the supplied Compose override while retaining
+the profiles for your deployment:
+
+```bash
+cp -n docker/docker-compose.proxy.example.yml docker/docker-compose.proxy.yml
+docker compose --env-file docker/.env.docker \
+  -f docker/docker-compose.yml -f docker/docker-compose.proxy.yml \
+  --profile geoserver --profile postgres up -d
+```
+
+This example uses local PostgreSQL; omit `--profile postgres` for an external
+database. Keep both `-f` options on subsequent commands. Setting the variable in
+`.env.docker` without loading the override does not pass it to GeoServer.
+
+Galaxy templates forward the previous proxy's address to GeoServer, rather than
+the full proxy chain. With an additional external proxy, configure nginx's
+`real_ip` module in the managed configuration to recover the browser address.
+For an external proxy at `192.0.2.10`, for example:
+
+```nginx
+set_real_ip_from 192.0.2.10;
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+```
+
+Adapt the address and retain this setting in the source configuration so it
+survives deployment. In a standard Ansible deployment, nginx and GeoServer run
+on the same server and the local proxy is already trusted. See the
+[GeoServer migration notes](https://docs.geoserver.org/3.0.x/en/user/installation/upgrade3/).
+
+### nginx example on the same host
+
+Reserve ports 80 and 443 for external nginx by setting `PROXY_HTTP_PORT=8081`
+in `docker/.env.docker`, then recreate the `proxy` service. Configure an nginx
+HTTP site for the public domain, for example:
+
+```nginx
+server {
+    listen 80;
+    server_name maps.example.org;
+
+    location / {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+Port 8081 is an example: choose an unused port, separate from the GeoServer REST
+port (`GEOSERVER_HTTP_PORT`, 8080 by default). The Certbot nginx plugin below then
+adds the certificate and HTTPS listener to this site.
+
 ## TLS certificates for the external reverse proxy
 
 ### If you do not have certificates yet
@@ -75,19 +147,20 @@ Typical installation on Debian/Ubuntu:
 
 ```bash
 sudo apt update
-sudo apt install certbot
+sudo apt install certbot python3-certbot-nginx
 ```
 
-Issue a certificate in standalone mode:
-
-```bash
-sudo certbot certonly --standalone -d maps.example.org
-```
-
-Alternatively, if the deployed nginx is already configured for the domain:
+When nginx already serves the domain, use its plugin:
 
 ```bash
 sudo certbot --nginx -d maps.example.org
+```
+
+Standalone mode is an alternative when port 80 is available. If nginx uses that
+port, stop it temporarily before running:
+
+```bash
+sudo certbot certonly --standalone -d maps.example.org
 ```
 
 Once the certificate has been issued, use these files in nginx:
@@ -108,3 +181,15 @@ sudo certbot renew
 ```
 
 After renewal, reload the deployed nginx server so it reads the updated certificates.
+
+Certificates obtained in standalone mode also need port 80 to be available during
+renewal. Configure stop and restart hooks in the renewal job, for example on a
+server where nginx is the only HTTP service:
+
+```bash
+sudo certbot renew --pre-hook 'systemctl stop nginx' --post-hook 'systemctl start nginx'
+```
+
+With the nginx plugin, leave nginx running. Check scheduling with
+`sudo systemctl status certbot.timer` and renewal with `sudo certbot renew --dry-run`.
+See the [Certbot documentation](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates).

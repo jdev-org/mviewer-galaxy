@@ -19,4 +19,4 @@ mviewerstudio_oidc_client_id: mviewerstudio
 mviewerstudio_oidc_scope: openid profile email organization
 mviewerstudio_oidc_allowed_groups: MVIEWER_ACCESS
 mviewerstudio_oidc_claims_mapping:
-  organization: organization[0]
+  organization: studio_organization

@@ -7,3 +7,5 @@ geoserver/catalog-state.json
 .envs-postgres.before
 .envs-geoserver
 .envs-geoserver-oidc
+# Paramètres locaux du proxy de confiance.
+docker-compose.proxy.yml

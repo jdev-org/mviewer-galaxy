@@ -25,7 +25,8 @@ external identity provider as described in the steps below.
 | 5. [Prepare PostgreSQL access](#install-network) | Set server interfaces and allowed clients in `site.yml`. | Network rules ready before installation. |
 | 6. [Prepare secrets](#install-secrets) | Set GeoServer credentials, the Studio key and optional OIDC secrets, then encrypt Vault. | Secrets available to the playbook. |
 | 7. [Check and deploy](#install-deployment) | Check prerequisites, then run the playbook with site settings and secrets. | Applications installed and services configured. |
-| 8. [Check applications](#install-applications) | Open public URLs and [inspect services and logs](#install-operations). | Home page, Mviewer, Studio and GeoServer available. |
+| Optional. [Configure HTTPS](#configure-https-with-lets-encrypt) | Set `nginx_https_enabled` in `site.yml` before deployment. | Certificate, redirection and renewal configured. |
+| 8. [Check applications](#install-applications) | Open public URLs and [inspect services and logs](#install-operations). | Mviewer, Studio and GeoServer available; home portal when enabled. |
 | 9. [Configure CORS if needed](#install-cors) | Allow client origins when maps query GeoServer from another origin. | Browser requests allowed for those clients. |
 
 <div class="ansible-section-anchor" id="install-components"></div>
@@ -539,7 +540,29 @@ Initial installation automatically prepares GeoServer and its selected extension
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
+## Dedicated nginx site
+
+Galaxy uses `/etc/nginx/sites-available/mviewergalaxy`, enabled through
+`sites-enabled/mviewergalaxy`. The role retains `default`, other sites,
+`nginx.conf` and global nginx log rotation. Galaxy logs have their own rotation
+rule under `/etc/logrotate.d/mviewergalaxy-nginx`.
+
+The old `mviewer-galaxy` site is migrated only if marked `# Géré par Ansible.`.
+The role backs it up before activating the new site. Uninstall retains unrelated
+sites and keeps backups unless full removal is requested. Global configuration
+changes from older installations are not automatically reverted.
+
+## Configure HTTPS with Let's Encrypt
+
+Follow the [Ansible section of the shared HTTPS guide](/mviewer-galaxy/en/guides/commun/https/#ansible-deployment)
+for DNS and network prerequisites, `site.yml` settings, deployment commands,
+certificate verification and renewal.
+
 ## Access the applications
+
+The home page and catalogue are optional and disabled by default. Their table
+entries require `galaxy_home_enabled: true` in `site.yml`. Without the portal,
+`/` redirects to `/mviewer/`, which is also the OIDC post-logout destination.
 
 Examples use `maps.example.org` as the public domain and `server.example.org` as the SSH target.
 Ports shown below are the defaults.
@@ -573,7 +596,7 @@ Provide its current value through `geoserver_admin_password` in the Vault file f
 deployments. Administrator creation/password changes and old account removal are automated only when
 `geoserver_manage_admin: true`.
 
-The home page and catalogue are deployed from the local `home/`, `header/` and `catalogue/` directories. See [home-page customization and redeployment](/mviewer-galaxy/en/guides/ansible/environnement/#home-page-header-and-catalogue). For OIDC, also allow the public `/accueil/` URL as a post-logout redirect.
+When enabled, the home page and catalogue are deployed from the local `home/`, `header/` and `catalogue/` directories. See [home-page customization and redeployment](/mviewer-galaxy/en/guides/ansible/environnement/#home-page-header-and-catalogue). For OIDC, also allow the public `/accueil/` URL as a post-logout redirect.
 
 <div class="ansible-section-anchor" id="install-cors"></div>
 
@@ -611,7 +634,7 @@ These useful directories match the default installation.
 | `/srv/logs/postgresql/` | PostgreSQL cluster logs |
 | `/var/cache/geoserver/` | Java and Jetty temporary files |
 | `/var/cache/geoserver-downloads/` | GeoServer archive and store configuration fingerprint |
-| `/etc/nginx/` | nginx configuration; site in `sites-available/mviewer-galaxy` |
+| `/etc/nginx/` | nginx configuration; site in `sites-available/mviewergalaxy` |
 | `/etc/mviewerstudio/` | Studio variables and secrets in `environment`, root access |
 | `/etc/postgresql/<version>/<cluster>/` | Cluster configuration, including `postgresql.conf` and `pg_hba.conf` |
 | `/etc/systemd/system/` | `mviewerstudio.service` and `geoserver.service` units |
@@ -664,3 +687,58 @@ ansible-playbook playbooks/upgrade_mviewer.yml -e @site.yml --ask-become-pass
 | `--ask-become-pass` | Prompts for the sudo password used during the update. |
 
 This playbook preserves shared links and their data and does not require Studio or PostgreSQL secrets.
+
+Updates preserve shared data. By default, `mviewer_force_update: false` refuses
+to overwrite local changes to tracked source files; explicitly set it to `true`
+only when those changes should be discarded.
+
+## Uninstall Galaxy
+
+From `ansible/`, use the same inventory and `site.yml` as for installation.
+Preview changes before applying them:
+
+```bash
+ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
+  -e @site.yml --ask-become-pass --check --diff
+```
+
+Remove `--check --diff` to apply. All removal options below default to `false`.
+The playbook removes Studio and GeoServer services and sources, the Galaxy nginx
+site and the web root `galaxy_install_dir`, including any backups inside that
+root. Links to external data are removed without deleting their targets. Other
+nginx sites remain configured.
+
+| Option | Additional removal when `true` |
+|---|---|
+| `delete_data` | Studio internal data, `store`, `public` and GeoServer data. |
+| `delete_mviwer_apps` | The `mviewer_apps_dir` directory. |
+| `delete_service_user` | Galaxy service accounts and groups; their files are not removed by this option. |
+| `full` | All preceding removals, plus the Galaxy SQL database and account, logs, known backups and the GeoServer download cache. |
+
+`full: true` overrides individual options set to `false`. To explicitly preserve
+data, accounts, logs and SQL resources, pass all four options as `false`.
+`delete_mviewer_apps` is accepted as an alias. The legacy
+`galaxy_uninstall_remove_data: true` removes data and map applications without
+removing SQL resources or service accounts.
+
+For full removal after backing up data:
+
+```bash
+ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
+  -e @site.yml -e @secrets.vault.yml -e '{"full": true}' \
+  --ask-vault-pass --ask-become-pass
+```
+
+Load Vault when it supplies the installed database/user names or SSH/sudo
+credentials. SQL removal uses local PostgreSQL administration and does not need
+the SQL password. The PostgreSQL server, packages and unrelated databases remain.
+A privileged SQL account or one used outside the Galaxy database blocks SQL
+removal. Connections to the removed database are terminated.
+
+If PostgreSQL logs point into Galaxy directories, the playbook redirects them to
+`/var/log/postgresql/` and restarts the cluster before removing Galaxy logs. This
+briefly interrupts the cluster's other connections. Full removal also deletes
+known Mviewer, nginx and `mviewerstudio.sauvegarde-*` backups. External backups,
+other GeoServer versions, certificates, packages and firewall rules remain.
+Deleting service accounts while retaining their files leaves their former
+UID/GID ownership on disk.

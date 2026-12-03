@@ -476,6 +476,9 @@ dépendances Studio et redémarrer les services concernés.
 
 ## 9. Vérifier les services et ouvrir les applications
 
+Les URL `/accueil/` et `/catalogue/` supposent `galaxy_home_enabled: true` dans
+`site.yml`. Par défaut, le portail est désactivé et `/` mène à `/mviewer/`.
+
 Sur le **serveur cible**, vérifier les services et la base :
 
 ```bash
@@ -557,8 +560,9 @@ déploiement complet pour adapter le lien exposé par Mviewer.
 
 ## Installer sans page d’accueil
 
-Le portail est activé par défaut. Pour ne pas installer l’accueil, l’en-tête
-partagé et le catalogue, ajouter dans `site.yml` avant le déploiement :
+Le portail est désactivé par défaut : `/` redirige vers `/mviewer/`. Pour installer
+l’accueil, l’en-tête partagé et le catalogue, définir `galaxy_home_enabled: true`
+dans `site.yml`. Pour conserver le déploiement sans portail :
 
 ```yaml
 galaxy_home_enabled: false
@@ -575,6 +579,9 @@ déjà présents sont conservés sur disque, mais ne sont plus exposés par ngin
 modifie pas les routes du serveur.
 
 ## Personnaliser et redéployer l’accueil
+
+Cette section suppose `galaxy_home_enabled: true` dans le fichier `site.yml`
+chargé lors du déploiement et des mises à jour.
 
 Le rôle `nginx` déploie les sources locales sans les interpréter comme des
 templates Jinja : les scripts JavaScript et les templates du catalogue sont
@@ -697,7 +704,8 @@ utiliser une sauvegarde de la configuration précédente si nécessaire.
 
 `install.yml` appelle `playbooks/configure_https.yml` en fin d'installation,
 après le déploiement et le démarrage de nginx. Cette étape reste désactivée par
-défaut : `nginx_https_enabled: false` ne modifie rien. Avec `true`, l'installation
+défaut : avec `nginx_https_enabled: false`, le playbook HTTPS seul ne modifie rien.
+Un déploiement complet avec cette valeur régénère toutefois le site sans TLS. Avec `true`, l'installation
 complète configure aussi HTTPS ; aucune commande supplémentaire n'est nécessaire.
 Le playbook reste exécutable seul pour configurer ou renouveler le certificat
 sur une installation existante. Le tag `https` permet de cibler cette étape ;
@@ -739,23 +747,20 @@ ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --
 ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
 ```
 
-Pour dev.jdev.fr, enregistrer les options dans `configuration/devjdev/site.yml`
-puis sélectionner cet inventaire et ce fichier pour une relance HTTPS seule :
+Avec un inventaire distinct, conserver les mêmes fichiers de site et de secrets
+que pour l’installation. Par exemple :
 
 ```bash
 ansible-playbook playbooks/configure_https.yml \
-  -i configuration/devjdev/hosts.ini \
-  -e @configuration/devjdev/site.yml --ask-become-pass
+  -i inventories/production/hosts.ini -e @site.yml --ask-become-pass
 ```
 
-Aucun secret applicatif n'est requis. Si le Vault contient les mots de passe de
-connexion, ajouter `-e @configuration/devjdev/secrets.yml` et
-`--ask-vault-pass` pour cet environnement.
-Pour un autre environnement, utiliser son propre Vault et son mode de déchiffrement.
+Aucun secret applicatif n’est requis. Si le Vault contient les mots de passe SSH
+ou sudo, ajouter `-e @secrets.vault.yml --ask-vault-pass`.
 Le playbook réutilise le certificat nommé par `nginx_server_name`, le renouvelle
 s'il arrive à échéance, configure nginx sur 443 en IPv4/IPv6 et redirige HTTP vers
 HTTPS. Pour un certificat nommé autrement, définir `nginx_https_certificate_name`
-avec le nom existant (par exemple `dev.jdev.fr-0001`). Il active `certbot.timer` et
+avec le nom existant (par exemple `cartes.example.org-0001`). Il active `certbot.timer` et
 un hook de validation/rechargement nginx après renouvellement, suivant la
 [documentation Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates).
 
@@ -772,7 +777,7 @@ ni actualiser le cache APT. Il prévisualise le template selon les certificats
 déjà présents, sans émission ni test de renouvellement. Après application, vérifier :
 
 ```bash
-curl -4 -IL --max-time 15 https://dev.jdev.fr/mviewerstudio/
+curl -4 -IL --max-time 15 https://cartes.example.org/mviewerstudio/
 sudo certbot renew --dry-run
 sudo systemctl status certbot.timer
 ```
@@ -961,8 +966,8 @@ Le rôle conserve les liens `apps`, `store`, `public` si la version est déjà
 déployée. Sinon, il les retire temporairement puis les restaure même en cas
 d'échec.
 
-Avec `mviewer_force_update: false`, les sources modifiées localement ne sont
-pas écrasées. Si Git signale « Local modifications exist in
+Par défaut, `mviewer_force_update: false` refuse d’écraser les modifications
+locales des sources suivies. Si Git signale « Local modifications exist in
 the destination », examiner les changements sur la cible avec
 `git -C /var/www/mviewergalaxy/mviewer diff` (adapter le chemin si nécessaire).
 Pour abandonner ces modifications et redéployer la version demandée, définir
@@ -1067,9 +1072,9 @@ Depuis `ansible/`, pour simuler une désinstallation sans suppression des donné
 
 ```bash
 ansible-playbook playbooks/uninstall.yml \
-  -i configuration/devjdev2/hosts.ini \
-  -e @configuration/devjdev2/site.yml \
-  --private-key ~/.ssh/dev.jdev.fr --ask-become-pass --check --diff
+  -i inventories/dev/hosts.ini \
+  -e @site.yml \
+  --ask-become-pass --check --diff
 ```
 
 Retirer `--check --diff` pour appliquer. Les options se combinent avec un fichier
@@ -1084,11 +1089,11 @@ Pour une suppression complète des éléments Galaxy :
 
 ```bash
 ansible-playbook playbooks/uninstall.yml \
-  -i configuration/devjdev2/hosts.ini \
-  -e @configuration/devjdev2/site.yml \
-  -e @configuration/devjdev2/secrets.vault.yml \
+  -i inventories/dev/hosts.ini \
+  -e @site.yml \
+  -e @secrets.vault.yml \
   -e '{"full": true}' \
-  --private-key ~/.ssh/dev.jdev.fr --ask-vault-pass --ask-become-pass
+  --ask-vault-pass --ask-become-pass
 ```
 
 En mode `full`, charger le Vault si `postgres_database` et `postgres_username`

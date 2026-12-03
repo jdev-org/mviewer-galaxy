@@ -11,12 +11,18 @@ npm run dev
 
 Ouvrir `http://localhost:4321`.
 
+Utiliser Docker Compose 2.24.0 ou supérieur. Avant de construire Studio,
+initialiser les sous-modules depuis la racine du dépôt avec
+`git submodule update --init --recursive`. Les commandes suivantes ne nécessitent
+pas Ansible, sauf la procédure dédiée de remplacement de l’administrateur GeoServer.
+
 ## Démarrer la stack
 
 Ces commandes s'exécutent depuis la racine du dépôt après configuration de
 `docker/.env.docker` et des fichiers `.envs-*` à la racine de `docker/`.
 
-Pour le profil `geoserver`, renseigner le répertoire ou volume des extensions selon le
+Avant de démarrer le profil `geoserver`, préparer `.envs-geoserver` et ses accès
+REST actuels ou de bootstrap, puis renseigner le répertoire ou volume des extensions selon le
 [guide GeoServer et PostGIS](../docs/src/content/docs/guides/geoserver-docker.md).
 Ce guide décrit aussi le profil `postgres` pour créer une base PostgreSQL/PostGIS,
 ou le raccordement à une base existante, et la configuration du catalogue par REST.
@@ -63,7 +69,8 @@ Le remplacement du compte GeoServer `admin` est une tâche dédiée : renseigner
 `ansible-playbook playbooks/geoserver_admin.yml`. Le nouveau compte est créé et
 ses accès sont validés avant la suppression de l’ancien.
 
-Mviewer et nginx démarrent toujours. Les autres services sont activés par des
+`COMPOSE_PROFILES` est vide dans le fichier fourni : Mviewer et nginx démarrent
+sans profil. Les autres services sont activés par des
 profils indépendants et cumulables :
 
 | Installation souhaitée | Profils |
@@ -112,6 +119,10 @@ création d’une base personnalisée, son propriétaire, PostGIS, le redémarra
 les règles réseau sur un volume neuf ou existant. Ils vérifient aussi la création
 et la mise à jour de l’entrepôt GeoServer, sa connexion avec le propriétaire de
 la base et les erreurs d’accès.
+
+Les réglages du reverse proxy externe et la surcharge facultative
+`docker-compose.proxy.example.yml` sont décrits dans le
+[guide commun HTTPS](../docs/src/content/docs/guides/commun/https.md).
 
 ## Guides
 

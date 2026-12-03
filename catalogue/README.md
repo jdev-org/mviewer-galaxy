@@ -1,46 +1,65 @@
-# Catalogue des démonstrations Mviewer
+# Catalogue des cartes Mviewer Galaxy
 
-Le catalogue propose des exemples de fonctionnalités pouvant être mobilisées dans l'application mviewer. Il est possible de visualiser l'exemple en live *(Démo)* et de visualiser le fichier de configuration `.XML` *(Code)*. L'ensemble des exemples est disponible dans le dossier `mviewer/demo`. 
+Le catalogue présente les cartes définies dans `catalogue/data.json`. Ansible le
+publie sous `/catalogue/` lorsque `galaxy_home_enabled: true` ; le déploiement
+Docker standard ne publie pas ce portail.
 
-![image](https://user-images.githubusercontent.com/22764056/192487768-ed227e52-f1ff-4a9f-8dd2-eea99e4c45b6.png)
+## Organisation
 
-## 1. Fonctionnement du catalogue
-Le catalogue est construit autour d'une page HTML `demo/index.html` et d'un template MST  `demo/catalogue/template/catalogue.mst` pour la création des `cards` à la volée. Les informations des différents exemples sont indiquées dans le fichier `demo/catalogue/data.json`.
-De plus, une barre de recherche a été ajoutée permettant de filtrer les exemples à partir des mots clés déclarés dans les `tags`.
+| Fichier ou dossier | Rôle |
+|---|---|
+| `catalogue/index.html` | Page du catalogue et intégration de l’en-tête partagé. |
+| `catalogue/data.json` | Paramètres de recherche et liste des cartes. |
+| `catalogue/template/catalogue.mst` | Template Mustache des cartes. |
+| `catalogue/js/catalogue.js` | Chargement des données, affichage et recherche. |
+| `catalogue/css/` et `catalogue/img/` | Styles et images propres au catalogue. |
+| `header/config.js` | Identité du portail et liens de navigation partagés. |
 
-Les ressources du catalogue sont localisées dans les dossiers suivants : 
- - `demo/catalogue/css/` : Dossier contenant les feuilles de style .css
- - `demo/catalogue/img/` : Dossier contenant les images
- - `demo/catalogue/js/` :  Dossier contenant les scripts javascript pour les fonctionnalités du catalogue (barre de recherche et génération des cards)
- - `demo/catalogue/template/` : Dossier contenant le template .mst 
+Le catalogue fourni est vide. Ajouter les cartes dans le tableau `data`, en
+conservant l’objet `config` existant. Par exemple :
 
+```json
+{
+  "id": "carte-territoire",
+  "title": "Carte du territoire",
+  "tags": "territoire, équipements",
+  "description": "Présentation des équipements du territoire.",
+  "level": "simple",
+  "url_source": "/apps/territoire.xml",
+  "url_demo": "/mviewer/?config=/apps/territoire.xml",
+  "favorite": true
+}
+```
 
-**Attention : Il ne faut pas modifier les fichiers `index.html` et `catalogue.mst`**
+| Champ | Usage |
+|---|---|
+| `id` | Identifiant unique de la carte. |
+| `title`, `description` | Titre et description affichés. |
+| `tags` | Mots-clés utilisés par la recherche. |
+| `level` | Niveau affiché ; reprendre les valeurs prévues par les styles existants. |
+| `url_source` | URL publique du XML ; le bouton Code apparaît si ce champ est renseigné. |
+| `url_demo` | URL publique du visualiseur ; le bouton Démo apparaît si ce champ est renseigné. |
+| `favorite` | Avec `true`, sélectionne la carte pour la mise en avant sur l’accueil. |
 
+Placer le XML correspondant dans le répertoire configuré par `mviewer_apps_dir`
+(`/srv/data/mviewer/apps` par défaut), puis adapter les URL aux chemins publics.
+Les chemins `/apps/` sont exposés par nginx. Les démonstrations du sous-module
+Mviewer restent dans `mviewer/demo/` et ne remplissent pas automatiquement le
+catalogue Galaxy.
 
-## 2. Ajouter un exemple de fonctionnalité
+## Déployer les modifications
 
-Pour ajouter une nouvelle démonstration, il faut renseigner les informations dans le fichier `data.json`: 
+Depuis `ansible/`, avec le même inventaire et le même fichier de site que pour
+l’installation, et `galaxy_home_enabled: true` dans `site.yml` :
 
- 1. Ouvrir `catalogue/data.json` dans un éditeur  
- 2. A la suite des exemples existants, ajouter votre démonstration comme ci-dessous en
-    respectant les champs indiqués :  
-   {  
-		"id":"1",  
-		"title": "GéoBretagne",  
-		"tags": "Géobretagne, WMS,  flux",  
-		"description":"Exemple exploitant uniquement des flux GéoBretagne pour les fonds cartographiques et pour les thématiques.",  
-		"level":"simple",  
-		"url_source":"../demo/geobretagne.xml",  
-		"url_demo":"../?config=demo/geobretagne.xml"  
-	}  
+```bash
+ansible-playbook playbooks/update_home.yml \
+  -i inventories/dev/hosts.ini -e @site.yml --ask-become-pass
+```
 
-`id` : identifiant unique pour les exemples   
-`title` : Titre de l'exemple  
-`tags` : Mots clés représentant la démonstration (technologies utilisées, concept) et à utiliser pour la barre de recherche
-`description` : Texte de description de l'exemple  
-`level `: Niveau de difficulté `simple` | `intermédiaire` | `avancé` *(veuillez respecter la casse et les accents)*  
-`url_source` : lien vers le fichier de configuration .xml   
-`url_demo` : lien vers l'application mviewer en ligne représentant l'exemple  
-
-
+Cette commande copie les fichiers du portail, pas les XML de `mviewer_apps_dir`.
+Gérer ces derniers séparément ou utiliser `playbooks/update_apps.yml` lorsqu’un
+dépôt Git de cartes est configuré. Recharger le catalogue après le déploiement.
+Pour personnaliser le rendu, modifier les sources HTML et Mustache, puis les
+redéployer ; une nouvelle copie depuis le dépôt remplace les modifications faites
+directement sur le serveur.

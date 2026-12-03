@@ -509,16 +509,15 @@
       }
     },
     {
-      "name": "organization",
+      "name": "studio organization",
       "protocol": "openid-connect",
-      "protocolMapper": "oidc-organization-membership-mapper",
+      "protocolMapper": "oidc-usermodel-attribute-mapper",
       "consentRequired": false,
       "config": {
-        "claim.name": "organization",
-        "jsonType.label": "JSON",
-        "multivalued": "true",
-        "addOrganizationAttributes": "false",
-        "addOrganizationId": "false",
+        "user.attribute": "organizations",
+        "claim.name": "studio_organization",
+        "jsonType.label": "String",
+        "multivalued": "false",
         "id.token.claim": "true",
         "access.token.claim": "true",
         "userinfo.token.claim": "true",

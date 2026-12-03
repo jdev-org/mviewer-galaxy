@@ -15,9 +15,11 @@ les URL publiques doivent correspondre à celles utilisées pour les retours OID
 Ansible peut configurer HTTPS à la fin de `install.yml`, après le démarrage de
 nginx. Pour activer cette étape facultative, définir `nginx_https_enabled: true`
 avant l’installation : le déploiement appelle alors `playbooks/configure_https.yml`
-sans commande supplémentaire. Avec `false`, la valeur par défaut, il conserve la
-configuration HTTPS existante sans la modifier. Le playbook peut aussi s’exécuter
-seul sur une installation déjà en service.
+sans commande supplémentaire. Avec `false`, la valeur par défaut, le playbook
+HTTPS seul ne modifie rien. En revanche, un déploiement complet régénère le site
+nginx sans TLS lorsque cette option vaut `false` : conserver `true` pour maintenir
+HTTPS sur nginx local. Le playbook peut aussi s’exécuter seul sur une installation
+déjà en service.
 
 Lorsque HTTPS est activé, le playbook vérifie la présence du site Galaxy, puis
 installe via APT les paquets `certbot` et `python3-certbot-nginx` s’ils sont absents,
@@ -96,6 +98,79 @@ Le port publié se règle avec `PROXY_HTTP_PORT` ; le Compose le publie sur les
 interfaces de l'hôte. Le template nginx résout le nom du Keycloak local à la
 réception des requêtes, ce qui permet de démarrer dans les deux modes.
 
+### Adresse du client et proxys de confiance
+
+Depuis GeoServer 3.0.2, les en-têtes d’adresse cliente ne sont acceptés par défaut
+que depuis un proxy local. Le proxy Docker fonctionne dans un autre conteneur :
+pour utiliser l’adresse transmise à GeoServer, déclarer ce proxy avec
+`GEOSERVER_TRUSTED_PROXIES`. Cette configuration concerne les adresses clientes ;
+elle ne configure ni OIDC ni TLS.
+
+Relever l’adresse du service `proxy` avec `docker network inspect mviewer-galaxy_default`,
+puis la renseigner dans `docker/.env.docker`. Par exemple, si son adresse est
+`172.30.0.5` :
+
+```dotenv
+GEOSERVER_TRUSTED_PROXIES=172.30.0.5
+```
+
+Cette adresse est un exemple à remplacer ; elle peut changer à la recréation du
+conteneur. Utiliser uniquement l’adresse réelle du proxy ou un réseau dédié dont
+les membres sont maîtrisés, jamais une autorisation globale. Charger la surcharge
+Compose fournie, en conservant les profils adaptés au déploiement :
+
+```bash
+cp -n docker/docker-compose.proxy.example.yml docker/docker-compose.proxy.yml
+docker compose --env-file docker/.env.docker \
+  -f docker/docker-compose.yml -f docker/docker-compose.proxy.yml \
+  --profile geoserver --profile postgres up -d
+```
+
+Cet exemple utilise PostgreSQL local ; omettre `--profile postgres` pour une base
+externe. Conserver les deux options `-f` lors des commandes suivantes. Définir
+la variable dans `.env.docker` sans charger la surcharge ne la transmet pas à
+GeoServer.
+
+Les templates Galaxy transmettent à GeoServer l’adresse du proxy précédent,
+pas toute la chaîne des proxys. Avec un proxy externe supplémentaire, configurer
+le module nginx `real_ip` dans la configuration gérée pour obtenir l’adresse du
+navigateur. Exemple pour un proxy externe dont l’adresse est `192.0.2.10` :
+
+```nginx
+set_real_ip_from 192.0.2.10;
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+```
+
+Adapter cette adresse et conserver ce réglage dans la configuration source, afin
+qu’un redéploiement ne l’efface pas. Sur le déploiement Ansible standard, nginx et
+GeoServer sont sur le même serveur ; le proxy local est déjà reconnu. Voir les
+[notes de migration GeoServer](https://docs.geoserver.org/3.0.x/en/user/installation/upgrade3/).
+
+### Exemple nginx sur le même serveur
+
+Pour laisser les ports 80 et 443 au nginx externe, définir `PROXY_HTTP_PORT=8081`
+dans `docker/.env.docker`, puis recréer le service `proxy`. Configurer ensuite
+un site HTTP nginx pour le domaine public, par exemple :
+
+```nginx
+server {
+    listen 80;
+    server_name maps.example.org;
+
+    location / {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+Le port 8081 est un exemple : choisir un port libre, distinct du port REST
+GeoServer (`GEOSERVER_HTTP_PORT`, 8080 par défaut). Le plugin Certbot nginx décrit
+ci-dessous ajoute ensuite le certificat et l’écoute HTTPS à ce site.
+
 ## Certificats TLS du reverse proxy externe
 
 ### Si vous n'avez pas encore de certificats
@@ -113,19 +188,20 @@ Installation typique sur Debian/Ubuntu :
 
 ```bash
 sudo apt update
-sudo apt install certbot
+sudo apt install certbot python3-certbot-nginx
 ```
 
-Émission d'un certificat standalone :
-
-```bash
-sudo certbot certonly --standalone -d maps.example.org
-```
-
-Si nginx est déjà configuré pour ce domaine, utiliser plutôt :
+Si nginx sert déjà le domaine, privilégier son plugin :
 
 ```bash
 sudo certbot --nginx -d maps.example.org
+```
+
+Le mode standalone reste possible si aucun serveur n’utilise le port 80.
+Si nginx utilise ce port, l’arrêter temporairement avant cette commande :
+
+```bash
+sudo certbot certonly --standalone -d maps.example.org
 ```
 
 Une fois le certificat émis, utiliser les fichiers suivants dans nginx :
@@ -148,3 +224,15 @@ sudo certbot renew
 
 Après le renouvellement, recharger le nginx déjà déployé pour qu’il utilise les
 certificats actualisés.
+
+Avec un certificat obtenu en standalone, le renouvellement doit aussi libérer
+le port 80. Configurer les hooks d’arrêt et de reprise dans la tâche de
+renouvellement, par exemple sur un serveur où nginx est le seul service HTTP :
+
+```bash
+sudo certbot renew --pre-hook 'systemctl stop nginx' --post-hook 'systemctl start nginx'
+```
+
+Avec le plugin nginx, conserver nginx actif et vérifier la planification avec
+`sudo systemctl status certbot.timer`, puis vérifier le renouvellement avec
+`sudo certbot renew --dry-run`. Voir la [documentation Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates).

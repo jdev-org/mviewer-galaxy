@@ -62,6 +62,10 @@ configuration in GeoServer: adding the same headers in nginx can produce duplica
 browsers reject. See [CORS
 errors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors).
 
+The **Security > CORS** menu applies to the 3.0.2 distribution. The upstream
+container documentation may still describe **Server > Global Settings**; use the
+menu for your installed version, with the same settings and restart requirement.
+
 ### Check the response and preflight
 
 Test with the client application's actual origin:

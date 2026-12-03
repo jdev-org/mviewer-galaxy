@@ -54,12 +54,50 @@ settings belong in `site.yml` and secrets in `secrets.vault.yml`;
 | Client secret | `MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET` | `mviewerstudio_oidc_client_secret` in the Vault |
 | Scopes | `MVIEWERSTUDIO_AUTHLIB_SCOPE` | `mviewerstudio_oidc_scope` |
 | Allowed groups | `MVIEWERSTUDIO_AUTHLIB_ALLOWED_GROUPS` | `mviewerstudio_oidc_allowed_groups` |
+| Claims mapping | `MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING` | `mviewerstudio_oidc_claims_mapping` |
 | Studio session key | `SECRET_KEY` | `mviewerstudio_secret_key` in the Vault |
 
 The session key belongs to Studio and is separate from the OIDC client secret.
 Successful sign-in alone does not grant access: received claims must also match
 the allowed groups and the format expected by the application. The realm in
 `resources/keycloak/mviewer-realm.json` provides example mappers.
+
+## Studio organization
+
+Studio uses an organization name as a string to organize saved maps. The supplied
+realm exposes this application value in `studio_organization`, using Keycloak's
+standard **User Attribute** mapper:
+
+| Mapper option | Value |
+|---|---|
+| User Attribute | `organizations` |
+| Token Claim Name | `studio_organization` |
+| Claim JSON Type | `String` |
+| Multivalued | Disabled |
+| Add to ID token / access token / userinfo | Enabled |
+
+The mapper uses the first value of the user's `organizations` attribute. This
+contract defines Studio's map organization; it does not replace Keycloak's native
+`organization` object, which continues to describe memberships through its scope.
+
+The supplied configuration maps this claim to Studio's internal field:
+
+```dotenv
+MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING='{"organization":"studio_organization"}'
+```
+
+With Ansible, the corresponding value in `site.yml` is:
+
+```yaml
+mviewerstudio_oidc_claims_mapping:
+  organization: studio_organization
+```
+
+For an existing provider, create this mapper or adapt the path to the text claim
+it actually emits. If the provider emits a list, `organization[0]` can select its
+first item; that path does not work with Keycloak's native object. Without a
+value, Studio falls back to `DEFAULT_ORG` (`public` in the supplied configuration).
+Set user attributes before opening access to users.
 
 ## Configure the applications
 

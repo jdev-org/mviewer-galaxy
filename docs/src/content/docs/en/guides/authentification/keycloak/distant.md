@@ -11,6 +11,11 @@ In the remote realm, configure an OpenID Connect client for Studio with client a
 
 Provide the scopes and claims requested by Studio. The local realm supplied in `resources/keycloak/mviewer-realm.json` can serve as a reference for the mappers.
 
+The supplied realm uses the standard **User Attribute** mapper to emit
+`studio_organization` as text. For an existing realm, configure the same claim or
+adapt Studio mapping as described in the
+[OIDC reference](/mviewer-galaxy/en/reference/oidc/#studio-organization).
+
 ## Configure Studio
 
 In `docker/.envs-mviewerstudio`, enter the remote server values:
@@ -29,6 +34,7 @@ For example, for the `mviewer` realm:
 MVIEWERSTUDIO_AUTHLIB_ISSUER=https://sso.example.org/realms/mviewer
 MVIEWERSTUDIO_AUTHLIB_METADATA_URL=https://sso.example.org/realms/mviewer/.well-known/openid-configuration
 MVIEWERSTUDIO_AUTHLIB_CLIENT_ID=mviewerstudio
+MVIEWERSTUDIO_AUTHLIB_CLAIMS_MAPPING='{"organization":"studio_organization"}'
 MVIEWERSTUDIO_AUTHLIB_CLIENT_SECRET=client-secret
 SECRET_KEY=replace-with-a-long-random-secret
 ```

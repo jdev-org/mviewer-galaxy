@@ -29,7 +29,7 @@ de la configuration décrite ci-dessous.
 | 6. [Préparer les secrets](#install-secrets) | Définir les accès GeoServer, la clé Studio et les secrets OIDC éventuels, puis chiffrer le Vault. | Secrets disponibles pour le playbook. |
 | 7. [Contrôler et déployer](#install-deployment) | Vérifier les prérequis, puis exécuter le playbook avec les fichiers du site et des secrets. | Applications installées et services configurés. |
 | Facultatif. [Configurer HTTPS](#configurer-https-avec-lets-encrypt) | Activer `nginx_https_enabled` dans `site.yml` avant le déploiement ; `install.yml` configure HTTPS à la fin. | Certificat, redirection et renouvellement configurés. |
-| 8. [Vérifier les applications](#install-applications) | Ouvrir les URL publiques et [consulter les services et journaux](#install-operations). | Accueil, Mviewer, Studio et GeoServer accessibles. |
+| 8. [Vérifier les applications](#install-applications) | Ouvrir les URL publiques et [consulter les services et journaux](#install-operations). | Mviewer, Studio et GeoServer accessibles ; portail si activé. |
 | 9. [Configurer CORS si nécessaire](#install-cors) | Autoriser les origines clientes si les cartes interrogent GeoServer depuis une autre origine. | Requêtes du navigateur autorisées pour ces clients. |
 
 <div class="ansible-section-anchor" id="install-components"></div>
@@ -417,8 +417,7 @@ la base, les identifiants SQL, les journaux et les accès réseau restent géré
 désactivée.
 
 Avant d’installer les paquets, le rôle détecte un cluster sur `postgres_port` et conserve sa version
-majeure. Seul ce cluster est démarré et configuré ; un port ne correspondant à aucun cluster
-existant bloque le déploiement.
+majeure. Seul ce cluster est démarré et configuré ; si des clusters existent, un port ne correspondant à aucun d’entre eux bloque le déploiement.
 
 Les versions minimales sont `postgres_minimum_version: 14` et `postgres_minimum_postgis_version: 3`,
 configurables dans `site.yml`. Les versions sont vérifiées avant toute écriture SQL. Une version
@@ -598,6 +597,11 @@ certificat et de son renouvellement.
 
 ## Accéder aux applications
 
+L’accueil et le catalogue sont optionnels et désactivés par défaut. Les lignes
+correspondantes du tableau supposent `galaxy_home_enabled: true` dans `site.yml`.
+Sans portail, `/` redirige vers `/mviewer/` et le retour OIDC après déconnexion
+utilise également `/mviewer/`.
+
 Exemples avec le domaine public `cartes.example.org` et la cible SSH `serveur.example.org`. Les
 ports indiqués sont les valeurs par défaut.
 
@@ -632,7 +636,7 @@ GeoServer. Fournir sa valeur actuelle via `geoserver_admin_password` dans le fic
 déploiements suivants. La création ou modification de l’administrateur et la suppression de l’ancien
 compte sont automatisées uniquement avec `geoserver_manage_admin: true`.
 
-L’accueil et le catalogue sont déployés depuis les répertoires locaux `home/`, `header/` et `catalogue/`. Voir [la personnalisation et le redéploiement de l’accueil](/mviewer-galaxy/guides/ansible/environnement/#accueil-en-tête-et-catalogue). Pour OIDC, autoriser aussi l’URL publique `/accueil/` comme retour après déconnexion.
+Lorsque le portail est activé, l’accueil et le catalogue sont déployés depuis les répertoires locaux `home/`, `header/` et `catalogue/`. Voir [la personnalisation et le redéploiement de l’accueil](/mviewer-galaxy/guides/ansible/environnement/#accueil-en-tête-et-catalogue). Pour OIDC, autoriser le retour après déconnexion `/accueil/` si le portail est activé, sinon `/mviewer/`, avec le domaine et le protocole publics.
 
 <div class="ansible-section-anchor" id="install-cors"></div>
 
@@ -723,7 +727,10 @@ ansible-playbook playbooks/upgrade_mviewer.yml -e @site.yml --ask-become-pass
 | `-e @site.yml` | Charge la version et les paramètres propres au site. |
 | `--ask-become-pass` | Demande le mot de passe sudo utilisé pendant la mise à jour. |
 
-Ce playbook conserve les liens partagés et leurs données et ne demande pas les secrets de Studio ou de PostgreSQL.
+Ce playbook conserve les liens partagés et leurs données et ne demande pas les
+secrets de Studio ou de PostgreSQL. Par défaut,
+`mviewer_force_update: false` refuse d’écraser des modifications locales des sources
+suivies ; définir explicitement `true` uniquement pour les abandonner.
 
 ## Désinstaller Galaxy
 
@@ -735,7 +742,8 @@ ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
   -e @site.yml --ask-become-pass --check --diff
 ```
 
-Retirer `--check --diff` pour appliquer. Le playbook retire les services et sources
+Toutes les options de suppression valent `false` par défaut. Retirer
+`--check --diff` pour appliquer. Le playbook retire les services et sources
 Studio/GeoServer, le site nginx Galaxy et les sources du portail/Mviewer. Les autres
 sites nginx restent configurés. La racine `galaxy_install_dir`
 (`/var/www/mviewergalaxy` par défaut) est supprimée avec son contenu, y compris

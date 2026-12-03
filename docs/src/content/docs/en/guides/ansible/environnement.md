@@ -26,7 +26,7 @@ on the control machine without executing it through a shell.
 | `group_vars/all/common.yml` | System accounts, shared paths, common packages and public URL scheme |
 | `group_vars/all/mviewer.yml` | Git source and version, shared apps/store/public directories |
 | `group_vars/all/mviewerstudio.yml` | Git source and version, Gunicorn, paths and public OIDC settings |
-| `group_vars/all/nginx.yml` | Public server name, HTTP port and logs |
+| `group_vars/all/nginx.yml` | Public server name, HTTP port, logs and HTTPS settings |
 | `group_vars/all/postgres.yml` | Packages, database and user defaults, port, socket and pg_hba template |
 | `group_vars/all/geoserver.yml` | Version, archive checksum, Java, paths, ports and PostGIS catalog |
 | `group_vars/all/geoserver_extensions.yml` | Extension list with URLs and SHA-256 checksums |
@@ -75,11 +75,59 @@ galaxy_public_scheme: http
 | `geoserver_port` | Internal Jetty port; `8080` by default. |
 | `galaxy_public_scheme` | Public `http` or `https` scheme forwarded to applications by nginx. |
 
-Nginx serves `/accueil/`, `/header/`, `/catalogue/`, `/mviewer/`, `/mviewerstudio/` and
-`/geoserver/`. Studio and GeoServer listen locally by default.
+Nginx serves `/mviewer/`, `/mviewerstudio/` and `/geoserver/`. Enable
+`galaxy_home_enabled: true` to add `/accueil/`, `/header/` and `/catalogue/`.
+Studio and GeoServer listen locally by default.
 
 Behind a TLS terminator, use `galaxy_public_scheme: https`. This variable does not install a
 certificate.
+
+## Check the HTTP port before installation
+
+Ansible checks `nginx_http_port` before installation, including with `--tags check`
+and `--check`. If another service uses the port, update `site.yml`, for example:
+
+```yaml
+nginx_http_port: 8081
+```
+
+The playbook does not choose another port. It permits an existing Galaxy nginx
+site on the same port. The check requires `ss` (`iproute2`) and also runs with
+`--tags nginx`. Update the firewall, public URLs and OIDC callbacks when changing
+the port. Local HTTPS requires port 80; use an external TLS terminator for an
+alternative HTTP port.
+
+## Dedicated Galaxy nginx site
+
+Galaxy uses `/etc/nginx/sites-available/mviewergalaxy` and its link under
+`sites-enabled/mviewergalaxy`. The role retains `default`, other sites and
+`nginx.conf`. Galaxy log rotation uses `/etc/logrotate.d/mviewergalaxy-nginx`.
+It backs up the site before changes and migrates the former `mviewer-galaxy`
+site only when it carries its Ansible marker.
+
+## Configure the HTTPS certificate
+
+Local TLS is disabled by default. Set these values in `site.yml` to enable it:
+
+```yaml
+nginx_https_enabled: true
+nginx_https_email: admin@example.org
+galaxy_public_scheme: https
+nginx_http_port: 80
+```
+
+`install.yml` then runs `playbooks/configure_https.yml` after nginx starts.
+`nginx_https_certificate_name` defaults to `nginx_server_name`; override it when
+reusing a certificate with another name. The playbook installs Certbot and
+`python3-certbot-nginx` if needed and configures redirection and renewal.
+
+With `nginx_https_enabled: false`, the standalone HTTPS playbook makes no changes.
+Rerunning `install.yml --tags nginx` with this value removes local TLS and its
+redirection without deleting certificates or disabling renewal. For an external
+TLS terminator, retain `galaxy_public_scheme: https`.
+
+See the shared [HTTPS guide](/mviewer-galaxy/en/guides/commun/https/)
+and [HTTPS troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/#https-unreachable-or-invalid-certificate).
 
 ## One Vault for application secrets
 
@@ -195,11 +243,15 @@ for the first migration. The old account (`geoserver_bootstrap_admin_username`, 
 removed after the new administrator is verified, unless `geoserver_remove_bootstrap_admin: false`.
 See [administrator
 replacement](/mviewer-galaxy/en/guides/installation-ansible/#automatically-replace-the-geoserver-administrator).
-The role uses this password without changing it.
+When administrator management is disabled, the role uses these credentials without changing them.
 
 Studio always requires `mviewerstudio_secret_key`. For OIDC, set `mviewerstudio_auth_mode: authlib`.
 Configure the issuer, client and secret through `mviewerstudio_oidc_*`. The callback must match the
 domain, public scheme and `mviewerstudio_url_prefix`.
+
+The default mapping reads the text claim `studio_organization`. Configure the
+provider’s **User Attribute** mapper or adapt `mviewerstudio_oidc_claims_mapping`
+to its claim format, following the [OIDC reference](/mviewer-galaxy/en/reference/oidc/#studio-organization).
 
 ## Install without the home portal
 
@@ -209,7 +261,8 @@ Set this option in `site.yml` and load it with `-e @site.yml`:
 galaxy_home_enabled: false
 ```
 
-The default is `true`. When disabled, Ansible skips copying the home page,
+The default is `false`. Set `galaxy_home_enabled: true` to enable the portal.
+When disabled, Ansible skips copying the home page,
 shared header, catalogue and fallback map. nginx redirects `/` to `/mviewer/`,
 and Studio uses the same landing page.
 
@@ -220,7 +273,7 @@ disabled; it does not update nginx routes.
 
 ## Home page, header and catalogue
 
-Ansible copies the local `home/`, `header/` and `catalogue/` directories to the
+With `galaxy_home_enabled: true`, Ansible copies the local `home/`, `header/` and `catalogue/` directories to the
 target. Keep them alongside `ansible/` in the control-machine checkout. The
 `nginx` role copies their contents without rendering JavaScript or Mustache
 as Jinja templates.

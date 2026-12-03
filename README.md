@@ -20,7 +20,8 @@ OIDC gérée par Authlib et Keycloak.
 
 Configurer `docker/.env.docker` et les fichiers `.envs-*` à la racine de `docker/` selon le
 [guide Docker](docker/README.md).
-Mviewer et nginx démarrent toujours. Les profils `keycloak`, `geoserver`,
+Le fichier fourni laisse `COMPOSE_PROFILES` vide : seuls Mviewer et nginx
+démarrent sans profil. Les profils `keycloak`, `geoserver`,
 `postgres` et `studio` activent les services locaux correspondants.
 Les [combinaisons de profils](docker/README.md#démarrer-la-stack) couvrent les
 services locaux ou existants ; Studio peut être ajouté à chaque combinaison.
