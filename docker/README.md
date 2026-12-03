@@ -38,6 +38,14 @@ y compris sur un volume existant. Après modification, recréer le conteneur ave
 Le [guide réseau PostgreSQL](../docs/src/content/docs/guides/geoserver-docker.md#accès-réseau)
 précise les valeurs et leur effet.
 
+Après le déploiement, la tâche `geoserver-postgis` du profil `geoserver` crée ou
+met à jour l’entrepôt `postgis` dans le workspace `donnessig`. Elle utilise la
+base, le propriétaire et le mot de passe `GALAXY_*` de `.envs-postgres`, puis
+vérifie la connexion réelle. Les accès REST sont lus dans `.envs-geoserver`.
+La tâche ignore la connexion locale si le service `postgres` est absent.
+Les paramètres et la commande de relance sont dans le
+[guide du catalogue](../docs/src/content/docs/guides/geoserver-docker.md#connexion-postgis-automatique-avec-docker).
+
 Le profil `geoserver` active aussi la préparation des JAR `sec-oidc` et la
 configuration REST de Keycloak/OIDC. Avant le premier lancement, copier
 `.envs-geoserver-oidc.example` vers `.envs-geoserver-oidc` et y renseigner
@@ -89,9 +97,10 @@ et `/keycloak/` nécessitent leurs profils respectifs ; elles ne sont pas relié
 automatiquement aux services existants. Pour retirer un service déjà lancé,
 l’arrêter explicitement : changer de profil ne l’arrête pas.
 
-## Vérifier l’initialisation PostgreSQL
+## Vérifier PostgreSQL et la connexion GeoServer
 
-Avec Docker accessible et l’image `postgis/postgis:17-3.7` disponible localement,
+Avec Docker accessible et les images `postgis/postgis:17-3.7` et
+`docker.osgeo.org/geoserver:3.0.2` disponibles localement,
 lancer depuis la racine du dépôt :
 
 ```bash
@@ -100,7 +109,9 @@ python3 -m unittest discover -s docker/tests -v
 
 Les tests utilisent des conteneurs et volumes temporaires pour vérifier la
 création d’une base personnalisée, son propriétaire, PostGIS, le redémarrage et
-les règles réseau sur un volume neuf ou existant.
+les règles réseau sur un volume neuf ou existant. Ils vérifient aussi la création
+et la mise à jour de l’entrepôt GeoServer, sa connexion avec le propriétaire de
+la base et les erreurs d’accès.
 
 ## Guides
 

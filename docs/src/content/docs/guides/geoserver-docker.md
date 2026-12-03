@@ -254,48 +254,65 @@ Depuis `ansible/` :
 ansible-playbook playbooks/geoserver_admin.yml
 ```
 
-Le fichier local est ignoré par Git. Il est lu par la tâche Ansible et n’est pas
-injecté au démarrage du conteneur. Les comptes restent dans le catalogue
+Le fichier local est ignoré par Git. Il est lu par la tâche Ansible et par les
+tâches Docker de configuration REST. Les comptes restent dans le catalogue
 persistant ; la tâche peut être relancée et n’exige plus l’ancien mot de passe
 une fois le remplacement terminé. Elle ne modifie pas PostgreSQL.
 
 ## Configurer le catalogue
 
-Après démarrage, utiliser les mêmes modules REST Ansible que l’installation
-native pour configurer le workspace par défaut `donnessig` et l’entrepôt `postgis` :
+### Connexion PostGIS automatique avec Docker
 
-```bash
-cp docker/geoserver/site.example.yml docker/geoserver/site.yml
-```
+La tâche `geoserver-postgis` est lancée avec le profil `geoserver`, après que
+GeoServer et le PostgreSQL local optionnel sont prêts. Elle crée ou met à jour
+l’entrepôt `postgis` dans le workspace `donnessig`, en utilisant le propriétaire
+de la base défini dans `docker/.envs-postgres` :
 
-| Paramètre de `site.yml` | Valeur à adapter |
+| Variable | Paramètre de connexion |
 |---|---|
-| `geoserver_rest_url` | URL vue depuis le poste de contrôle, `http://127.0.0.1:8080/geoserver` par défaut. Adapter si le port Docker change. |
-| `geoserver_postgres_host` | `postgres` pour le profil local, adresse de la base pour un serveur existant. |
-| `geoserver_postgres_port` | `5432` par défaut, port du serveur SQL vu depuis GeoServer. |
-| `postgres_database`, `postgres_username` | Même base et même compte que ceux créés ou fournis. |
-| `geoserver_manage_admin` | `true` pour créer le nouvel administrateur du Vault et retirer le compte initial après vérification. |
-| `geoserver_catalog_state_file` | Fichier d’état sur le poste de contrôle ; le chemin d’exemple est ignoré par Git. |
+| `GALAXY_DATABASE` | Nom de la base créée. |
+| `GALAXY_USERNAME` | Compte propriétaire de cette base, distinct du superutilisateur du cluster. |
+| `GALAXY_PASSWORD` | Mot de passe du propriétaire. |
 
-Créer le Vault selon le [guide Ansible](/mviewer-galaxy/guides/installation-ansible/#install-secrets).
-Y renseigner `postgres_password`, `geoserver_admin_username` et
-`geoserver_admin_password`. Pour remplacer l’administrateur initial, ajouter
-`geoserver_bootstrap_admin_password` et choisir un nouveau nom distinct de `admin`.
-Une distribution vierge utilise initialement `admin` / `geoserver`.
-Si la tâche dédiée ci-dessus a déjà remplacé ce compte, utiliser dans le Vault
-le nom et le mot de passe renseignés dans `docker/.envs-geoserver` et conserver
-`geoserver_manage_admin: false` pour configurer uniquement le catalogue.
+L’authentification REST utilise `GEOSERVER_ADMIN_USER` et
+`GEOSERVER_ADMIN_PASSWORD` de `.envs-geoserver`. Si ces accès sont refusés lors
+de la première installation, la tâche utilise les accès
+`GEOSERVER_BOOTSTRAP_ADMIN_*` du même fichier. Elle ne crée ni ne supprime de
+compte administrateur.
 
-Depuis `ansible/`, avec le chemin de votre Vault :
+Les paramètres suivants peuvent être ajoutés dans `docker/.envs-geoserver` ;
+le modèle voisin contient leurs valeurs par défaut :
+
+| Variable | Valeur par défaut |
+|---|---|
+| `GEOSERVER_POSTGIS_ENABLED` | `true` ; mettre `false` pour désactiver la tâche. |
+| `GEOSERVER_POSTGIS_REST_URL` | `http://geoserver:8080/geoserver`, accessible depuis le conteneur de configuration. |
+| `GEOSERVER_WORKSPACE` | `donnessig`. |
+| `GEOSERVER_DATASTORE` | `postgis`. |
+| `GEOSERVER_POSTGIS_HOST` | `postgres`, accessible depuis GeoServer. |
+| `GEOSERVER_POSTGIS_PORT` | `5432`. |
+| `GEOSERVER_POSTGIS_SCHEMA` | `public`. |
+
+En l’absence du service local `postgres`, la tâche ignore la connexion locale
+par défaut. Pour une base existante, renseigner son adresse et son port ainsi
+que ses accès `GALAXY_*`. PostgreSQL doit autoriser l’adresse cliente de GeoServer
+dans ses règles réseau. La tâche liste les types disponibles pour vérifier la
+connexion réelle à PostGIS, sans publier de couche. Un échec de connexion produit
+un code de sortie non nul, sans afficher les mots de passe. Les workspaces et
+entrepôts existants sont réutilisés, y compris lors des relances et changements
+de mot de passe. Un workspace par défaut déjà défini est conservé.
+
+Pour appliquer cette évolution à une stack déjà déployée, ou relancer après
+modification des paramètres :
 
 ```bash
-ansible-playbook playbooks/configure_geoserver.yml \
-  -e @../docker/geoserver/site.yml -e @secrets.vault.yml --ask-vault-pass
+docker compose --env-file docker/.env.docker -f docker/docker-compose.yml \
+  --profile geoserver --profile postgres up -d --no-deps --force-recreate geoserver-postgis
 ```
 
-Ce playbook configure uniquement GeoServer par REST ; il ne crée pas de service
-systemd et ne modifie pas le serveur PostgreSQL. Il peut être relancé après une
-modification des accès ou du catalogue.
+Cette commande suppose GeoServer et PostgreSQL déjà démarrés. Vérifier le résultat
+avec `docker compose --env-file docker/.env.docker -f docker/docker-compose.yml logs geoserver-postgis` ;
+une exécution réussie termine par `GeoServer PostGIS datastore configured and connection verified.`
 
 ## Vérifier et conserver les données
 
