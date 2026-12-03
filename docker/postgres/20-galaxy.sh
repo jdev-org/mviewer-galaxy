@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Executed only when the database volume is first initialized.
-: "${GALAXY_DATABASE:?Set GALAXY_DATABASE}"
-: "${GALAXY_USERNAME:?Set GALAXY_USERNAME}"
+: "${GALAXY_DATABASE:=donneessig}"
+: "${GALAXY_USERNAME:=usersig}"
 : "${GALAXY_PASSWORD:?Set GALAXY_PASSWORD}"
 psql --username "$POSTGRES_USER" --dbname postgres --set ON_ERROR_STOP=1 \
     --set galaxy_user="$GALAXY_USERNAME" --set galaxy_db="$GALAXY_DATABASE" \

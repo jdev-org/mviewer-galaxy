@@ -1,4 +1,8 @@
-# Administrateur du cluster PostgreSQL (distinct du compte applicatif).
-POSTGRES_PASSWORD=
-# Mot de passe du compte applicatif ; même valeur que postgres_password du Vault.
+# Base créée au premier déploiement sur un volume neuf.
+GALAXY_DATABASE=donneessig
+# Administrateur propriétaire de la base, sans droits de superutilisateur.
+GALAXY_USERNAME=usersig
+# Mot de passe du propriétaire ; même valeur que postgres_password du Vault.
 GALAXY_PASSWORD=
+# Administrateur du cluster PostgreSQL (distinct du propriétaire de la base).
+POSTGRES_PASSWORD=
