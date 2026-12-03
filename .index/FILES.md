@@ -109,13 +109,13 @@ docs/src/assets/galaxy-map-en.svg
 docs/src/assets/galaxy-map.svg
 docs/src/assets/mviewer-logo.svg
 docs/src/content.config.ts
-docs/src/content/docs/404.md
-docs/src/content/docs/en/404.md
+docs/src/content/docs/404.md : Page introuvable et liens vers les guides.
+docs/src/content/docs/en/404.md : Version anglaise : page introuvable et liens vers les guides.
 docs/src/content/docs/en/guides/ansible/depannage.md : Version anglaise : diagnostic SSH, prérequis, secrets et services du déploiement Ansible.
 docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md : Version anglaise : guide de test Ansible dans Docker avec systemd, SSH et vérifications des services.
 docs/src/content/docs/en/guides/ansible/environnement.md : Version anglaise : guide des variables Ansible, du Vault, des accès PostgreSQL et des extensions GeoServer.
-docs/src/content/docs/en/guides/authentification/geonode/index.md
-docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md
+docs/src/content/docs/en/guides/authentification/geonode/index.md : Version anglaise : état du guide de connexion avec GeoNode, encore à documenter.
+docs/src/content/docs/en/guides/authentification/georchestra-gateway/index.md : Version anglaise : état du guide de connexion avec geOrchestra Gateway, encore à documenter.
 docs/src/content/docs/en/guides/authentification/keycloak/distant.md : Version anglaise : guide Keycloak distant, paramètres Authlib et tableaux des URL de retour Studio.
 docs/src/content/docs/en/guides/authentification/keycloak/local.md : Version anglaise : guide Keycloak local, tableaux des paramètres Studio et serveur, et comptes de test.
 docs/src/content/docs/en/guides/demarrage.md : Version anglaise : guide de démarrage Docker, choix des profils et accès aux applications.
@@ -125,12 +125,12 @@ docs/src/content/docs/en/guides/exploitation.md : Version anglaise : guide des v
 docs/src/content/docs/en/guides/https.md : Version anglaise : guide du reverse proxy HTTPS, des en-têtes transmis et des certificats TLS.
 docs/src/content/docs/en/guides/installation-ansible.md : Version anglaise : guide pas à pas de l’installation native, des paramètres, du Vault et des vérifications.
 docs/src/content/docs/en/index.mdx
-docs/src/content/docs/en/reference/cookies.md
+docs/src/content/docs/en/reference/cookies.md : Version anglaise : guide des cookies de session, de l’information des utilisateurs et des références existantes.
 docs/src/content/docs/guides/ansible/depannage.md : Diagnostic SSH, prérequis, secrets et services du déploiement Ansible.
 docs/src/content/docs/guides/ansible/developpeur/tester-docker.md : Guide de test Ansible dans Docker avec systemd, SSH et vérifications des services.
 docs/src/content/docs/guides/ansible/environnement.md : Guide des variables Ansible, du Vault, des accès PostgreSQL et des extensions GeoServer.
-docs/src/content/docs/guides/authentification/geonode/index.md
-docs/src/content/docs/guides/authentification/georchestra-gateway/index.md
+docs/src/content/docs/guides/authentification/geonode/index.md : État du guide de connexion avec GeoNode, encore à documenter.
+docs/src/content/docs/guides/authentification/georchestra-gateway/index.md : État du guide de connexion avec geOrchestra Gateway, encore à documenter.
 docs/src/content/docs/guides/authentification/keycloak/distant.md : Guide Keycloak distant, paramètres Authlib et tableaux des URL de retour Studio.
 docs/src/content/docs/guides/authentification/keycloak/local.md : Guide Keycloak local, tableaux des paramètres Studio et serveur, et comptes de test.
 docs/src/content/docs/guides/demarrage.md : Guide de démarrage Docker, choix des profils et accès aux applications.
@@ -140,7 +140,7 @@ docs/src/content/docs/guides/exploitation.md : Guide des volumes partagés, des 
 docs/src/content/docs/guides/https.md : Guide du reverse proxy HTTPS, des en-têtes transmis et des certificats TLS.
 docs/src/content/docs/guides/installation-ansible.md : Guide pas à pas de l’installation native, des paramètres, du Vault et des vérifications.
 docs/src/content/docs/index.mdx
-docs/src/content/docs/reference/cookies.md
+docs/src/content/docs/reference/cookies.md : Guide des cookies de session, de l’information des utilisateurs et des références existantes.
 docs/src/styles/custom.css
 docs/tsconfig.json
 header/config.js
@@ -183,3 +183,5 @@ docker/tests/test_postgres.py : Tests Docker isolés de la base PostGIS, de son 
 docker/postgres/configure-network.sh : Génération des règles pg_hba.conf et des interfaces d’écoute PostgreSQL depuis les variables réseau à chaque démarrage.
 docker/geoserver/ConfigurePostgis.java : Création ou mise à jour REST de l’entrepôt PostGIS avec les accès GALAXY_* et vérification de la connexion.
 docker/tests/test_geoserver_postgis.py : Tests Docker isolés du catalogue GeoServer et de sa connexion au propriétaire PostGIS.
+docs/src/content/docs/en/reference/indexation.md : Version anglaise : guide de génération, consultation et actualisation de l’index Universal Ctags.
+docs/src/content/docs/reference/indexation.md : Guide de génération, consultation et actualisation de l’index Universal Ctags.

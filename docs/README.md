@@ -65,6 +65,9 @@ sélectionner **Pages → Source → GitHub Actions**.
 
 Chaque page Markdown contient un frontmatter `title` et `description`.
 
+Ces conventions s’appliquent à tous les fichiers `.md` de `docs/`, y compris au
+README, aux pages de référence et aux traductions.
+
 Les pages suivent une forme de guide : présenter l’objectif, les prérequis,
 puis les étapes de configuration et les vérifications attendues. Employer un ton
 naturel et direct, avec l’infinitif pour les consignes en français.
@@ -107,9 +110,13 @@ Référence : [configuration manuelle de Starlight](https://starlight.astro.buil
 
 ## Charte graphique
 
-- Bleu nuit : `#1F1F40`, pour l'en-tête et les surfaces sombres.
-- Turquoise : `#2ED2C5`, pour les boutons et les accents.
-- Blanc : `#FFFFFF`, pour les surfaces claires et le symbole du logo.
+Utiliser les couleurs suivantes pour conserver l’identité visuelle du site :
+
+| Couleur | Valeur | Usage |
+|---|---|---|
+| Bleu nuit | `#1F1F40` | En-tête et surfaces sombres. |
+| Turquoise | `#2ED2C5` | Boutons et accents. |
+| Blanc | `#FFFFFF` | Surfaces claires et symbole du logo. |
 
 Le titre d'accueil utilise le bleu nuit en thème clair et un blanc doux en thème
 sombre. Les liens de lecture utilisent une variante turquoise plus foncée sur

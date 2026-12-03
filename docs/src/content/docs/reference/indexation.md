@@ -7,8 +7,9 @@ sidebar:
 
 ## Le dossier `.index`
 
-Le dossier `.index/`, à la racine du dépôt, contient des fichiers générés pour
-faciliter la navigation dans le code source.
+Pour retrouver les définitions de symboles dans le code source, utiliser l’index
+local du dossier `.index/`, à la racine du dépôt. Les étapes suivantes expliquent
+comment le générer, le consulter et le tenir à jour.
 
 | Élément | Rôle |
 |---|---|
@@ -26,15 +27,14 @@ séparément lors du build Astro.
 
 ## Générer l’index
 
-Prérequis : disposer de **Universal Ctags**. Vérifier l’outil installé :
+Avant de générer l’index, vérifier que l’outil installé est bien **Universal Ctags** :
 
 ```bash
 ctags --version
 ```
 
-La sortie doit indiquer `Universal Ctags`.
-
-Depuis la racine du dépôt, créer le dossier et générer l’index :
+Si la sortie indique `Universal Ctags`, poursuivre depuis la racine du dépôt
+pour créer le dossier et générer l’index :
 
 ```bash
 mkdir -p .index
@@ -68,7 +68,7 @@ Depuis la racine du dépôt, vérifier le début du fichier :
 head -n 20 .index/tags
 ```
 
-Pour rechercher un symbole, par exemple `main` :
+Rechercher ensuite un symbole, par exemple `main` :
 
 ```bash
 rg -n '^main\t' .index/tags
@@ -90,8 +90,9 @@ symbole sous le curseur et `Ctrl-t` revient à la position précédente.
 
 ## Mettre à jour et conserver l’index localement
 
-- Relancer la commande de génération complète pour prendre en compte les fichiers ajoutés, modifiés ou supprimés.
+Après un ajout, une modification ou une suppression de fichiers, relancer la
+commande de génération complète. Cette même commande permet de recréer le dossier
+`.index/` s’il a été supprimé.
 
-- Le dossier `.index/` peut être supprimé puis recréé avec cette même commande.
-
-- Pour garder cet artefact hors des commits de votre copie de travail, ajouter une ligne `/.index/` au fichier `.git/info/exclude` du dépôt.
+Pour conserver cet index uniquement dans votre copie de travail, ajouter une ligne
+`/.index/` au fichier `.git/info/exclude` du dépôt.

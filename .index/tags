@@ -3849,7 +3849,7 @@ Catalogue des cartes	catalogue/index.html	/^            <h1>Catalogue des cartes
 Catalogue des démonstrations Mviewer	catalogue/README.md	/^# Catalogue des démonstrations Mviewer$/;"	c	line:1
 Certificats TLS	docs/src/content/docs/guides/https.md	/^## Certificats TLS$/;"	s	line:55
 Changer de version GeoServer	ansible/README.md	/^### Changer de version GeoServer$/;"	S	line:990	section:Installer Mviewer Galaxy avec Ansible""Mettre à jour une installation
-Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:108	chapter:Documentation Mviewer Galaxy
+Charte graphique	docs/README.md	/^## Charte graphique$/;"	s	line:111	chapter:Documentation Mviewer Galaxy
 Check and deploy	docs/src/content/docs/en/guides/installation-ansible.md	/^## Check and deploy$/;"	s	line:483
 Check and preserve data	docs/src/content/docs/en/guides/geoserver-docker.md	/^## Check and preserve data$/;"	s	line:312
 Check applications	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Check applications$/;"	s	line:194
@@ -3914,7 +3914,9 @@ Connexion PostgreSQL refusée	docs/src/content/docs/guides/ansible/depannage.md	
 Connexion SSH et domaine public	docs/src/content/docs/guides/ansible/environnement.md	/^## Connexion SSH et domaine public$/;"	s	line:41
 Connexion refusée vers Keycloak	docs/src/content/docs/guides/depannage.md	/^## Connexion refusée vers Keycloak$/;"	s	line:20
 Construire et démarrer la cible	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Construire et démarrer la cible$/;"	s	line:21
+Consult the official references	docs/src/content/docs/en/reference/cookies.md	/^## Consult the official references$/;"	s	line:42
 Consulter les journaux	docs/src/content/docs/guides/depannage.md	/^## Consulter les journaux$/;"	s	line:13
+Consulter les références officielles	docs/src/content/docs/reference/cookies.md	/^## Consulter les références officielles$/;"	s	line:44
 Consulter les services et les journaux	docs/src/content/docs/guides/ansible/depannage.md	/^## Consulter les services et les journaux$/;"	s	line:70
 Consulter l’index	docs/src/content/docs/reference/indexation.md	/^## Consulter l’index$/;"	s	line:63
 Contrôler la disponibilité du port HTTP avant installation	ansible/roles/nginx/tasks/check_port.yml	/^- name: Contrôler la disponibilité du port HTTP avant installation$/;"	p	line:12
@@ -4007,7 +4009,7 @@ Faire écouter PostgreSQL sur les interfaces configurées	ansible/roles/postgres
 Fichier Vault ou secrets manquants	docs/src/content/docs/guides/ansible/depannage.md	/^## Fichier Vault ou secrets manquants$/;"	s	line:45
 GIS database and network access	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GIS database and network access$/;"	s	line:106
 Generate test settings	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Generate test settings$/;"	s	line:82
-Generate the index	docs/src/content/docs/en/reference/indexation.md	/^## Generate the index$/;"	s	line:27
+Generate the index	docs/src/content/docs/en/reference/indexation.md	/^## Generate the index$/;"	s	line:28
 GeoServer and Studio	docs/src/content/docs/en/guides/ansible/environnement.md	/^## GeoServer and Studio$/;"	s	line:170
 GeoServer client	docs/src/content/docs/en/guides/authentification/keycloak/local.md	/^## GeoServer client$/;"	s	line:73
 GeoServer et Studio	docs/src/content/docs/guides/ansible/environnement.md	/^## GeoServer et Studio$/;"	s	line:257
@@ -4016,7 +4018,7 @@ GeoServer workspace or store not configured	docs/src/content/docs/en/guides/ansi
 GeoServerPostgisTests	docker/tests/test_geoserver_postgis.py	/^class GeoServerPostgisTests(unittest.TestCase):$/;"	c	line:21
 Guides	docker/README.md	/^## Guides$/;"	s	line:116	chapter:Docker : Mviewer, Mviewer Studio et GeoServer
 Générer les paramètres de test	docs/src/content/docs/guides/ansible/developpeur/tester-docker.md	/^## Générer les paramètres de test$/;"	s	line:82
-Générer l’index	docs/src/content/docs/reference/indexation.md	/^## Générer l’index$/;"	s	line:27
+Générer l’index	docs/src/content/docs/reference/indexation.md	/^## Générer l’index$/;"	s	line:28
 Gérer les cartes depuis un dépôt Git	ansible/README.md	/^## Gérer les cartes depuis un dépôt Git$/;"	s	line:526	chapter:Installer Mviewer Galaxy avec Ansible
 Gérer les services	docs/src/content/docs/guides/exploitation.md	/^## Gérer les services$/;"	s	line:41
 HTTP	docker/geoserver/ConfigureOidc.java	/^    private static final HttpClient HTTP = HttpClient.newBuilder()$/;"	f	line:23	class:ConfigureOidc	file:
@@ -4027,6 +4029,8 @@ IMAGE	docker/tests/test_geoserver_postgis.py	/^IMAGE = 'docker.osgeo.org\/geoser
 Identifier l'ancien fichier géré par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancien fichier géré par Galaxy$/;"	p	line:7
 Identifier l'ancienne rotation gérée par Galaxy	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Identifier l'ancienne rotation gérée par Galaxy$/;"	p	line:45
 Identifier le cluster créé lors d'une première installation	ansible/roles/postgres/tasks/main.yml	/^- name: Identifier le cluster créé lors d'une première installation$/;"	p	line:29
+Identifier les cookies de session	docs/src/content/docs/reference/cookies.md	/^## Identifier les cookies de session$/;"	s	line:8
+Identify session cookies	docs/src/content/docs/en/reference/cookies.md	/^## Identify session cookies$/;"	s	line:8
 If you do not have certificates yet	docs/src/content/docs/en/guides/https.md	/^### If you do not have certificates yet$/;"	S	line:26	section:TLS certificates
 Incorrect HTTPS URL or OIDC redirect	docs/src/content/docs/en/guides/ansible/depannage.md	/^## Incorrect HTTPS URL or OIDC redirect$/;"	s	line:174
 Install without the home portal	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Install without the home portal$/;"	s	line:204
@@ -4102,6 +4106,7 @@ Placer le port dans le fichier du proxy	docs/src/content/docs/guides/environneme
 Plan général des étapes d'installation	docs/src/content/docs/guides/installation-ansible.md	/^## Plan général des étapes d'installation$/;"	s	line:17
 PostgreSQL connection refused	docs/src/content/docs/en/guides/ansible/depannage.md	/^## PostgreSQL connection refused$/;"	s	line:126
 PostgresDeploymentTests	docker/tests/test_postgres.py	/^class PostgresDeploymentTests(unittest.TestCase):$/;"	c	line:24
+Prepare information for users	docs/src/content/docs/en/reference/cookies.md	/^## Prepare information for users$/;"	s	line:19
 Prepare network access before installation	docs/src/content/docs/en/guides/installation-ansible.md	/^### Prepare network access before installation$/;"	S	line:415	section:Prepare the GIS database
 Prepare the GIS database	docs/src/content/docs/en/guides/installation-ansible.md	/^## Prepare the GIS database$/;"	s	line:366
 Prepare the GeoServer archive with extensions	docs/src/content/docs/en/guides/ansible/environnement.md	/^### Prepare the GeoServer archive with extensions$/;"	S	line:257	section:Add or update GeoServer extensions
@@ -4122,6 +4127,7 @@ Préparer les journaux sans modifier leurs dates	ansible/roles/logging/tasks/mai
 Préparer localement GeoServer avec ses extensions	ansible/playbooks/prepare_geoserver.yml	/^- name: Préparer localement GeoServer avec ses extensions$/;"	p	line:2
 Préparer l’archive GeoServer avec ses extensions	ansible/README.md	/^### Préparer l’archive GeoServer avec ses extensions$/;"	S	line:797	section:Installer Mviewer Galaxy avec Ansible""Ajouter ou mettre à jour les extensions GeoServer
 Préparer l’archive GeoServer avec ses extensions	docs/src/content/docs/guides/ansible/environnement.md	/^### Préparer l’archive GeoServer avec ses extensions$/;"	S	line:343	section:Ajouter ou mettre à jour les extensions GeoServer
+Préparer l’information des utilisateurs	docs/src/content/docs/reference/cookies.md	/^## Préparer l’information des utilisateurs$/;"	s	line:19
 Prérequis	docs/src/content/docs/guides/installation-ansible.md	/^## Prérequis$/;"	s	line:68
 Présenter la base PostgreSQL retenue	ansible/roles/postgres/tasks/main.yml	/^- name: Présenter la base PostgreSQL retenue$/;"	p	line:98
 Préserver les dossiers existants avant leur remplacement	ansible/roles/mviewer/tasks/main.yml	/^- name: Préserver les dossiers existants avant leur remplacement$/;"	p	line:42
@@ -4163,9 +4169,11 @@ Retirer l'ancien site Galaxy après activation du nouveau	ansible/roles/nginx/ta
 Retirer les anciens marqueurs réseau Galaxy	ansible/roles/postgres/tasks/access.yml	/^- name: Retirer les anciens marqueurs réseau Galaxy$/;"	p	line:2
 Retirer uniquement l'ancienne rotation Galaxy identifiée	ansible/roles/nginx/tasks/migrate_site.yml	/^- name: Retirer uniquement l'ancienne rotation Galaxy identifiée$/;"	p	line:69
 Retrouver les données et consulter les journaux	ansible/README.md	/^## Retrouver les données et consulter les journaux$/;"	s	line:1118	chapter:Installer Mviewer Galaxy avec Ansible
+Review cookies when adding a service	docs/src/content/docs/en/reference/cookies.md	/^## Review cookies when adding a service$/;"	s	line:30
 Rotation des journaux	docs/src/content/docs/guides/ansible/depannage.md	/^## Rotation des journaux$/;"	s	line:229
 Run a single role or upgrade	docs/src/content/docs/en/guides/ansible/environnement.md	/^## Run a single role or upgrade$/;"	s	line:408
 Run the deployment	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Run the deployment$/;"	s	line:117
+Réexaminer les cookies lors d’un ajout de service	docs/src/content/docs/reference/cookies.md	/^## Réexaminer les cookies lors d’un ajout de service$/;"	s	line:31
 Rétablir les journaux PostgreSQL hors de Galaxy	ansible/roles/postgres/tasks/uninstall.yml	/^- name: Rétablir les journaux PostgreSQL hors de Galaxy$/;"	p	line:25
 Réutiliser la base SIG existante ou la créer si absente	ansible/roles/postgres/tasks/main.yml	/^- name: Réutiliser la base SIG existante ou la créer si absente$/;"	p	line:85
 SQL	docker/postgres/20-galaxy.sh	/^    --set galaxy_password="$GALAXY_PASSWORD" <<'SQL'$/;"	h	line:10
@@ -4192,7 +4200,7 @@ Sélectionner le cluster du port configuré	ansible/roles/postgres/tasks/detect_
 TLS certificates	docs/src/content/docs/en/guides/https.md	/^## TLS certificates$/;"	s	line:24
 The `.index` directory	docs/src/content/docs/en/reference/indexation.md	/^## The `.index` directory$/;"	s	line:8
 The configured port does not change	docs/src/content/docs/en/guides/depannage.md	/^## The configured port does not change$/;"	s	line:50
-Traductions	docs/README.md	/^## Traductions$/;"	s	line:89	chapter:Documentation Mviewer Galaxy
+Traductions	docs/README.md	/^## Traductions$/;"	s	line:92	chapter:Documentation Mviewer Galaxy
 Troubleshoot the target	docs/src/content/docs/en/guides/ansible/developpeur/tester-docker.md	/^## Troubleshoot the target$/;"	s	line:222
 Télécharger et vérifier les archives des extensions	ansible/roles/geoserver_extensions/tasks/main.yml	/^- name: Télécharger et vérifier les archives des extensions$/;"	p	line:31
 Télécharger la distribution officielle sur le poste de contrôle	ansible/roles/geoserver_extensions/tasks/prepare.yml	/^- name: Télécharger la distribution officielle sur le poste de contrôle$/;"	p	line:21

@@ -7,8 +7,9 @@ sidebar:
 
 ## The `.index` directory
 
-The `.index/` directory at the repository root contains generated files that
-help navigate the source code.
+To find symbol definitions in the source code, use the local index in the
+`.index/` directory at the repository root. The following steps explain how to
+generate it, browse it and keep it up to date.
 
 | Item | Purpose |
 |---|---|
@@ -26,15 +27,14 @@ the Astro build.
 
 ## Generate the index
 
-Prerequisite: **Universal Ctags** must be available. Check the installed tool:
+Before generating the index, check that the installed tool is **Universal Ctags**:
 
 ```bash
 ctags --version
 ```
 
-The output must identify `Universal Ctags`.
-
-From the repository root, create the directory and generate the index:
+If the output identifies `Universal Ctags`, continue from the repository root
+to create the directory and generate the index:
 
 ```bash
 mkdir -p .index
@@ -68,7 +68,7 @@ From the repository root, check the beginning of the file:
 head -n 20 .index/tags
 ```
 
-To look up a symbol, for example `main`:
+Then look up a symbol, for example `main`:
 
 ```bash
 rg -n '^main\t' .index/tags
@@ -89,8 +89,8 @@ symbol under the cursor and `Ctrl-t` returns to the previous position.
 
 ## Update and keep the index locally
 
-- Run the full generation command again to account for added, modified or deleted files.
+After adding, editing or deleting files, rerun the full generation command.
+The same command also recreates the `.index/` directory if it has been deleted.
 
-- The `.index/` directory can be deleted and recreated with the same command.
-
-- To keep this artifact out of commits in your working copy, add a `/.index/` line to the repository’s `.git/info/exclude` file.
+To keep this index only in your working copy, add a `/.index/` line to the
+repository’s `.git/info/exclude` file.

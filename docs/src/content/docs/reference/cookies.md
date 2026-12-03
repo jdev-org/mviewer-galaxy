@@ -5,29 +5,47 @@ sidebar:
   order: 3
 ---
 
-Cette stack peut déposer au moins des cookies techniques de session liés à l'authentification OIDC, via la session Authlib de Studio et les cookies de session Keycloak.
+## Identifier les cookies de session
 
-En pratique, pour cette architecture :
+Lorsque l’authentification OIDC est utilisée, Studio et Keycloak peuvent déposer
+des cookies techniques pour maintenir la session. Commencer par les identifier
+avant de préparer l’information destinée aux utilisateurs.
 
-- les cookies strictement nécessaires à l'authentification et au maintien de session sont en principe exemptés de recueil du consentement, dès lors qu'ils sont strictement nécessaires au service explicitement demandé par l'utilisateur ;
-- ils restent toutefois soumis à une obligation d'information : ils doivent être mentionnés dans votre politique de confidentialité ou votre politique cookies ;
-- si vous ajoutez des cookies de mesure d'audience, de personnalisation non essentielle, de publicité, ou des traceurs tiers, il faut réévaluer le besoin d'un bandeau cookies et du recueil du consentement ;
-- certains cookies de mesure d'audience peuvent être exemptés de consentement, mais seulement sous les conditions posées par la CNIL.
+| Composant | Usage des cookies |
+|---|---|
+| Studio avec Authlib | Maintien de la session de l’application. |
+| Keycloak | Maintien de la session auprès du fournisseur d’identité. |
 
-Conséquence pratique :
+## Préparer l’information des utilisateurs
 
-- avec la seule brique d'authentification OIDC de cette stack, il est raisonnable de considérer que vous n'avez pas automatiquement besoin d'un bandeau cookies pour les seuls cookies de session techniques ;
-- en revanche, vous devez documenter ces cookies dans votre information RGPD ;
-- si vous ajoutez Matomo, Google Analytics, scripts tiers, widgets sociaux, vidéos embarquées, pixels de suivi ou outils marketing, il faudra vérifier que le consentement est requis ou non.
+Les cookies strictement nécessaires à l’authentification et au maintien de session
+sont en principe exemptés de consentement lorsqu’ils sont indispensables au service
+explicitement demandé par l’utilisateur. Ils restent toutefois soumis à une
+obligation d’information : les décrire dans la politique de confidentialité ou
+la politique cookies.
 
-Références officielles :
+Avec la seule authentification OIDC de cette installation, un bandeau cookies
+n’est donc pas automatiquement nécessaire pour les seuls cookies techniques de
+session. Leur présence doit néanmoins être documentée dans l’information RGPD.
 
-- CNIL, « Cookies et traceurs : que dit la loi ? » : https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi
-- CNIL, « Cookies : solutions pour les outils de mesure d'audience » : https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience
-- CNIL, portail « Site web, cookies et autres traceurs » : https://www.cnil.fr/fr/cookies-et-autres-traceurs
-- Directive ePrivacy 2002/58/CE, article 5(3) : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32002L0058
+## Réexaminer les cookies lors d’un ajout de service
 
-Point de prudence :
+Si le site utilise aussi de la mesure d’audience, de la personnalisation non
+essentielle, de la publicité ou des traceurs tiers, réévaluer le besoin de
+consentement et de bandeau cookies. Cela concerne notamment l’ajout de Matomo,
+de scripts tiers, de widgets sociaux, de vidéos embarquées, de pixels de suivi
+ou d’outils marketing. Certains cookies de mesure d’audience peuvent être exemptés,
+uniquement sous les conditions posées par la CNIL.
 
-- cette section donne un cadrage technique et documentaire, pas un avis juridique ;
-- si le site est destiné à des usagers externes ou à une collectivité, faites valider la politique cookies et la base légale retenue par votre DPO ou conseil juridique.
+Cette page fournit un cadrage technique et documentaire. Pour un site destiné à
+des usagers externes ou à une collectivité, faire valider la politique cookies et
+la base légale retenue par le DPO ou le conseil juridique.
+
+## Consulter les références officielles
+
+Pour examiner les conditions applicables, consulter les textes suivants :
+
+- [CNIL : cookies et traceurs, que dit la loi ?](https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi)
+- [CNIL : solutions pour les outils de mesure d’audience](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience)
+- [CNIL : site web, cookies et autres traceurs](https://www.cnil.fr/fr/cookies-et-autres-traceurs)
+- [Directive ePrivacy 2002/58/CE, article 5(3)](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32002L0058)

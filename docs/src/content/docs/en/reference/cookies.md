@@ -5,29 +5,45 @@ sidebar:
   order: 3
 ---
 
-This stack may set technical session cookies related to OIDC authentication, through Studio's Authlib session and Keycloak session cookies.
+## Identify session cookies
 
-In practice, for this architecture:
+When OIDC authentication is used, Studio and Keycloak may set technical cookies
+to maintain the session. Start by identifying them before preparing information
+for users.
 
-- Cookies strictly necessary for authentication and session continuity are generally exempt from consent requirements, provided they are strictly necessary for the service explicitly requested by the user.
-- Information requirements still apply: these cookies must be mentioned in your privacy policy or cookie policy.
-- If you add analytics cookies, non-essential personalization, advertising or third-party trackers, you need to reassess the need for a cookie banner and consent collection.
-- Some analytics cookies may be exempt from consent, but only under the conditions set by the French data protection authority, the CNIL.
+| Component | Cookie purpose |
+|---|---|
+| Studio with Authlib | Maintain the application session. |
+| Keycloak | Maintain the session with the identity provider. |
 
-Practical implications:
+## Prepare information for users
 
-- With only the stack's OIDC authentication component, a cookie banner is not automatically needed solely for technical session cookies.
-- You must still document these cookies in your GDPR privacy information.
-- If you add Matomo, Google Analytics, third-party scripts, social widgets, embedded videos, tracking pixels or marketing tools, check whether consent is required.
+Cookies strictly necessary for authentication and session continuity are generally
+exempt from consent requirements when they are essential to the service explicitly
+requested by the user. Information requirements still apply: describe them in the
+privacy policy or cookie policy.
 
-Official references:
+With only this installation’s OIDC authentication, a cookie banner is therefore
+not automatically needed solely for technical session cookies. Their presence
+must still be documented in the GDPR privacy information.
 
-- CNIL, “Cookies et traceurs : que dit la loi ?” (French): https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi
-- CNIL, “Cookies : solutions pour les outils de mesure d'audience” (French): https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience
-- CNIL, “Site web, cookies et autres traceurs” portal (French): https://www.cnil.fr/fr/cookies-et-autres-traceurs
-- ePrivacy Directive 2002/58/EC, Article 5(3): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058
+## Review cookies when adding a service
 
-Caution:
+If the site also uses analytics, non-essential personalization, advertising or
+third-party trackers, reassess the need for consent and a cookie banner. This
+includes adding Matomo, third-party scripts, social widgets, embedded videos,
+tracking pixels or marketing tools. Some analytics cookies may be exempt, but
+only under the conditions set by the French data protection authority, the CNIL.
 
-- This section provides technical and documentation context, rather than legal advice.
-- If the site serves external users or a local authority, have your DPO or legal adviser validate the cookie policy and the chosen legal basis.
+This page provides technical and documentation context. If the site serves external
+users or a local authority, have the DPO or legal adviser validate the cookie
+policy and chosen legal basis.
+
+## Consult the official references
+
+To examine the applicable conditions, consult these sources:
+
+- [CNIL: cookies and trackers, what does the law say? (French)](https://www.cnil.fr/fr/cookies-et-autres-traceurs/que-dit-la-loi)
+- [CNIL: analytics tools and cookies (French)](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience)
+- [CNIL: websites, cookies and other trackers (French)](https://www.cnil.fr/fr/cookies-et-autres-traceurs)
+- [ePrivacy Directive 2002/58/EC, Article 5(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058)
