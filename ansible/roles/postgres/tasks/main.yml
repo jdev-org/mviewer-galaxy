@@ -82,7 +82,7 @@
     state: started
   when: not ansible_check_mode
 
-- name: Réutiliser la base SIG existante ou la créer si absente
+- name: Créer ou réutiliser la base SIG et y activer PostGIS
   galaxy_postgres:
     password: "{{ postgres_password | default('') }}"
     database: "{{ postgres_database }}"

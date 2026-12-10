@@ -183,7 +183,10 @@ Le serveur et la version de PostGIS déjà activée dans la base sont vérifiés
 avant toute écriture SQL. Une version incompatible bloque le déploiement ; aucune
 migration de cluster ni mise à niveau de l’extension existante n’est lancée.
 Si `postgres_database` existe, elle est réutilisée avec ses tables et ses données.
-Sinon, elle est créée. PostGIS est activé seulement s’il est absent. Le rôle
+Sinon, elle est créée. PostGIS est activé dans cette base (`postgres_database`)
+par `CREATE EXTENSION IF NOT EXISTS postgis`, exécuté avec le compte administrateur
+`postgres`, seulement si l’extension est absente. Relancer le rôle avec le tag
+`postgres` permet aussi d’activer l’extension sur une base déjà créée. Le rôle
 continue d’aligner le compte SQL, son mot de passe et les propriétaires de la base
 et du schéma `public` sur les paramètres configurés. Le résultat indique la base
 créée ou réutilisée et les versions PostgreSQL/PostGIS retenues.

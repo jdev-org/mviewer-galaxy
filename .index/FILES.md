@@ -1,15 +1,15 @@
 .github/workflows/docs.yml
 .gitmodules
 README.md : Présentation et démarrage Docker avec Mviewer permanent et services optionnels.
-ansible/.gitignore
+ansible/.gitignore : Exclusions Ansible : secrets et configuration locale, avec exception pour les sources documentaires DPVA.
 ansible/README.md : Installation native et tâches REST du catalogue et des administrateurs GeoServer.
 ansible/ansible.cfg
 ansible/group_vars/all/common.yml
 ansible/group_vars/all/geoserver.yml
 ansible/group_vars/all/geoserver_extensions.yml
 ansible/group_vars/all/mviewer.yml : Sources Git et données Mviewer, avec mise à jour forcée désactivée par défaut.
-ansible/group_vars/all/mviewerstudio.yml
-ansible/group_vars/all/nginx.yml
+ansible/group_vars/all/mviewerstudio.yml : Paramètres Studio, template front et personnalisations JSON.
+ansible/group_vars/all/nginx.yml : Paramètres nginx et TLS, certificats existants ou gérés par Certbot.
 ansible/group_vars/all/postgres.yml
 ansible/inventories/dev/hosts.ini : Inventaire de référence avec domaine réservé et compte SSH à personnaliser.
 ansible/module_utils/galaxy_database.py
@@ -18,7 +18,7 @@ ansible/playbooks/geoserver_extensions.yml
 ansible/playbooks/install.yml
 ansible/playbooks/prepare_geoserver.yml
 ansible/playbooks/uninstall.yml : Désinstallation avec conservation des données et comptes par défaut, suppressions explicites.
-ansible/playbooks/update_apps.yml
+ansible/playbooks/update_apps.yml : Mise à jour des cartes seules via les tâches partagées du rôle Mviewer.
 ansible/playbooks/update_home.yml
 ansible/playbooks/upgrade_mviewer.yml
 ansible/roles/check/tasks/git.yml
@@ -39,9 +39,11 @@ ansible/roles/geoserver_extensions/tasks/validate.yml
 ansible/roles/logging/defaults/main.yml
 ansible/roles/logging/tasks/main.yml
 ansible/roles/logging/templates/application.logrotate.j2
-ansible/roles/mviewer/tasks/main.yml
+ansible/roles/mviewer/tasks/main.yml : Installation de Mviewer, retrait temporaire et restauration des liens partagés pendant Git, synchronisation facultative des cartes.
 ansible/roles/mviewer/tasks/preserve_directory.yml
+ansible/roles/mviewer/tasks/sync_apps.yml : Synchronisation Git partagée, jeton HTTPS et exécution sous le compte de service sans ACL.
 ansible/roles/mviewerstudio/handlers/main.yml
+ansible/roles/mviewerstudio/templates/config.json.j2 : Configuration front Studio complète, URL absolue, ordre des champs et personnalisations du site.
 ansible/roles/mviewerstudio/tasks/main.yml
 ansible/roles/mviewerstudio/templates/mviewerstudio.env.j2
 ansible/roles/mviewerstudio/templates/mviewerstudio.service.j2
@@ -51,7 +53,7 @@ ansible/roles/nginx/tasks/default_map.yml
 ansible/roles/nginx/tasks/https.yml
 ansible/roles/nginx/tasks/main.yml
 ansible/roles/nginx/tasks/migrate_site.yml
-ansible/roles/nginx/tasks/site.yml
+ansible/roles/nginx/tasks/site.yml : Validation des certificats fournis et déploiement du site nginx.
 ansible/roles/nginx/tasks/static.yml
 ansible/roles/nginx/templates/galaxy.conf.j2
 ansible/roles/postgres/handlers/main.yml
@@ -59,15 +61,20 @@ ansible/roles/postgres/handlers/restart_logging.yml
 ansible/roles/postgres/library/galaxy_postgres.py
 ansible/roles/postgres/library/galaxy_postgres_remove.py
 ansible/roles/postgres/tasks/access.yml
-ansible/roles/postgres/tasks/detect_cluster.yml
-ansible/roles/postgres/tasks/main.yml
+ansible/roles/postgres/tasks/detect_cluster.yml : Sélection du cluster PostgreSQL et normalisation du chemin de configuration Debian.
+ansible/roles/postgres/tasks/main.yml : Installation PostgreSQL, création ou réutilisation de la base SIG et activation de PostGIS.
 ansible/roles/postgres/tasks/uninstall.yml
 ansible/roles/postgres/tasks/validate_network.yml
 ansible/roles/postgres/templates/pg_hba.conf.j2
 ansible/roles/upgrade_mviewer/tasks/main.yml
 ansible/secrets.example.yml
 ansible/site.example.yml
-ansible/tests/test_galaxy_postgres.py
+ansible/tests/test_galaxy_postgres.py : Tests des paramètres, versions, mots de passe et activation de PostGIS sur une base nouvelle ou existante.
+ansible/tests/test_mviewer_sparse_checkout.py : Tests de réinstallation Git, collisions de noms, mises à jour et restauration des liens après échec.
+ansible/tests/test_mviewerstudio_config.py : Tests du JSON Studio complet et de la cohérence des chemins front, backend et nginx.
+ansible/tests/test_postgres_cluster_detection.py : Tests locaux de sélection des clusters et compatibilité configdir/configfile.
+ansible/tests/test_update_apps_auth.py : Tests HTTPS locaux du clonage privé, de la simulation et du nettoyage des identifiants.
+ansible/tests/test_nginx_https.py : Tests locaux HTTPS avec certificats existants et sans exécution de Certbot.
 catalogue/LICENSE
 catalogue/README.md
 catalogue/css/bootstrap.css
@@ -94,7 +101,7 @@ docker/.envs-keycloak : Configuration du Keycloak local à la racine Docker.
 docker/.envs-mviewerstudio : Configuration Authlib, chemins et session Studio à la racine Docker.
 docker/.envs-proxy : Paramètres nginx et préfixe Studio à la racine Docker.
 docker/mviewerstudio/render_config.py
-docker/mviewerstudio/templates/config.json.template
+docker/mviewerstudio/templates/config.json.template : Template front auxiliaire utilisant MVIEWER_PUBLIC_URL pour les URL Mviewer.
 docker/nginx/templates/authlib-keycloak-optional.conf.template : Proxy vers les services optionnels résolus à la demande et accueil sur Mviewer.
 docs/.gitignore
 docs/README.md : Développement, traduction, conventions éditoriales et organisation des guides de documentation.
@@ -193,3 +200,42 @@ docs/src/components/DocumentationFooter.astro : Pied de page commun avec mention
 docker/docker-compose.proxy.example.yml : Surcharge Compose facultative transmettant les proxys de confiance à GeoServer.
 docs/src/content/docs/guides/commun/authentification-studio.md : Choix et configuration des modes public, Authlib OIDC et proxy de Studio pour Ansible et Docker.
 docs/src/content/docs/en/guides/commun/authentification-studio.md : Version anglaise : configuration des modes d’authentification Studio pour Ansible et Docker.
+ansible/configuration/dpva/architecture/architecture.md : DAT DPVA : architecture Web SIG en DMZ, ressources, flux, stockage, conseils de sécurité et installation Ansible.
+ansible/configuration/dpva/architecture/diagrams/architecture.mmd : Schéma Mermaid simplifié des composants et échanges de la VM DPVA, intégré à la vue d’ensemble du DAT.
+ansible/configuration/dpva/architecture/exploitation.md : DEX DPVA : contrôles, cartes, extensions, changement de domaine, certificats DPVA et reprise.
+ansible/configuration/dpva/architecture/Makefile : Commande make pdf pour générer le DAT et le DEX dans build/.
+ansible/configuration/dpva/architecture/build_pdf.py : Génération DAT/DEX avec garde, version, plan cliquable, schéma Mermaid et mentions JDEV.
+ansible/configuration/dpva/architecture/README.md : Versions documentaires, prise en compte Git et génération des PDF DAT/DEX.
+ansible/configuration/dpva/architecture/documents.json : Métadonnées des documents DPVA : titre, entreprise, client, auteur et versions DAT/DEX.
+ansible/configuration/dpva/architecture/jDev.logo.color.svg : Logo vectoriel JDev utilisé sur les gardes DAT et DEX.
+ansible/configuration/dpva/architecture/blockimg-15413-1000-0.jpeg : Logo DPVA affiché seul en haut à droite des gardes DAT/DEX.
+ansible/configuration/dpva/architecture/MISE_EN_PAGE.md : Consignes de mise en page DAT/DEX : garde, Barlow, couleurs, tableaux, commandes et pagination.
+ansible/configuration/dpva/documentation/README.md : Référentiel GitLab, configuration/site.yml, limites de validation et génération des DAT/DEX DPVA.
+ansible/configuration/dpva/documentation/Makefile : Génération conteneurisée des schémas Mermaid et PDF DPVA.
+ansible/configuration/dpva/documentation/.gitlab-ci.yml : Génération et publication des artefacts DAT/DEX DPVA.
+ansible/configuration/dpva/documentation/.gitignore : Exclusion des livrables générés et fichiers temporaires.
+ansible/configuration/dpva/documentation/assets/logo_dracenie.jpeg : Logo client DPVA pour les gardes DAT/DEX.
+ansible/configuration/dpva/documentation/assets/jDev.logo.color.svg : Logo vectoriel JDev fourni pour la documentation.
+ansible/configuration/dpva/documentation/config/mermaid.json : Style commun des schémas Mermaid.
+ansible/configuration/dpva/documentation/scripts/build-pdf.sh : Assemblage des chapitres et métadonnées en DAT-DPVA et DEX-DPVA.
+ansible/configuration/dpva/documentation/scripts/render-diagrams.sh : Rendu des sources Mermaid en images pour les PDF.
+ansible/configuration/dpva/documentation/metadata/common.yml : Identité DPVA, paragraphes justifiés, tableaux alignés à gauche et fond des blocs de code partagés.
+ansible/configuration/dpva/documentation/metadata/dat.yml : Titre, date, version et statut du DAT DPVA.
+ansible/configuration/dpva/documentation/metadata/dex.yml : Titre, date, version et statut du DEX DPVA.
+ansible/configuration/dpva/documentation/diagrams/architecture-generale.mmd : Composants de la VM DPVA, écoutes et accès applicatifs.
+ansible/configuration/dpva/documentation/diagrams/acces-publics-proteges.mmd : DMZ, frontière réseau, NAT PostgreSQL 6432 vers 5432 et paramètres SSH à préciser par la DSI DPVA, accès publics et contrôles applicatifs, schéma partagé DAT/DEX.
+ansible/configuration/dpva/documentation/diagrams/deploiement-ansible.mmd : Contrôleur, configuration DPVA, Vault et séquence de déploiement.
+ansible/configuration/dpva/documentation/diagrams/donnees-publication.mmd : Circuits distincts des cartes Git, prévisualisations et publications Studio.
+ansible/configuration/dpva/documentation/dat/01-presentation.md : Périmètre, mode d’installation et historique du DAT DPVA.
+ansible/configuration/dpva/documentation/dat/02-architecture.md : Composants, routes Nginx et schémas du Web SIG DPVA.
+ansible/configuration/dpva/documentation/dat/03-infrastructure.md : Relevé matériel existant, versions et accès de la VM DPVA.
+ansible/configuration/dpva/documentation/dat/04-flux-securite.md : Accès publics et protégés, DMZ et NAT SSH/SQL, flux, clients SQL autorisés, TLS et identités DPVA.
+ansible/configuration/dpva/documentation/dat/05-donnees-journaux.md : Stockage, fichiers PostgreSQL, comptes, rotation des journaux et points ouverts DPVA.
+ansible/configuration/dpva/documentation/dex/01-presentation.md : Objet et historique du DEX DPVA.
+ansible/configuration/dpva/documentation/dex/02-acces-installation.md : Accès publics et protégés, vérifications DMZ/NAT SSH/SQL, préparation via le README GitLab, Vault et playbooks DPVA.
+ansible/configuration/dpva/documentation/dex/03-services.md : Services, comptes système, propriétaires des chemins et publication des cartes DPVA.
+ansible/configuration/dpva/documentation/dex/04-verifications.md : Contrôles SQL, HTTP, stockage et validation fonctionnelle DPVA.
+ansible/configuration/dpva/documentation/dex/05-maintenance.md : Mises à jour Mviewer, extensions GeoServer, sauvegardes, certificats et changement manuel du domaine DPVA.
+ansible/configuration/dpva/documentation/dex/06-sauvegarde-restauration.md : Éléments à sauvegarder, localisation du cluster PostgreSQL et ordre de restauration DPVA.
+ansible/configuration/dpva/documentation/dex/07-diagnostic.md : Journaux, diagnostic, relance et traçabilité des interventions DPVA.
+ansible/configuration/dpva/documentation/dex/08-desinstallation.md : Guide de désinstallation DPVA : simulation, application, contrôles et options de suppression.
