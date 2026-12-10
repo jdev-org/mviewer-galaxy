@@ -25,6 +25,18 @@
       - not (postgres_cluster_required | bool) or postgres_matching_clusters | length == 1
     fail_msg: Aucun cluster unique ne correspond à postgres_port. Avec postgres_install=false, PostgreSQL/PostGIS doivent déjà être installés. Choisir le port du cluster existant ; Ansible ne migre pas de cluster automatiquement.
 
+# pg_lsclusters --json fournit configdir sur Debian/Ubuntu, sans configfile.
+# Normaliser une seule fois pour les tâches de journaux et leurs handlers.
+- name: Déduire le fichier de configuration du cluster sélectionné
+  ansible.builtin.set_fact:
+    postgres_matching_clusters: >-
+      {{ [postgres_matching_clusters[0] | combine({
+          'configfile': postgres_matching_clusters[0].configdir ~ '/postgresql.conf'
+         })] }}
+  when:
+    - postgres_matching_clusters | length == 1
+    - postgres_matching_clusters[0].configfile is not defined
+
 - name: Vérifier la version du cluster existant avant installation de paquets
   ansible.builtin.assert:
     that:

@@ -1,0 +1,125 @@
+---
+- name: Synchroniser le dépôt des cartes configuré
+  vars:
+    mviewer_apps_https_auth: >-
+      {{ (mviewer_apps_git_username | default('') | length > 0)
+         or (mviewer_apps_git_token | default('') | length > 0) }}
+  block:
+    - name: Vérifier les paramètres du dépôt des cartes
+      ansible.builtin.assert:
+        that:
+          - mviewer_apps_repository | trim | length > 0
+          - mviewer_apps_version | string | trim | length > 0
+          - mviewer_apps_dir is match('^/')
+          - mviewer_apps_dir | normpath != '/'
+        fail_msg: Renseigner mviewer_apps_repository, mviewer_apps_version et un chemin absolu mviewer_apps_dir dans site.yml.
+
+    - name: Vérifier les identifiants HTTPS du dépôt privé
+      ansible.builtin.assert:
+        that:
+          - mviewer_apps_git_username | default('') | trim | length > 0
+          - mviewer_apps_git_token | default('') | trim | length > 0
+          - mviewer_apps_repository is match('^https://[^/@ ]+(/[^ ]*)?$')
+        fail_msg: Fournir un identifiant et un jeton dans le Vault avec une URL HTTPS sans identifiants.
+      when: mviewer_apps_https_auth | bool
+      no_log: true
+
+    - name: Examiner le répertoire Git des cartes
+      ansible.builtin.stat:
+        path: "{{ mviewer_apps_dir }}/.git"
+      register: mviewer_apps_git
+
+    - name: Examiner les fichiers existants avant le premier clonage
+      ansible.builtin.find:
+        paths: "{{ mviewer_apps_dir }}"
+        hidden: true
+        file_type: any
+        recurse: false
+      register: mviewer_apps_existing
+      when: not mviewer_apps_git.stat.exists
+
+    - name: Préserver les cartes présentes hors dépôt Git
+      ansible.builtin.assert:
+        that:
+          - mviewer_apps_existing.matched | int == 0
+        fail_msg: Le répertoire des cartes contient déjà des fichiers sans dépôt Git. Les sauvegarder et les déplacer avant de relancer ce playbook, ou choisir un autre mviewer_apps_dir.
+      when: not mviewer_apps_git.stat.exists
+    - name: Préparer le répertoire des cartes
+      ansible.builtin.file:
+        path: "{{ mviewer_apps_dir }}"
+        state: directory
+        owner: "{{ galaxy_user }}"
+        group: "{{ galaxy_group }}"
+        mode: '0755'
+
+    - name: Synchroniser les cartes avec une authentification temporaire
+      block:
+        - name: Créer un répertoire temporaire pour Git askpass
+          ansible.builtin.tempfile:
+            state: directory
+            prefix: mviewer-git-
+          register: mviewer_apps_askpass
+          when: mviewer_apps_https_auth | bool
+          # Git doit aussi pouvoir lire les références distantes en simulation.
+          check_mode: false
+
+        - name: Donner au compte de service accès au répertoire askpass
+          ansible.builtin.file:
+            path: "{{ mviewer_apps_askpass.path }}"
+            state: directory
+            owner: "{{ galaxy_user }}"
+            group: "{{ galaxy_group }}"
+            mode: '0700'
+          when: mviewer_apps_https_auth | bool
+          check_mode: false
+
+        - name: Installer le script askpass sans secret sur disque
+          ansible.builtin.copy:
+            dest: "{{ mviewer_apps_askpass.path }}/askpass"
+            owner: "{{ galaxy_user }}"
+            group: "{{ galaxy_group }}"
+            mode: '0700'
+            content: |
+              #!/bin/sh
+              case "$1" in
+                Username*) printf '%s\n' "$MVIEWER_GIT_USERNAME" ;;
+                Password*) printf '%s\n' "$MVIEWER_GIT_TOKEN" ;;
+                *) exit 1 ;;
+              esac
+          when: mviewer_apps_https_auth | bool
+          check_mode: false
+
+        - name: Synchroniser le dépôt des cartes sans écraser les modifications locales
+          become_user: "{{ galaxy_user }}"
+          # Transmettre le module Python sur stdin évite les fichiers temporaires
+          # à partager entre le compte SSH et le compte de service, sans ACL.
+          vars:
+            ansible_pipelining: true
+            ansible_ssh_pipelining: true
+          ansible.builtin.git:
+            repo: "{{ mviewer_apps_repository }}"
+            dest: "{{ mviewer_apps_dir }}"
+            version: "{{ mviewer_apps_version }}"
+            update: true
+            force: false
+            # Ne pas transmettre les identifiants aux dépôts de sous-modules.
+            recursive: "{{ not (mviewer_apps_https_auth | bool) }}"
+          environment:
+            GIT_TERMINAL_PROMPT: '0'
+            GIT_ASKPASS: "{{ mviewer_apps_askpass.path ~ '/askpass' if mviewer_apps_https_auth | bool else '/bin/false' }}"
+            MVIEWER_GIT_USERNAME: "{{ mviewer_apps_git_username | default('') }}"
+            MVIEWER_GIT_TOKEN: "{{ mviewer_apps_git_token | default('') }}"
+            # Empêcher tout credential helper de mémoriser le jeton.
+            GIT_CONFIG_COUNT: '1'
+            GIT_CONFIG_KEY_0: credential.helper
+            GIT_CONFIG_VALUE_0: ''
+            LC_ALL: C
+          no_log: "{{ mviewer_apps_https_auth | bool }}"
+          diff: false
+      always:
+        - name: Supprimer le script temporaire même en cas d'échec
+          ansible.builtin.file:
+            path: "{{ mviewer_apps_askpass.path }}"
+            state: absent
+          when: mviewer_apps_askpass.path is defined
+          check_mode: false

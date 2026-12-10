@@ -168,6 +168,10 @@ PostgreSQL. Seul ce cluster est démarré et sa configuration est adaptée. Si d
 clusters existent mais qu’aucun ne correspond au port demandé, le déploiement
 s’arrête : choisir le bon `postgres_port` dans `site.yml`.
 
+La détection accepte les sorties `pg_lsclusters --json` contenant `configdir`
+sans `configfile` : le rôle en déduit le chemin `configdir/postgresql.conf`
+pour configurer les journaux du cluster et gérer son redémarrage.
+
 Les versions minimales acceptées sont configurables dans `site.yml` :
 
 ```yaml
@@ -528,7 +532,7 @@ En cas d'échec, consulter le [guide de dépannage](../docs/src/content/docs/gui
 
 ## Gérer les cartes depuis un dépôt Git
 
-Après l’installation, renseigner dans `site.yml` le dépôt contenant les cartes
+Renseigner dans `site.yml` le dépôt contenant les cartes
 à sa racine :
 
 ```yaml
@@ -537,7 +541,12 @@ mviewer_apps_version: main # Branche, tag ou SHA ; HEAD par défaut.
 # mviewer_apps_dir: /srv/data/mviewer/apps
 ```
 
-Depuis `ansible/`, cloner ou actualiser ce dépôt :
+Lorsque `mviewer_apps_repository` est renseigné, `install.yml` clone ou actualise
+le dépôt après l'installation de Mviewer, avant Studio et nginx. Une valeur vide
+conserve le comportement sans dépôt. Le clonage utilise aussi le Vault chargé
+par la commande d'installation.
+
+Depuis `ansible/`, actualiser les cartes seules :
 
 ```bash
 ansible-playbook playbooks/update_apps.yml -e @site.yml --ask-become-pass
@@ -547,6 +556,33 @@ Ce playbook est indépendant du portail et ne redémarre aucun service. Il utili
 le compte `galaxy_user` (`mviewer` par défaut), qui doit disposer des accès Git
 sur la cible pour un dépôt privé, y compris les clés SSH et les hôtes connus.
 Il suppose que l’installation a déjà préparé Git et le compte de service.
+
+Pour un dépôt privé HTTPS, ajouter dans le Vault :
+
+```yaml
+mviewer_apps_git_username: votre-identifiant
+mviewer_apps_git_token: votre-jeton
+```
+
+Utiliser un jeton limité à la lecture du dépôt. Garder l'URL HTTPS sans identifiants
+dans `mviewer_apps_repository`, puis charger aussi les secrets :
+
+```bash
+ansible-playbook playbooks/update_apps.yml -e @site.yml \
+  -e @secrets.vault.yml --ask-vault-pass --ask-become-pass
+```
+
+Les deux variables sont facultatives pour un dépôt public ou SSH et obligatoires
+ensemble pour l'authentification HTTPS. Un script `GIT_ASKPASS` temporaire lit les
+secrets depuis l'environnement du processus Git, sans les écrire dans le script
+ni dans l'URL du dépôt. Les credential helpers sont désactivés pour cette commande,
+les journaux et diffs Git sont masqués, et le script est supprimé après succès ou
+échec. La préparation et le nettoyage du script s'exécutent avec les privilèges
+administrateur ; seul Git s'exécute sous le compte de service, avec le pipelining
+SSH activé pour éviter le partage de modules temporaires entre deux utilisateurs
+sans privilèges. Aucun paquet ACL ni accès public aux fichiers n'est nécessaire. La vérification TLS reste active. En mode jeton, les sous-modules ne sont
+pas synchronisés pour éviter de leur transmettre les identifiants.
+La simulation vérifie aussi l'accès distant et crée puis supprime ce script temporaire.
 
 Le premier clonage exige un dossier vide ou absent. Si l’installation a déjà
 créé `default.xml`, sauvegarder et déplacer ce fichier avant le clonage ; faire
@@ -1172,9 +1208,47 @@ carte, indiquer le chemin d'un fichier XML existant :
 Le compte système `mviewer` écrit dans les données et les journaux Studio.
 Les sources et son virtualenv restent la propriété de root.
 
-La configuration
-front est adaptée sans modifier les sources Git et servie sous
-`/mviewerstudio/config.json`.
+À chaque installation, le rôle retire temporairement les liens symboliques
+partagés, réapplique les exclusions Git (`git sparse-checkout reapply`), puis
+synchronise les sources. Cela évite qu'un fichier comme `apps/default.xml` soit
+considéré comme supprimé pendant la synchronisation, y compris si une carte du
+même nom existe dans les données partagées. Les liens sont rétablis même si Git échoue ; les répertoires
+cibles et leurs données sont conservés. Les modifications locales des sources
+hors de ces répertoires restent protégées par `mviewer_force_update: false`.
+
+La configuration front est générée par le template
+`roles/mviewerstudio/templates/config.json.j2`, sans modifier les sources Git,
+et servie sous `/mviewerstudio/config.json`. Le template fournit les champs de base de `app_conf`, conserve les options du
+`config.json` fourni par la version Studio installée et adapte les chemins Mviewer.
+Les clés gardent leur ordre de déclaration (titre et versions en tête).
+Les chemins `apps/store/` et `apps/public/` désignent les données Studio grâce aux
+alias nginx sous `/mviewer/apps/` ; les anciens accès `/mviewer/store/` et
+`/mviewer/public/` restent disponibles.
+Les champs `mviewer_instance` et `publish_url` utilisent `mviewer_public_url`,
+calculée depuis `galaxy_public_scheme`, `nginx_server_name` et le port HTTP
+(non standard seulement). Avec HTTPS et le domaine `cartoweb.dracenie.com`,
+Studio reçoit `https://cartoweb.dracenie.com/mviewer/` et
+`https://cartoweb.dracenie.com/mviewer/?config=apps/public/{{config}}.xml`.
+La variable peut être surchargée pour une instance Mviewer externe.
+
+Pour personnaliser des options, ajouter dans `site.yml` :
+
+```yaml
+mviewerstudio_front_config_overrides:
+  app_conf:
+    studio_title: Mon Studio
+    map:
+      center: [0, 0]
+      zoom: 5
+```
+
+Les personnalisations sont fusionnées récursivement en dernier ; les listes sont
+remplacées. Le marqueur Studio `{{config}}` dans l'URL de publication reste littéral.
+Pour remplacer entièrement le rendu, définir `mviewerstudio_front_config_template`
+avec le chemin absolu d'un autre template sur le contrôleur. La destination est
+`mviewerstudio_front_config` (`/var/lib/mviewer-galaxy/mviewerstudio-config.json`
+par défaut). La génération nécessite le fichier source de Studio et reste ignorée
+en mode `--check`, comme précédemment.
 
 Pour diagnostiquer un problème sur la cible :
 

@@ -88,6 +88,15 @@ server {
     }
 
 {% endfor %}
+    # Chemins utilisés par les liens de prévisualisation et de publication Studio.
+    location /mviewer/apps/{{ mviewer_store_name }}/ {
+        alias {{ mviewer_store_dir }}/;
+    }
+
+    location /mviewer/apps/{{ mviewer_public_name }}/ {
+        alias {{ mviewer_public_dir }}/;
+    }
+
     location = /geoserver {
         return 302 {{ galaxy_public_scheme }}://$http_host/geoserver/$is_args$args;
     }

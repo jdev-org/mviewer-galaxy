@@ -38,17 +38,24 @@ galaxy_home_enabled: false
 
 # Sources Mviewer et Studio : un tag ou un SHA permet de figer le déploiement.
 mviewer_version: master
+# URL absolue calculée par défaut depuis le domaine, le protocole et le port HTTP.
+# mviewer_public_url: https://cartes.example.org/mviewer/
 # Activer pour abandonner les modifications locales des sources Mviewer suivies.
 mviewer_force_update: false
 mviewerstudio_version: oauth2-proxy-keycloak
 mviewerstudio_auth_mode: public # authlib pour activer OIDC.
 mviewerstudio_port: 5007
 mviewerstudio_url_prefix: mviewerstudio
+# Configuration front, générée par roles/mviewerstudio/templates/config.json.j2.
+# mviewerstudio_front_config_overrides:
+#   app_conf:
+#     studio_title: Mon Studio
+# mviewerstudio_front_config_template: /chemin/vers/config.json.j2
 # Paramètres publics OIDC, à activer avec authlib ; secret client dans le Vault.
 # mviewerstudio_oidc_issuer: https://sso.example.org/realms/mviewer
 # mviewerstudio_oidc_client_id: mviewerstudio
 
-# Dépôt facultatif des cartes : géré par playbooks/update_apps.yml uniquement.
+# Dépôt facultatif des cartes : synchronisé à l'installation et par playbooks/update_apps.yml.
 # Le premier clonage exige un dossier vide ou absent.
 # mviewer_apps_repository: https://github.com/votre-organisation/cartes.git
 # mviewer_apps_version: main

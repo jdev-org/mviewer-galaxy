@@ -47,49 +47,76 @@
     label: "{{ shared_entry.item.name }}"
   when: shared_entry.stat.isdir | default(false)
 
-- name: Lire les exclusions de la copie de travail Git
-  ansible.builtin.command:
-    argv: [git, sparse-checkout, list]
-    chdir: "{{ mviewer_install_dir }}"
-  register: mviewer_sparse_checkout
-  changed_when: false
-  failed_when: mviewer_sparse_checkout.rc not in [0, 128]
-  when: not ansible_check_mode
+# Git peut inspecter les fichiers derrière un lien et refuser de réappliquer
+# les exclusions. Retirer uniquement les liens préserve les données partagées.
+- name: Synchroniser les sources Mviewer en préservant les liens partagés
+  block:
+    - name: Retirer temporairement les liens partagés avant les opérations Git
+      ansible.builtin.file:
+        path: "{{ mviewer_install_dir }}/{{ item.item.name }}"
+        state: absent
+      loop: "{{ mviewer_shared_paths.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
+      when: item.stat.islnk | default(false)
 
-- name: Définir les exclusions des données partagées
-  ansible.builtin.set_fact:
-    mviewer_sparse_patterns: "{{ (['/*'] + (mviewer_sparse_checkout.stdout_lines | default([])) + (mviewer_shared_directories | map(attribute='name') | map('regex_replace', '^', '!/') | map('regex_replace', '$', '/') | list)) | unique | list }}"
+    - name: Lire les exclusions de la copie de travail Git
+      ansible.builtin.command:
+        argv: [git, sparse-checkout, list]
+        chdir: "{{ mviewer_install_dir }}"
+      register: mviewer_sparse_checkout
+      changed_when: false
+      failed_when: mviewer_sparse_checkout.rc not in [0, 128]
+      when: not ansible_check_mode
 
-- name: Exclure les données partagées de la copie de travail Git
-  ansible.builtin.command:
-    argv: "{{ ['git', 'sparse-checkout', 'set', '--no-cone'] + mviewer_sparse_patterns }}"
-    chdir: "{{ mviewer_install_dir }}"
-  when:
-    - not ansible_check_mode
-    - mviewer_sparse_checkout.stdout_lines != mviewer_sparse_patterns or mviewer_shared_paths.results | selectattr('stat.isdir', 'defined') | selectattr('stat.isdir') | list | length > 0
-  changed_when: true
+    - name: Définir les exclusions des données partagées
+      ansible.builtin.set_fact:
+        mviewer_sparse_patterns: "{{ (['/*'] + (mviewer_sparse_checkout.stdout_lines | default([])) + (mviewer_shared_directories | map(attribute='name') | map('regex_replace', '^', '!/') | map('regex_replace', '$', '/') | list)) | unique | list }}"
 
-- name: Lier les répertoires partagés dans Mviewer
-  ansible.builtin.file:
-    src: "{{ item.item.path }}"
-    dest: "{{ mviewer_install_dir }}/{{ item.item.name }}"
-    state: link
-    # En --check, common prévoit les dossiers sources sans les créer réellement.
-    force: "{{ ansible_check_mode }}"
-    follow: false
-    owner: root
-    group: root
-  loop: "{{ mviewer_shared_paths.results }}"
-  loop_control:
-    label: "{{ item.item.name }}"
-  when: not ansible_check_mode or not (item.stat.isdir | default(false))
+    - name: Exclure les données partagées de la copie de travail Git
+      ansible.builtin.command:
+        argv: "{{ ['git', 'sparse-checkout', 'set', '--no-cone'] + mviewer_sparse_patterns }}"
+        chdir: "{{ mviewer_install_dir }}"
+      when:
+        - not ansible_check_mode
+        - mviewer_sparse_checkout.stdout_lines != mviewer_sparse_patterns or mviewer_shared_paths.results | selectattr('stat.isdir', 'defined') | selectattr('stat.isdir') | list | length > 0
+      changed_when: true
 
-- name: Mettre à jour les sources de Mviewer avec les données partagées exclues
-  ansible.builtin.git:
-    repo: "{{ mviewer_repository }}"
-    dest: "{{ mviewer_install_dir }}"
-    version: "{{ mviewer_version }}"
-    recursive: true
-    track_submodules: false
-    force: "{{ mviewer_force_update | default(false) | bool }}"
-  when: mviewer_git_directory.stat.exists
+    # Des opérations Git peuvent perdre les indicateurs skip-worktree alors que
+    # les règles sparse-checkout sont inchangées. Les réappliquer protège les liens.
+    - name: Réappliquer les exclusions Git des données partagées
+      ansible.builtin.command:
+        argv: [git, sparse-checkout, reapply]
+        chdir: "{{ mviewer_install_dir }}"
+      changed_when: false
+      when: not ansible_check_mode
+
+    - name: Mettre à jour les sources de Mviewer avec les données partagées exclues
+      ansible.builtin.git:
+        repo: "{{ mviewer_repository }}"
+        dest: "{{ mviewer_install_dir }}"
+        version: "{{ mviewer_version }}"
+        recursive: true
+        track_submodules: false
+        force: "{{ mviewer_force_update | default(false) | bool }}"
+      when: mviewer_git_directory.stat.exists
+
+  always:
+    - name: Rétablir les liens partagés même si la synchronisation échoue
+      ansible.builtin.file:
+        src: "{{ item.item.path }}"
+        dest: "{{ mviewer_install_dir }}/{{ item.item.name }}"
+        state: link
+        # En --check, common prévoit les dossiers sources sans les créer réellement.
+        force: "{{ ansible_check_mode }}"
+        follow: false
+        owner: root
+        group: root
+      loop: "{{ mviewer_shared_paths.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
+      when: not ansible_check_mode or not (item.stat.isdir | default(false))
+
+- name: Cloner ou mettre à jour les cartes lors de l'installation
+  ansible.builtin.include_tasks: sync_apps.yml
+  when: mviewer_apps_repository | default('') | trim | length > 0

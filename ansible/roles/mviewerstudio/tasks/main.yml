@@ -63,19 +63,9 @@
   register: mviewerstudio_front_source
   when: not ansible_check_mode
 
-- name: Adapter les chemins du front sans modifier les sources Git de Studio
-  ansible.builtin.copy:
-    content: >-
-      {{ (mviewerstudio_front_source.content | b64decode | from_json)
-         | combine({'app_conf': {
-             'mviewer_instance': '/mviewer/',
-             'publish_url': '/mviewer/?config=' ~ mviewer_public_name ~ '/{{config}}.xml',
-             'conf_path_from_mviewer': mviewer_store_name ~ '/',
-             'mviewer_short_url': {
-               'apps_folder': mviewer_store_name,
-               'public_folder': mviewer_public_name
-             }
-           }}, recursive=true) | to_nice_json }}
+- name: Générer la configuration front depuis le template Studio
+  ansible.builtin.template:
+    src: "{{ mviewerstudio_front_config_template }}"
     dest: "{{ mviewerstudio_front_config }}"
     owner: root
     group: root

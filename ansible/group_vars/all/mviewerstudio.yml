@@ -8,6 +8,9 @@ mviewerstudio_port: 5007
 mviewerstudio_url_prefix: mviewerstudio
 mviewerstudio_default_org: public
 mviewerstudio_front_config: "{{ galaxy_data_dir }}/mviewerstudio-config.json"
+# Template de la configuration servie par nginx et personnalisations JSON.
+mviewerstudio_front_config_template: config.json.j2
+mviewerstudio_front_config_overrides: {}
 # public : accès sans authentification ; authlib : authentification OIDC.
 mviewerstudio_auth_mode: public
 # Secrets Studio : mviewerstudio_secret_key et mviewerstudio_oidc_client_secret

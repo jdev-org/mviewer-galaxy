@@ -1,0 +1,51 @@
+{# Garder un en-tête complet même si la configuration amont omet des options. #}
+{% set mviewer_url = mviewer_public_url | regex_replace('/+$', '') ~ '/' %}
+{% set defaults = {
+    'app_conf': {
+        'studio_title': 'Mviewer Studio',
+        'mviewer_version': '4.1',
+        'mviewerstudio_version': '4.3.1',
+        'api': 'api/app',
+        'store_style_service': 'api/style',
+        'mviewer_instance': mviewer_url,
+        'publish_url': mviewer_url ~ '?config=apps/' ~ mviewer_public_name ~ '/{{config}}.xml',
+        'conf_path_from_mviewer': 'apps/' ~ mviewer_store_name ~ '/',
+        'mviewer_short_url': {
+            'used': false,
+            'apps_folder': mviewer_store_name,
+            'public_folder': mviewer_public_name
+        },
+        'external_themes': {
+            'used': true,
+            'url': 'https://geobretagne.fr/minicatalog/csv'
+        },
+        'user_info': 'api/user',
+        'proxy': 'proxy/?url=',
+        'user_info_visible': true,
+        'app_form_placeholders': {
+            'app_title': 'Kartenn',
+            'logo_url': 'https://geobretagne.fr/pub/logo/region-bretagne.jpg',
+            'help_file': 'mviewer_help.html'
+        },
+        'map': {
+            'center': [-307903.74898791354, 6141345.088741366],
+            'zoom': 7
+        }
+    }
+} %}
+{% set paths = {
+    'app_conf': {
+        'mviewer_instance': mviewer_url,
+        'publish_url': defaults.app_conf.publish_url,
+        'conf_path_from_mviewer': defaults.app_conf.conf_path_from_mviewer,
+        'mviewer_short_url': {
+            'apps_folder': mviewer_store_name,
+            'public_folder': mviewer_public_name
+        }
+    }
+} %}
+{{ defaults
+   | combine(mviewerstudio_front_source.content | b64decode | from_json, recursive=true)
+   | combine(paths, recursive=true)
+   | combine(mviewerstudio_front_config_overrides, recursive=true)
+   | to_nice_json(sort_keys=false) }}
