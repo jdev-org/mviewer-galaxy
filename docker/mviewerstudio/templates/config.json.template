@@ -5,8 +5,8 @@
         "mviewerstudio_version":  "4.3",
         "api": "api/app",
         "store_style_service": "api/style",
-        "mviewer_instance": "/mviewer/",
-        "publish_url": "/mviewer/?config=${MVIEWER_PUBLIC_PATH:-apps/public}/{{config}}.xml",
+        "mviewer_instance": "${MVIEWER_PUBLIC_URL:-/mviewer/}",
+        "publish_url": "${MVIEWER_PUBLIC_URL:-/mviewer/}?config=${MVIEWER_PUBLIC_PATH:-apps/public}/{{config}}.xml",
         "conf_path_from_mviewer": "${MVIEWER_STORE_PATH:-apps/store/}",
         "mviewer_short_url": {
             "used": false,

@@ -137,3 +137,12 @@ Les réglages du reverse proxy externe et la surcharge facultative
 | Reverse proxy et HTTPS | [Guide](../docs/src/content/docs/guides/commun/https.md) |
 | Dépannage | [Guide](../docs/src/content/docs/guides/depannage.md) |
 | Cookies et confidentialité | [Référence](../docs/src/content/docs/reference/cookies.md) |
+
+### URL Mviewer du template front auxiliaire
+
+Pour rendre `mviewerstudio/templates/config.json.template` avec
+`mviewerstudio/render_config.py`, définir `MVIEWER_PUBLIC_URL` avec un slash final,
+par exemple `https://cartes.example.org/mviewer/`. Cette variable alimente
+`mviewer_instance` et la base de `publish_url` ; son défaut reste `/mviewer/`.
+Ce rendu auxiliaire n'est pas exécuté automatiquement par le service Compose
+Studio, qui utilise son propre Dockerfile dans le sous-module.
