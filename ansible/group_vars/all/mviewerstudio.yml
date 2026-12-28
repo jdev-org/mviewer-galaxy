@@ -1,5 +1,5 @@
 ---
-mviewerstudio_repository: https://github.com/jdev-org/mviewerstudio.git
+mviewerstudio_repository: https://github.com/mviewer/mviewerstudio.git
 mviewerstudio_version: oauth2-proxy-keycloak
 mviewerstudio_install_dir: /srv/apps/mviewerstudio
 mviewerstudio_venv: "{{ mviewerstudio_install_dir }}/.venv"
@@ -7,7 +7,12 @@ mviewerstudio_log_dir: "{{ galaxy_logs_dir }}/mviewerstudio"
 mviewerstudio_port: 5007
 mviewerstudio_url_prefix: mviewerstudio
 mviewerstudio_default_org: public
-mviewerstudio_front_config: "{{ galaxy_data_dir }}/mviewerstudio-config.json"
+mviewerstudio_front_config: "{{ galaxy_install_dir }}/public/config.json"
+# Fichier JSON sur le contrôleur, prioritaire sur l'URL et le template.
+mviewerstudio_config_file: ""
+# URL facultative du JSON servi tel quel ; vide : utiliser le template ci-dessous.
+# Les liens GitLab /-/blob/ sont convertis en /-/raw/.
+mviewerstudio_config_url: ""
 # Template de la configuration servie par nginx et personnalisations JSON.
 mviewerstudio_front_config_template: config.json.j2
 mviewerstudio_front_config_overrides: {}
