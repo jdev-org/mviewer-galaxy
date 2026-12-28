@@ -669,7 +669,7 @@ Les répertoires utiles ci-dessous correspondent à l'installation par défaut.
 | `/srv/data/mviewer/public/` | Cartes publiées depuis `store` |
 | `/srv/data/geoserver/datadir/` | Catalogue, données et sécurité GeoServer |
 | `/var/lib/postgresql/<version>/<cluster>/` | Données SQL du cluster PostgreSQL ; vérifier le chemin réel avec `pg_lsclusters` |
-| `/var/lib/mviewer-galaxy/` | Configuration front générée `mviewerstudio-config.json` |
+| `/var/www/mviewergalaxy/public/` | Configuration front générée `config.json` |
 | `/var/lib/mviewer-galaxy/sessions/` | Sessions privées de Studio |
 | `/srv/logs/nginx/` | Accès HTTP et erreurs du proxy |
 | `/srv/logs/mviewerstudio/` | Journaux Gunicorn et sortie de l'application |

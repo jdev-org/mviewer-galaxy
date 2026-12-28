@@ -10,6 +10,29 @@ Authlib, ou recevoir une identité transmise par un proxy. Le mode à choisir d�
 de l’endroit où l’authentification est prise en charge ; les rôles Ansible ne
 configurent que les deux premiers cas.
 
+## mviewerstudio public
+
+Pour ouvrir mviewerstudio sans authentification, sélectionner explicitement le
+mode `public` : `mviewerstudio_auth_mode: public` avec Ansible, ou
+`MVIEWERSTUDIO_AUTH_MODE=public` avec Docker. Les exemples ci-dessous détaillent
+la configuration de l’[accès public avec Ansible](#accès-public) et de
+l’[accès public avec Docker](#accès-public-1), ainsi que l’application des changements.
+Conserver une clé de session aléatoire même dans ce mode.
+
+:::caution[Accès sans authentification fortement déconseillé]
+Exposer mviewerstudio sans authentification sur Internet est **fortement
+déconseillé**, particulièrement en production. Toute personne pouvant joindre
+Studio accède à ses fonctions sans connexion ni filtrage par groupes OIDC.
+Le mode public concerne l’outil de création de cartes, pas seulement la
+consultation des cartes publiées. L’organisation par défaut `public` ne constitue
+pas un contrôle d’accès.
+
+Réserver ce mode aux essais dans un environnement isolé dont l’accès réseau est
+restreint. Pour un service exposé, utiliser l’authentification OIDC avec Authlib
+ou un proxy d’authentification. HTTPS chiffre les échanges mais ne remplace pas
+l’authentification.
+:::
+
 ## Choisir le mode
 
 | Mode | Comportement | Ansible | Docker |
