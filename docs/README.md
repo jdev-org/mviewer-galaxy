@@ -22,6 +22,8 @@ La navigation distingue **Guide Docker** et **Guide Ansible**, avec, pour chacun
 des pages **Adapter à son environnement** et **Dépannage** propres au déploiement.
 La rubrique **Installation** du guide Ansible donne accès aux étapes du parcours,
 avec des ancres communes aux versions française et anglaise.
+Les guides **Mettre à jour Mviewer** et **Mettre à jour mviewerstudio** sont
+accessibles directement sous **Guide Ansible**, après la rubrique **Installation**.
 
 Les sujets qui concernent les deux modes de déploiement se trouvent dans
 **Configuration commune** : **Authentification de Studio**, **Reverse proxy et HTTPS**

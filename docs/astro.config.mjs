@@ -72,9 +72,9 @@ export default defineConfig({
                   ['network', 'Accès réseau PostgreSQL', 'PostgreSQL network access'],
                   ['secrets', 'Vault des applications', 'Application Vault'],
                   ['deployment', 'Vérifier et déployer', 'Check and deploy'],
+                  ['geoserver', 'GeoServer : Jetty et répertoires', 'GeoServer: Jetty and directories'],
                   ['applications', 'Accéder aux applications', 'Access the applications'],
                   ['operations', 'Données, journaux et services', 'Data, logs and services'],
-                  ['updates', 'Mettre à jour Mviewer', 'Update Mviewer'],
                 ].map(([section, label, en]) => ({
                   label,
                   translations: { en },
@@ -82,6 +82,8 @@ export default defineConfig({
                 })),
               ],
             },
+            { slug: 'guides/ansible/mettre-a-jour-mviewer' },
+            { slug: 'guides/ansible/mettre-a-jour-mviewerstudio' },
             { slug: 'guides/ansible/environnement' },
             { slug: 'guides/ansible/depannage' },
             {

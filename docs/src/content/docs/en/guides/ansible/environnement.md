@@ -98,7 +98,7 @@ The playbook does not choose another port. It permits an existing Galaxy nginx
 site on the same port. The check requires `ss` (`iproute2`) and also runs with
 `--tags nginx`. Update the firewall, public URLs and OIDC callbacks when changing
 the port. Local HTTPS requires port 80; use an external TLS terminator for an
-alternative HTTP port.
+alternative HTTP port and leave `nginx_https_enabled: false`.
 
 ## Dedicated Galaxy nginx site
 
@@ -106,31 +106,43 @@ Galaxy uses `/etc/nginx/sites-available/mviewergalaxy` and its link under
 `sites-enabled/mviewergalaxy`. The role retains `default`, other sites and
 `nginx.conf`. Galaxy log rotation uses `/etc/logrotate.d/mviewergalaxy-nginx`.
 It backs up the site before changes and migrates the former `mviewer-galaxy`
-site only when it carries its Ansible marker.
+site only when it carries its Ansible marker. Uninstallation retains other sites and backups unless full removal is requested. See [the detailed behavior](/mviewer-galaxy/en/guides/installation-ansible/#dedicated-nginx-site).
 
 ## Configure the HTTPS certificate
 
-Local TLS is disabled by default. Set these values in `site.yml` to enable it:
+Local TLS management is disabled by default. With `nginx_https_enabled: true`, `install.yml` automatically calls `playbooks/configure_https.yml` at the end, after deploying and starting nginx. The playbook can also run on an existing installation; no separate run is needed during a full installation.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `nginx_https_enabled` | `false` | Set explicitly to `true` to enable HTTPS. With `false`, the standalone HTTPS playbook makes no changes. |
+| `nginx_https_email` | Empty string | Required Let's Encrypt contact address when HTTPS is enabled. |
+| `nginx_https_certificate_name` | `nginx_server_name` | Existing or new certificate name under `/etc/letsencrypt/live/`. |
+
+Set these values in the `site.yml` file loaded for each deployment:
 
 ```yaml
 nginx_https_enabled: true
-nginx_https_email: admin@example.org
+nginx_https_email: admin@example.org # Replace with your email address.
 galaxy_public_scheme: https
 nginx_http_port: 80
 ```
 
-`install.yml` then runs `playbooks/configure_https.yml` after nginx starts.
-`nginx_https_certificate_name` defaults to `nginx_server_name`; override it when
-reusing a certificate with another name. The playbook installs Certbot and
-`python3-certbot-nginx` if needed and configures redirection and renewal.
+The playbook checks that Galaxy is installed, then installs `certbot` and `python3-certbot-nginx` through APT if needed. With the option set to `false`, it performs no remote checks or installation. The domain must reach the target on ports 80/443, including over IPv6 if an AAAA record is published. The playbook accepts the Let's Encrypt terms.
 
-With `nginx_https_enabled: false`, the standalone HTTPS playbook makes no changes.
-Rerunning `install.yml --tags nginx` with this value removes local TLS and its
-redirection without deleting certificates or disabling renewal. For an external
-TLS terminator, retain `galaxy_public_scheme: https`.
+To rerun only HTTPS, from `ansible/`:
 
-See the shared [HTTPS guide](/mviewer-galaxy/en/guides/commun/https/)
-and [HTTPS troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/#https-unreachable-or-invalid-certificate).
+```bash
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
+ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
+```
+
+Add `-i` for another inventory. No application secrets are required; load Vault only if it contains SSH/sudo credentials. Check mode plans package installation without installing packages or refreshing the APT cache; it does not request certificates and uses any that already exist.
+
+The playbook obtains or reuses the certificate, configures the IPv4/IPv6 listener on port 443 and HTTP-to-HTTPS redirection, enables `certbot.timer` and installs a hook to validate and reload nginx after renewal. Keep the option set to `true` so subsequent nginx deployments retain TLS. Without a certificate and key, the nginx role stays on HTTP until the HTTPS step at the end of installation.
+
+Setting the option to `false` skips the HTTPS playbook. Rerunning `install.yml --tags nginx` with this value removes local TLS and redirection without deleting certificates or disabling renewal. With an external TLS terminator, leave the option set to `false` and retain `galaxy_public_scheme: https`.
+
+See the [HTTPS installation procedure](/mviewer-galaxy/en/guides/commun/https/#ansible-deployment) and [HTTPS troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/#https-unreachable-or-invalid-certificate).
 
 ## One Vault for application secrets
 

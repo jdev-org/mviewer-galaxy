@@ -12,14 +12,9 @@ used for OIDC callbacks.
 
 ## Ansible deployment
 
-For a systemd installation, `install.yml` runs `playbooks/configure_https.yml`
-after nginx starts when `nginx_https_enabled: true`. With `false`, the default,
-the standalone HTTPS playbook makes no changes. A full deployment does regenerate
-the nginx site without TLS when this option is `false`: keep it set to `true`
-to retain local HTTPS. The playbook can also run on an existing installation.
+Ansible can configure HTTPS at the end of `install.yml`, after nginx starts. Enable this optional step by setting `nginx_https_enabled: true` before installation: the deployment then calls `playbooks/configure_https.yml` without a separate command. With `false`, the default, the standalone HTTPS playbook makes no changes. However, a full deployment regenerates the nginx site without TLS when this option is `false`: keep it set to `true` to retain local HTTPS. The playbook can also run on an existing installation.
 
-Point the public DNS name to the server and make ports 80 and 443 reachable,
-including over IPv6 if you publish an AAAA record. Set these values in `site.yml`:
+When HTTPS is enabled, the playbook checks that the Galaxy site exists, then installs `certbot` and `python3-certbot-nginx` through APT if they are missing, retaining existing packages. Point the public DNS name to the server and make ports 80 and 443 reachable before running it. If an AAAA record is published, also check IPv6 access. On the control machine, configure `site.yml`:
 
 ```yaml
 nginx_https_enabled: true
@@ -28,22 +23,35 @@ galaxy_public_scheme: https
 nginx_http_port: 80
 ```
 
-The full installation then configures HTTPS without a separate command. To run
-only the HTTPS configuration on an existing installation, from `ansible/`:
+Running with HTTPS enabled accepts the Let's Encrypt terms for the supplied email address. To rerun only this configuration after installation, execute these commands from `ansible/`:
 
 ```bash
 ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass --check --diff
 ansible-playbook playbooks/configure_https.yml -e @site.yml --ask-become-pass
 ```
 
-The playbook checks that Galaxy is installed and installs Certbot and its nginx
-plugin through APT if needed. It configures the certificate, HTTP-to-HTTPS
-redirection and automatic renewal. Keep `nginx_https_enabled: true` for later
-deployments. With an external TLS terminator, leave it set to `false` and use
-`galaxy_public_scheme: https`.
+Add `-i` for a custom inventory. These commands do not require application secrets; load Vault if it contains SSH/sudo passwords. The first command previews changes: it plans package installation without installing packages or refreshing the APT cache, and neither issues certificates nor tests renewal.
 
-See the [HTTPS settings](/mviewer-galaxy/en/guides/ansible/environnement/)
-and [troubleshooting guide](/mviewer-galaxy/en/guides/ansible/depannage/).
+The playbook creates or reuses the certificate named after `nginx_server_name`; set `nginx_https_certificate_name` if the certificate has another name. It configures nginx on port 443 for IPv4/IPv6 with HTTP-to-HTTPS redirection, then enables `certbot.timer` and a hook that validates and reloads nginx after each renewal. Keep `nginx_https_enabled: true` for subsequent deployments to retain TLS.
+
+Before the first certificate is issued, the nginx role stays on HTTP; the full installation then runs the HTTPS configuration. Runs limited to the `postgres`, `geoserver`, `check` or `nginx` tags do not run this step; it has the `https` tag.
+
+From the control machine:
+
+```bash
+curl -4 -IL --max-time 15 https://maps.example.org/mviewerstudio/
+# If an AAAA record exists:
+curl -6 -IL --max-time 15 https://maps.example.org/mviewerstudio/
+```
+
+On the target:
+
+```bash
+sudo certbot renew --dry-run
+sudo systemctl status certbot.timer
+```
+
+With an external TLS terminator, leave `nginx_https_enabled: false` and set `galaxy_public_scheme: https`. See [local TLS settings and disabling TLS](/mviewer-galaxy/en/guides/ansible/environnement/#configure-the-https-certificate) and [HTTPS troubleshooting](/mviewer-galaxy/en/guides/ansible/depannage/#https-unreachable-or-invalid-certificate).
 
 ## Docker deployment with an external reverse proxy
 

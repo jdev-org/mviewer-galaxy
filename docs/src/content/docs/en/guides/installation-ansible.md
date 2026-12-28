@@ -259,15 +259,14 @@ take precedence.
 Sources are cloned from their Git repositories on the target. Local submodule changes are not
 transferred.
 
-For a public HTTPS URL, configure a TLS terminator in front of nginx. Set `galaxy_public_scheme: https` to forward the public scheme to applications. This variable adjusts public URLs and forwarded
-headers. It does not configure a certificate.
+For a public HTTPS URL, use the [optional HTTPS playbook](#configure-https-with-lets-encrypt) or a TLS terminator in front of nginx. In either case, set `galaxy_public_scheme: https` to adjust public URLs and forwarded headers. The HTTPS playbook or TLS terminator handles certificate configuration.
 
 | File | Settings |
 |---|---|
 | `group_vars/all/common.yml` | System accounts, shared paths, common packages and public URL scheme |
 | `group_vars/all/mviewer.yml` | Git source and version, shared apps/store/public directories |
 | `group_vars/all/mviewerstudio.yml` | Git source and version, Gunicorn, paths and public OIDC settings |
-| `group_vars/all/nginx.yml` | Public server name, HTTP port and logs |
+| `group_vars/all/nginx.yml` | Public server name, HTTP port, logs and HTTPS options |
 | `group_vars/all/postgres.yml` | Packages, database and user defaults, port, socket and pg_hba template |
 | `group_vars/all/geoserver.yml` | Version, archive checksum, Java, paths, ports and PostGIS catalog |
 | `group_vars/all/geoserver_extensions.yml` | Extension list, archive URLs and SHA-256 checksums |
@@ -543,23 +542,65 @@ Initial installation automatically prepares GeoServer and its selected extension
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
+The preflight check also checks `nginx_http_port` before installation. If the port is occupied, it asks you to change the value in `site.yml` (for example to `8081`) and stops deployment. It does not select another port. Rerunning on the port already used by the managed Galaxy site is allowed. See [HTTP port checks](/mviewer-galaxy/en/guides/ansible/environnement/#check-the-http-port-before-installation).
+
 ## Dedicated nginx site
 
-Galaxy uses `/etc/nginx/sites-available/mviewergalaxy`, enabled through
-`sites-enabled/mviewergalaxy`. The role retains `default`, other sites,
-`nginx.conf` and global nginx log rotation. Galaxy logs have their own rotation
-rule under `/etc/logrotate.d/mviewergalaxy-nginx`.
+Installation uses the dedicated `/etc/nginx/sites-available/mviewergalaxy` configuration and leaves existing configurations (`default`, other sites and `nginx.conf`) in place.
 
-The old `mviewer-galaxy` site is migrated only if marked `# Géré par Ansible.`.
-The role backs it up before activating the new site. Uninstall retains unrelated
-sites and keeps backups unless full removal is requested. Global configuration
-changes from older installations are not automatically reverted.
+Logs are configured at site level with rotation through `/etc/logrotate.d/mviewergalaxy-nginx`.
+
+> Note: the site configuration file is backed up before each change (`.back`).
+
+The old `mviewer-galaxy` site is migrated only if marked `# Géré par Ansible.`:
+
+- Back up to `mviewer-galaxy.backup`.
+- Enable the new site.
+- Remove the old name.
+
+Uninstallation targets Galaxy files and retains unrelated sites and backups unless full removal is requested. The old rotation rule in `/etc/logrotate.d/nginx` is moved to `/etc/nginx/nginx.logrotate.galaxy.backup` only if it carries the Ansible marker and targets Galaxy logs, preventing two rules from rotating the same files.
+
+An nginx rule without both markers remains unchanged.
+
+Global changes from older installations are not automatically reverted; use an earlier backup if needed.
 
 ## Configure HTTPS with Let's Encrypt
 
 Follow the [Ansible section of the shared HTTPS guide](/mviewer-galaxy/en/guides/commun/https/#ansible-deployment)
 for DNS and network prerequisites, `site.yml` settings, deployment commands,
 certificate verification and renewal.
+
+<div class="ansible-section-anchor" id="install-geoserver"></div>
+
+## GeoServer: Jetty, binaries and data directory
+
+GeoServer is installed from its binary distribution, which includes the Jetty server. The `geoserver.service` unit runs Java 21 with `start.jar` from `geoserver_install_dir`, under the `geoserver` account, and listens on `127.0.0.1:8080` by default. Nginx exposes the application under `/geoserver/`.
+
+Settings are defined in `ansible/group_vars/all/geoserver.yml`. To customize paths, override them in `site.yml` before deployment; the locations below show the defaults for GeoServer `3.0.2`.
+
+| Location | Purpose | Ansible setting |
+|---|---|---|
+| `/opt/geoserver/3.0.2/` | GeoServer binary distribution and embedded Jetty; service working directory | `geoserver_install_dir` |
+| `/opt/geoserver/3.0.2/start.jar` | Jetty launcher executed by Java through systemd | Under `geoserver_install_dir` |
+| `/opt/geoserver/3.0.2/webapps/geoserver/` | GeoServer web application deployed in Jetty | Under `geoserver_install_dir` |
+| `/opt/geoserver/3.0.2/webapps/geoserver/WEB-INF/lib/` | Java libraries and extension JARs | `geoserver_extensions_lib_dir` |
+| `/srv/data/geoserver/datadir/` | Catalog, workspaces, stores, styles and security configuration | `geoserver_data_dir` |
+| `/srv/logs/geoserver/` | Application log `geoserver.log` and Jetty console output `jetty.log` | `geoserver_log_dir` |
+| `/var/cache/geoserver/` | Java and Jetty temporary files | `geoserver_work_dir` |
+| `/var/cache/geoserver-downloads/` | Cached archives and PostGIS catalog configuration state | `geoserver_download_dir` |
+| `/etc/systemd/system/geoserver.service` | Service startup unit, Java options and effective paths | Generated by the `geoserver` role |
+
+The service uses a data directory outside the distribution: `GEOSERVER_DATA_DIR` and the Java option `-DGEOSERVER_DATA_DIR` point to `geoserver_data_dir`. During initialization, the role copies the distribution’s `data_dir/` contents there if the target data directory is empty. Back up the active data directory to preserve the catalog and security settings; it may reference external data, including the PostGIS database, which requires a separate backup.
+
+After installation, check the effective paths and local response on the target:
+
+```bash
+sudo systemctl cat geoserver
+sudo systemctl status geoserver --no-pager
+curl -I http://127.0.0.1:8080/geoserver/
+```
+
+To add extensions, follow [GeoServer extension management](/mviewer-galaxy/en/guides/ansible/environnement/#add-or-update-geoserver-extensions).
 
 ## Access the applications
 
@@ -584,9 +625,7 @@ Web applications share the nginx port, `nginx_http_port`. The proxy uses `mviewe
 `geoserver_port` internally. Browsers use the public URLs from the table. `postgres_port` selects
 the PostgreSQL port used by the roles, and `ansible_port` sets the SSH port in the inventory.
 
-With HTTPS, the usual public port is `443` on the TLS terminator. Nginx keeps its configured HTTP
-port. Set `galaxy_public_scheme: https`. Adapt URLs, ports, prefixes and credentials to `site.yml`,
-the inventory and `secrets.vault.yml`.
+With HTTPS, the public port is `443` on local nginx when TLS management is enabled, or on the external TLS terminator. Nginx retains the configured HTTP port for requests or redirection. Set `galaxy_public_scheme: https` and adapt URLs, ports, prefixes and credentials to `site.yml`, the inventory and `secrets.vault.yml`.
 
 GeoServer runs on Java 21 and Jetty, listening locally on `127.0.0.1:8080`. The role creates
 **`donnessig`** as the default workspace and configures the **`postgis`** store to connect to
@@ -673,27 +712,12 @@ automatically: migrate their contents before changing destinations.
 
 <div class="ansible-section-anchor" id="install-updates"></div>
 
-## Update Mviewer
+## Updates
 
-Set the desired tag, branch or SHA in `mviewer_version` in `site.yml`. Run the Mviewer update
-playbook:
+Updates have dedicated guides:
 
-```bash
-ansible-playbook playbooks/upgrade_mviewer.yml -e @site.yml --ask-become-pass
-```
-
-| Element | Explanation |
-|---|---|
-| `playbooks/upgrade_mviewer.yml` | Deploys the requested Mviewer Git reference while preserving data links. |
-| `mviewer_version` | Target tag, branch or SHA set in `site.yml`. |
-| `-e @site.yml` | Loads the target version and site settings. |
-| `--ask-become-pass` | Prompts for the sudo password used during the update. |
-
-This playbook preserves shared links and their data and does not require Studio or PostgreSQL secrets.
-
-Updates preserve shared data. By default, `mviewer_force_update: false` refuses
-to overwrite local changes to tracked source files; explicitly set it to `true`
-only when those changes should be discarded.
+- [Update Mviewer](/mviewer-galaxy/en/guides/ansible/mettre-a-jour-mviewer/)
+- [Update mviewerstudio](/mviewer-galaxy/en/guides/ansible/mettre-a-jour-mviewerstudio/)
 
 ## Uninstall Galaxy
 

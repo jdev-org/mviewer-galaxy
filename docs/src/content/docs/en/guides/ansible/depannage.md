@@ -184,19 +184,24 @@ On the target, inspect nginx and Certbot:
 
 ```bash
 sudo nginx -t
-sudo ss -lntp
+sudo ss -lntp | grep -E ':(80|443)\b'
+sudo nginx -T | grep -E 'listen|server_name|ssl_certificate'
 sudo certbot certificates
 sudo systemctl status certbot.timer
 sudo certbot renew --dry-run
 sudo tail -n 80 /var/log/letsencrypt/letsencrypt.log
 ```
 
-An active Studio service does not imply nginx listens on 443. Check the listener
-and firewall first. For certificate issuance errors, check DNS, port 80 and the
-`python3-certbot-nginx` plugin. If the certificate has a different name, set
-`nginx_https_certificate_name` instead of relying on `nginx_server_name`.
-Retain `nginx_https_enabled: true` in `site.yml` on later deployments to keep
-local TLS enabled. See the [shared HTTPS guide](/mviewer-galaxy/en/guides/commun/https/).
+| Symptom | Check |
+|---|---|
+| Connection refused on port 443 | Check the nginx listener and firewall; no certificate has been negotiated yet. |
+| HTTP responds but HTTPS fails | `galaxy_public_scheme: https` alone does not enable TLS. Enable `nginx_https_enabled: true` and run `configure_https.yml`, or check the external TLS terminator. |
+| Let's Encrypt validation fails | Check A/AAAA DNS records, public access to port 80 and the `python3-certbot-nginx` plugin. |
+| Missing certificate or wrong name | Compare `sudo certbot certificates` with `nginx_https_certificate_name`, which defaults to `nginx_server_name`. |
+| HTTPS lost after deployment | Retain `nginx_https_enabled: true` in the `site.yml` file loaded with `-e @site.yml`. |
+| Renewal fails | Read the Certbot log, check the timer and rerun the test after fixing DNS/HTTP access. |
+
+An active Studio service does not imply nginx listens on port 443. The HTTPS step is disabled by default. With `nginx_https_enabled: true`, it runs at the end of a full installation. Use `configure_https.yml` to rerun it on an existing installation. See [enabling HTTPS](/mviewer-galaxy/en/guides/commun/https/#ansible-deployment).
 
 ## Incorrect HTTPS URL or OIDC redirect
 

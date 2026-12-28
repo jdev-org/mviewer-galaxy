@@ -11,7 +11,7 @@ check Studio’s configuration.
 
 | File | Settings |
 |---|---|
-| `docker/.env.docker` | `PROXY_HTTP_PORT`, `MVIEWERSTUDIO_UID`, `MVIEWERSTUDIO_GID` |
+| `docker/.env.docker` | `PROXY_HTTP_PORT`, `MVIEWERSTUDIO_UID`, `MVIEWERSTUDIO_GID`, `MVIEWER_APPS_PATH`, `MVIEWER_STORE_PATH`, `MVIEWER_PUBLIC_PATH` |
 | `docker/.envs-proxy` | `NGINX_HOST`, `MVIEWERSTUDIO_URL_PATH_PREFIX` |
 | `docker/.envs-mviewerstudio` | Authlib, session, organization and application paths |
 | `docker/.envs-keycloak` | Local server `KC_*` variables |

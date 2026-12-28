@@ -8,17 +8,11 @@ next:
   link: /mviewer-galaxy/guides/ansible/environnement/
 ---
 
-Ce guide accompagne l’installation native de Mviewer Galaxy sur un serveur avec
-systemd. Le playbook déploie Mviewer, Studio avec Gunicorn, PostgreSQL/PostGIS,
-GeoServer avec Jetty et Java 21, ainsi que nginx et logrotate. Les applications
-fonctionnent ensuite comme services systemd.
+Ce guide accompagne l’installation native de Mviewer Galaxy sur un serveur avec systemd. Le playbook déploie Mviewer, Studio avec Gunicorn, PostgreSQL/PostGIS, GeoServer avec Jetty et Java 21, ainsi que nginx et logrotate. Les applications fonctionnent ensuite comme services systemd.
 
-Par défaut, Studio est accessible sans authentification. Pour en contrôler
-l’accès, préparer un fournisseur d’identité externe, puis activer OIDC lors
-de la configuration décrite ci-dessous.
+Par défaut, Studio est accessible sans authentification. Pour en contrôler l’accès, préparer un fournisseur d’identité externe, puis activer OIDC lors de la configuration décrite ci-dessous.
 
-Pour choisir le mode public, OIDC ou proxy et retrouver les paramètres propres
-à chaque déploiement, consulter [Authentification de Studio](/mviewer-galaxy/guides/commun/authentification-studio/).
+Pour choisir le mode public, OIDC ou proxy et retrouver les paramètres propres à chaque déploiement, consulter [Authentification de Studio](/mviewer-galaxy/guides/commun/authentification-studio/).
 
 ## Plan général des étapes d'installation
 
@@ -39,9 +33,7 @@ Pour choisir le mode public, OIDC ou proxy et retrouver les paramètres propres
 
 ## Dépendances et versions
 
-Le tableau ci-dessous présente les versions et références utilisées par défaut.
-Pour les paquets APT, la version installée dépend de la distribution et des dépôts
-configurés sur la cible, car le playbook ne fixe pas de version précise.
+Le tableau ci-dessous présente les versions et références utilisées par défaut. Pour les paquets APT, la version installée dépend de la distribution et des dépôts configurés sur la cible, car le playbook ne fixe pas de version précise.
 
 | Élément | Version ou référence par défaut | Installation et configuration |
 |---|---|---|
@@ -58,14 +50,9 @@ configurés sur la cible, car le playbook ne fixe pas de version précise.
 | logrotate | Version des dépôts APT de la cible | Paquet `logrotate`, avec activation de `logrotate.timer` |
 | Outils et bibliothèques système | Versions des dépôts APT de la cible | `git`, `ca-certificates`, `unzip`, `libxml2-dev`, `libxslt1-dev` |
 
-Les dépendances Python de Studio suivent son fichier `install/requirements.txt`.
-Pour figer les sources Git, choisir un tag ou un SHA, car le contenu d’une branche
-peut évoluer. Ansible Core `2.16+` doit déjà être disponible sur le poste de
-contrôle, tout comme systemd sur la cible : le playbook ne les installe pas.
+Les dépendances Python de Studio suivent son fichier `install/requirements.txt`. Pour figer les sources Git, choisir un tag ou un SHA, car le contenu d’une branche peut évoluer. Ansible Core `2.16+` doit déjà être disponible sur le poste de contrôle, tout comme systemd sur la cible : le playbook ne les installe pas.
 
-Pour les paramètres détaillés, voir [Adapter à son
-environnement](/mviewer-galaxy/guides/ansible/environnement/). En cas d'erreur, consulter le
-[Dépannage Ansible](/mviewer-galaxy/guides/ansible/depannage/).
+Pour les paramètres détaillés, voir [Adapter à son environnement](/mviewer-galaxy/guides/ansible/environnement/). En cas d'erreur, consulter le [Dépannage Ansible](/mviewer-galaxy/guides/ansible/depannage/).
 
 <div class="ansible-section-anchor" id="install-prerequisites"></div>
 
@@ -76,9 +63,7 @@ environnement](/mviewer-galaxy/guides/ansible/environnement/). En cas d'erreur, 
 - Python 3.11+ et `openjdk-21-jre-headless` installés ou disponibles dans les dépôts APT de la cible.
 - Accès sortant aux dépôts APT, Git et Python, ainsi qu'à SourceForge et ses miroirs pour GeoServer.
 
-Le rôle `common` peut installer Python s'il est absent et disponible dans APT. Les dépôts de base de
-certaines versions, notamment Debian 12, ne fournissent pas Java 21 : préparer un dépôt adapté avant
-le déploiement. Les rôles n'ajoutent pas de dépôt Java.
+Le rôle `common` peut installer Python s'il est absent et disponible dans APT. Les dépôts de base de certaines versions, notamment Debian 12, ne fournissent pas Java 21 : préparer un dépôt adapté avant le déploiement. Les rôles n'ajoutent pas de dépôt Java.
 
 Aucune collection Ansible externe n'est nécessaire.
 
@@ -97,8 +82,7 @@ Se connecter ensuite à la cible en remplaçant l'utilisateur et le serveur :
 ssh deploy@serveur.example.org
 ```
 
-Dans cette session SSH, vérifier la distribution (Debian 12+ ou Ubuntu 22.04+),
-le processus principal (`systemd`) et les droits sudo :
+Dans cette session SSH, vérifier la distribution (Debian 12+ ou Ubuntu 22.04+), le processus principal (`systemd`) et les droits sudo :
 
 ```bash
 cat /etc/os-release
@@ -114,11 +98,7 @@ java -version
 apt-cache policy python3 openjdk-21-jre-headless
 ```
 
-Python doit être en version 3.11+ et Java en version 21. Une commande introuvable
-indique que le composant n'est pas encore installé : vérifier alors le candidat
-APT. Un candidat absent ou insuffisant nécessite de préparer les dépôts avant
-le déploiement. `apt-cache policy` utilise le cache APT local ; le rafraîchir avec
-`sudo apt-get update` si nécessaire.
+Python doit être en version 3.11+ et Java en version 21. Une commande introuvable indique que le composant n'est pas encore installé : vérifier alors le candidat APT. Un candidat absent ou insuffisant nécessite de préparer les dépôts avant le déploiement. `apt-cache policy` utilise le cache APT local ; le rafraîchir avec `sudo apt-get update` si nécessaire.
 
 Si `postgres_install: false`, vérifier aussi le cluster existant et sa version :
 
@@ -128,9 +108,7 @@ sudo -u postgres psql -h /var/run/postgresql -p 5432 -d postgres -c 'SHOW server
 sudo -u postgres psql -h /var/run/postgresql -p 5432 -d postgres -c "SELECT name, default_version FROM pg_available_extensions WHERE name = 'postgis';"
 ```
 
-Adapter le socket et le port à `postgres_socket_dir` et `postgres_port`. Les
-minimums par défaut sont PostgreSQL 14 et PostGIS 3. La dernière commande vérifie
-que PostGIS est disponible pour ce serveur ; elle ne l'active pas dans une base.
+Adapter le socket et le port à `postgres_socket_dir` et `postgres_port`. Les minimums par défaut sont PostgreSQL 14 et PostGIS 3. La dernière commande vérifie que PostGIS est disponible pour ce serveur ; elle ne l'active pas dans une base.
 
 Pour la suite, revenir sur le poste de contrôle.
 
@@ -144,9 +122,7 @@ cd ansible
 
 ## Personnalisation de l’installation
 
-Préparer les paramètres du déploiement avant de lancer le playbook. Conserver
-les fichiers du dépôt comme valeurs par défaut et placer les personnalisations
-dans les fichiers suivants :
+Préparer les paramètres du déploiement avant de lancer le playbook. Conserver les fichiers du dépôt comme valeurs par défaut et placer les personnalisations dans les fichiers suivants :
 
 | Fichier | Personnalisation |
 |---|---|
@@ -154,21 +130,15 @@ dans les fichiers suivants :
 | `site.yml` | Domaine public, comptes de service, chemins, ports et composants optionnels |
 | `secrets.vault.yml` | Mot de passe SQL, identifiants de l’administrateur GeoServer et secrets Studio |
 
-Le dépôt fournit `ansible/site.example.yml`, un exemple commenté sans secrets.
-Le copier vers `ansible/site.yml` sur le poste de contrôle, puis l’adapter comme
-indiqué dans [Définir les paramètres du site](#install-site). Pour utiliser un
-autre emplacement, passer son chemin à `-e @/chemin/vers/site.yml`.
+Le dépôt fournit `ansible/site.example.yml`, un exemple commenté sans secrets. Le copier vers `ansible/site.yml` sur le poste de contrôle, puis l’adapter comme indiqué dans [Définir les paramètres du site](#install-site). Pour utiliser un autre emplacement, passer son chemin à `-e @/chemin/vers/site.yml`.
 
-Le compte SSH doit déjà exister sur la cible. Ansible crée les comptes de service
-et configure le compte SQL applicatif. Les administrateurs GeoServer et les
-utilisateurs OIDC de Studio se gèrent dans leurs applications respectives.
+Le compte SSH doit déjà exister sur la cible. Ansible crée les comptes de service et configure le compte SQL applicatif. Les administrateurs GeoServer et les utilisateurs OIDC de Studio se gèrent dans leurs applications respectives.
 
 <div class="ansible-section-anchor" id="install-ssh"></div>
 
 ### Choisir le host et le compte SSH
 
-Si le compte de déploiement n’existe pas encore, un administrateur peut le créer
-**sur la cible** (exemple Debian/Ubuntu) :
+Si le compte de déploiement n’existe pas encore, un administrateur peut le créer **sur la cible** (exemple Debian/Ubuntu) :
 
 ```bash
 sudo adduser deploy
@@ -181,9 +151,7 @@ Depuis le **poste de contrôle**, installer votre clé publique SSH :
 ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@serveur.example.org
 ```
 
-Remplacer le compte, le serveur et la clé par vos valeurs. La paire de clés doit
-déjà exister ; ajouter `-p <port>` à `ssh-copy-id` si SSH utilise un autre port.
-Le playbook ne crée pas son propre compte d’accès SSH et ne modifie pas le port SSH.
+Remplacer le compte, le serveur et la clé par vos valeurs. La paire de clés doit déjà exister ; ajouter `-p <port>` à `ssh-copy-id` si SSH utilise un autre port. Le playbook ne crée pas son propre compte d’accès SSH et ne modifie pas le port SSH.
 
 Adapter `inventories/dev/hosts.ini` :
 
@@ -205,23 +173,20 @@ Par défaut, le compte système `mviewer`, créé par le rôle `common`, sert à
 
 Pour utiliser une clé spécifique, ajouter `ansible_ssh_private_key_file=/chemin/vers/la/cle` sur la ligne du serveur.
 
-Pour la production, créer un inventaire distinct, par exemple
-`inventories/production/hosts.ini` :
+Pour la production, créer un inventaire distinct, par exemple `inventories/production/hosts.ini` :
 
 ```ini
 [galaxy]
 cartes-prod ansible_host=192.0.2.20 ansible_user=deploy ansible_port=22 ansible_ssh_private_key_file=~/.ssh/id_ed25519
 ```
 
-`ansible_host` est l’adresse utilisée pour SSH. Elle peut différer du domaine
-public défini par `nginx_server_name`. Remplacer l’IP d’exemple et vérifier l’accès :
+`ansible_host` est l’adresse utilisée pour SSH. Elle peut différer du domaine public défini par `nginx_server_name`. Remplacer l’IP d’exemple et vérifier l’accès :
 
 ```bash
 ansible galaxy -i inventories/production/hosts.ini -m ping
 ```
 
-Ce contrôle Ansible nécessite Python sur la cible. Conserver les éventuels mots
-de passe SSH/sudo dans le Vault, plutôt que dans l’inventaire.
+Ce contrôle Ansible nécessite Python sur la cible. Conserver les éventuels mots de passe SSH/sudo dans le Vault, plutôt que dans l’inventaire.
 
 
 <div class="ansible-section-anchor" id="install-site"></div>
@@ -234,9 +199,7 @@ Depuis `ansible/`, copier l’exemple fourni :
 cp site.example.yml site.yml
 ```
 
-Modifier ensuite `site.yml` avec les paramètres du déploiement. L’exemple complet
-couvre les comptes de service, les chemins, PostgreSQL, le portail optionnel et
-GeoServer. Ses paramètres publics de base comprennent notamment :
+Modifier ensuite `site.yml` avec les paramètres du déploiement. L’exemple complet couvre les comptes de service, les chemins, PostgreSQL, le portail optionnel et GeoServer. Ses paramètres publics de base comprennent notamment :
 
 ```yaml
 nginx_server_name: cartes.example.org
@@ -254,20 +217,11 @@ geoserver_datastore: postgis
 
 Faire pointer l'enregistrement DNS du domaine public vers le serveur.
 
-Les valeurs par défaut sont réparties entre `common.yml` et les fichiers applicatifs
-de `group_vars/all/`, décrits dans le tableau ci-dessous. Les deux playbooks principaux
-les chargent explicitement, ainsi que la liste des extensions, même avec un inventaire
-personnalisé. Pour adapter ces valeurs, charger `site.yml` avec `-e @site.yml` et
-conserver les secrets dans `secrets.vault.yml`.
+Les valeurs par défaut sont réparties entre `common.yml` et les fichiers applicatifs de `group_vars/all/`, décrits dans le tableau ci-dessous. Les deux playbooks principaux les chargent explicitement, ainsi que la liste des extensions, même avec un inventaire personnalisé. Pour adapter ces valeurs, charger `site.yml` avec `-e @site.yml` et conserver les secrets dans `secrets.vault.yml`.
 
-Les sources sont clonées sur la cible depuis les dépôts Git, sans transférer les modifications
-locales des sous-modules.
+Les sources sont clonées sur la cible depuis les dépôts Git, sans transférer les modifications locales des sous-modules.
 
-Si le site doit être accessible en HTTPS, utiliser le
-[playbook HTTPS optionnel](#configurer-https-avec-lets-encrypt) ou un terminateur TLS
-devant nginx. Dans les deux cas, définir `galaxy_public_scheme: https` pour adapter
-les URL et les en-têtes transmis aux applications. La configuration du certificat
-reste assurée par le playbook HTTPS ou le terminateur TLS.
+Si le site doit être accessible en HTTPS, utiliser le [playbook HTTPS optionnel](#configurer-https-avec-lets-encrypt) ou un terminateur TLS devant nginx. Dans les deux cas, définir `galaxy_public_scheme: https` pour adapter les URL et les en-têtes transmis aux applications. La configuration du certificat reste assurée par le playbook HTTPS ou le terminateur TLS.
 
 | Fichier | Paramètres |
 |---|---|
@@ -299,12 +253,7 @@ geoserver_group: geoserver_service
 | Administrateur web/API GeoServer | `geoserver_admin_username`, `geoserver_admin_password` dans le Vault | Compte existant par défaut ; créé/configuré avec `geoserver_manage_admin: true` |
 | Utilisateurs Studio en mode OIDC | Comptes du fournisseur d’identité, par exemple Keycloak | Créés dans ce fournisseur ; aucun compte Linux par utilisateur n’est nécessaire |
 
-Les comptes de service n’ont pas de connexion interactive et sont distincts
-d’`ansible_user`. Le compte Linux administrateur de PostgreSQL reste `postgres` ;
-`postgres_username` désigne un compte SQL applicatif. L’administrateur GeoServer
-peut être remplacé par Ansible comme indiqué ci-dessous, ou géré manuellement dans
-GeoServer. Voir [les secrets applicatifs](#install-secrets)
-et [les paramètres de la base SIG](#install-database).
+Les comptes de service n’ont pas de connexion interactive et sont distincts d’`ansible_user`. Le compte Linux administrateur de PostgreSQL reste `postgres` ; `postgres_username` désigne un compte SQL applicatif. L’administrateur GeoServer peut être remplacé par Ansible comme indiqué ci-dessous, ou géré manuellement dans GeoServer. Voir [les secrets applicatifs](#install-secrets) et [les paramètres de la base SIG](#install-database).
 
 #### Remplacer automatiquement l’administrateur GeoServer
 
@@ -316,8 +265,7 @@ geoserver_bootstrap_admin_username: admin
 geoserver_remove_bootstrap_admin: true
 ```
 
-Dans `secrets.vault.yml`, définir les nouveaux accès et le mot de passe actuel
-de l’ancien compte :
+Dans `secrets.vault.yml`, définir les nouveaux accès et le mot de passe actuel de l’ancien compte :
 
 ```yaml
 geoserver_admin_username: administrateur_cartes
@@ -325,30 +273,16 @@ geoserver_admin_password: "" # Nouveau mot de passe à renseigner.
 geoserver_bootstrap_admin_password: "" # Mot de passe ACTUEL de l’ancien compte.
 ```
 
-Sur une distribution vierge officielle, l’ancien compte est `admin` et son mot
-de passe initial est `geoserver`. Sur une installation existante, fournir ses
-accès actuels. Créer/chiffrer le Vault comme indiqué dans [les secrets](#install-secrets),
-puis lancer l’installation ou uniquement le rôle GeoServer :
+Sur une distribution vierge officielle, l’ancien compte est `admin` et son mot de passe initial est `geoserver`. Sur une installation existante, fournir ses accès actuels. Créer/chiffrer le Vault comme indiqué dans [les secrets](#install-secrets), puis lancer l’installation ou uniquement le rôle GeoServer :
 
 ```bash
 ansible-playbook playbooks/install.yml --tags geoserver \
   -e @site.yml -e @secrets.vault.yml --ask-vault-pass --ask-become-pass
 ```
 
-Ansible crée ou répare le nouveau compte, l’active et lui attribue le rôle
-`ADMIN` du service de rôles `default`. Il vérifie les nouveaux identifiants sur
-l’API des utilisateurs, réservée aux administrateurs, puis supprime les associations
-de rôles et l’ancien utilisateur. Si la vérification échoue, l’ancien compte est
-conservé. Les relances essaient d’abord le nouvel administrateur : le mot de passe
-de l’ancien compte peut être retiré du Vault après migration réussie.
+Ansible crée ou répare le nouveau compte, l’active et lui attribue le rôle `ADMIN` du service de rôles `default`. Il vérifie les nouveaux identifiants sur l’API des utilisateurs, réservée aux administrateurs, puis supprime les associations de rôles et l’ancien utilisateur. Si la vérification échoue, l’ancien compte est conservé. Les relances essaient d’abord le nouvel administrateur : le mot de passe de l’ancien compte peut être retiré du Vault après migration réussie.
 
-Le nouveau nom doit être distinct de l’ancien si sa suppression est activée.
-`geoserver_remove_bootstrap_admin: false` permet de conserver l’ancien compte,
-ou de changer uniquement le mot de passe en gardant le même nom. Pour une sécurité
-personnalisée, adapter `geoserver_admin_user_service`, `geoserver_admin_role_service`
-et `geoserver_admin_role` à des services modifiables. Cette étape est ignorée en
-simulation `--check`, comme les autres opérations dépendant du serveur démarré.
-Sans `geoserver_manage_admin: true`, Ansible utilise un administrateur existant.
+Le nouveau nom doit être distinct de l’ancien si sa suppression est activée. `geoserver_remove_bootstrap_admin: false` permet de conserver l’ancien compte, ou de changer uniquement le mot de passe en gardant le même nom. Pour une sécurité personnalisée, adapter `geoserver_admin_user_service`, `geoserver_admin_role_service` et `geoserver_admin_role` à des services modifiables. Cette étape est ignorée en simulation `--check`, comme les autres opérations dépendant du serveur démarré. Sans `geoserver_manage_admin: true`, Ansible utilise un administrateur existant.
 
 ### Activer les composants optionnels et appliquer les paramètres
 
@@ -359,9 +293,7 @@ galaxy_home_enabled: false # Accueil, en-tête partagé et catalogue optionnels.
 postgres_install: false # Réutiliser PostgreSQL/PostGIS déjà installés.
 ```
 
-Utiliser `postgres_install: true` (valeur par défaut) pour confier l’installation
-des paquets de base de données à Ansible. Conserver le même inventaire, les mêmes
-paramètres de site et le même Vault lors des exécutions suivantes :
+Utiliser `postgres_install: true` (valeur par défaut) pour confier l’installation des paquets de base de données à Ansible. Conserver le même inventaire, les mêmes paramètres de site et le même Vault lors des exécutions suivantes :
 
 ```bash
 ansible-playbook playbooks/install.yml \
@@ -370,11 +302,7 @@ ansible-playbook playbooks/install.yml \
   --ask-vault-pass --ask-become-pass
 ```
 
-Exécuter cette commande après avoir complété les sections base de données,
-réseau et Vault ci-dessous. `-e @site.yml` remplace les valeurs par défaut chargées
-explicitement par les playbooks, y compris avec un inventaire personnalisé.
-Changer un alias d’inventaire ne crée pas de serveur, ne configure pas son DNS
-public et ne crée pas d’utilisateurs applicatifs.
+Exécuter cette commande après avoir complété les sections base de données, réseau et Vault ci-dessous. `-e @site.yml` remplace les valeurs par défaut chargées explicitement par les playbooks, y compris avec un inventaire personnalisé. Changer un alias d’inventaire ne crée pas de serveur, ne configure pas son DNS public et ne crée pas d’utilisateurs applicatifs.
 
 <div class="ansible-section-anchor" id="install-database"></div>
 
@@ -385,8 +313,7 @@ cp secrets.example.yml secrets.vault.yml
 chmod 600 secrets.vault.yml
 ```
 
-Le modèle `secrets.example.yml` fournit la structure du fichier local
-`secrets.vault.yml`, qui contient les identifiants PostgreSQL du déploiement.
+Le modèle `secrets.example.yml` fournit la structure du fichier local `secrets.vault.yml`, qui contient les identifiants PostgreSQL du déploiement.
 
 Modifier `secrets.vault.yml` avec les valeurs souhaitées et un mot de passe personnel :
 
@@ -402,31 +329,15 @@ postgres_password: ""
 | `postgres_username` | Compte SQL propriétaire de la base et du schéma `public` ; `usersig` est la valeur par défaut. |
 | `postgres_password` | Mot de passe SQL obligatoire à renseigner ; ne pas laisser la valeur vide. |
 
-Le mot de passe est obligatoire. Les valeurs suivent la syntaxe YAML et sont transmises aux modules
-sans interprétation shell. `secrets.vault.yml` est ignoré par Git et lu sur le poste de contrôle.
-Charger le fichier chiffré avec `-e @secrets.vault.yml --ask-vault-pass`.
+Le mot de passe est obligatoire. Les valeurs suivent la syntaxe YAML et sont transmises aux modules sans interprétation shell. `secrets.vault.yml` est ignoré par Git et lu sur le poste de contrôle. Charger le fichier chiffré avec `-e @secrets.vault.yml --ask-vault-pass`.
 
-Le rôle réutilise la base si elle existe et la crée uniquement si elle est absente. Ses tables et
-ses données sont conservées ; les identifiants SQL et les propriétaires de la base et du schéma
-restent alignés sur les paramètres configurés. L'utilisateur est propriétaire de la base et du
-schéma `public`, avec connexion autorisée et sans droits superutilisateur. Les comptes SQL sont
-distincts des comptes Linux et SSH.
+Le rôle réutilise la base si elle existe et la crée uniquement si elle est absente. Ses tables et ses données sont conservées ; les identifiants SQL et les propriétaires de la base et du schéma restent alignés sur les paramètres configurés. L'utilisateur est propriétaire de la base et du schéma `public`, avec connexion autorisée et sans droits superutilisateur. Les comptes SQL sont distincts des comptes Linux et SSH.
 
-Définir `postgres_install: false` dans `site.yml` pour réutiliser PostgreSQL/PostGIS déjà installés
-sur la cible, sans installer leurs paquets. La valeur par défaut est `true`. Un cluster absent
-bloque le déploiement, même en simulation. Les contrôles de version, la création ou réutilisation de
-la base, les identifiants SQL, les journaux et les accès réseau restent gérés par Ansible. Le tag
-`check` exclut les paquets PostgreSQL/PostGIS de son contrôle APT lorsque cette option est
-désactivée.
+Définir `postgres_install: false` dans `site.yml` pour réutiliser PostgreSQL/PostGIS déjà installés sur la cible, sans installer leurs paquets. La valeur par défaut est `true`. Un cluster absent bloque le déploiement, même en simulation. Les contrôles de version, la création ou réutilisation de la base, les identifiants SQL, les journaux et les accès réseau restent gérés par Ansible. Le tag `check` exclut les paquets PostgreSQL/PostGIS de son contrôle APT lorsque cette option est désactivée.
 
-Avant d’installer les paquets, le rôle détecte un cluster sur `postgres_port` et conserve sa version
-majeure. Seul ce cluster est démarré et configuré ; si des clusters existent, un port ne correspondant à aucun d’entre eux bloque le déploiement.
+Avant d’installer les paquets, le rôle détecte un cluster sur `postgres_port` et conserve sa version majeure. Seul ce cluster est démarré et configuré ; si des clusters existent, un port ne correspondant à aucun d’entre eux bloque le déploiement.
 
-Les versions minimales sont `postgres_minimum_version: 14` et `postgres_minimum_postgis_version: 3`,
-configurables dans `site.yml`. Les versions sont vérifiées avant toute écriture SQL. Une version
-incompatible bloque le déploiement sans migration ni mise à niveau automatique de l’extension. La
-base existante est réutilisée ; PostGIS est activé seulement s’il est absent. Les identifiants SQL
-et les propriétaires de la base et du schéma restent alignés sur la configuration.
+Les versions minimales sont `postgres_minimum_version: 14` et `postgres_minimum_postgis_version: 3`, configurables dans `site.yml`. Les versions sont vérifiées avant toute écriture SQL. Une version incompatible bloque le déploiement sans migration ni mise à niveau automatique de l’extension. La base existante est réutilisée ; PostGIS est activé seulement s’il est absent. Les identifiants SQL et les propriétaires de la base et du schéma restent alignés sur la configuration.
 
 <div class="ansible-section-anchor" id="install-network"></div>
 
@@ -456,10 +367,7 @@ Pour le format des règles et les méthodes d'authentification, consulter la [do
 
 Ansible Vault permet de chiffrer les fichiers contenant les mots de passe et les secrets du déploiement.
 
-Reprendre le fichier `secrets.vault.yml` préparé pour la base SIG à partir de
-`secrets.example.yml`. Avant de le chiffrer, compléter les secrets des applications
-décrits dans le tableau ci-dessous. La commande suivante génère une clé de session
-pour Studio :
+Reprendre le fichier `secrets.vault.yml` préparé pour la base SIG à partir de `secrets.example.yml`. Avant de le chiffrer, compléter les secrets des applications décrits dans le tableau ci-dessous. La commande suivante génère une clé de session pour Studio :
 
 ```bash
 # Reprendre le fichier préparé pour la base SIG.
@@ -474,10 +382,7 @@ python3 -c 'import secrets; print(secrets.token_hex(32))'
 | `mviewerstudio_oidc_client_secret` | Secret du client OIDC en mode `authlib`. |
 | `ansible_password`, `ansible_become_password` | Mots de passe SSH/sudo facultatifs ; à conserver dans le Vault si nécessaires. |
 
-Renseigner la valeur générée dans `mviewerstudio_secret_key` du fichier `secrets.vault.yml`.
-Renseigner `geoserver_admin_username` et `geoserver_admin_password` avec les accès souhaités si
-`geoserver_manage_admin: true`, sinon avec les accès actuels. Au premier remplacement de compte,
-fournir aussi le mot de passe actuel dans `geoserver_bootstrap_admin_password`.
+Renseigner la valeur générée dans `mviewerstudio_secret_key` du fichier `secrets.vault.yml`. Renseigner `geoserver_admin_username` et `geoserver_admin_password` avec les accès souhaités si `geoserver_manage_admin: true`, sinon avec les accès actuels. Au premier remplacement de compte, fournir aussi le mot de passe actuel dans `geoserver_bootstrap_admin_password`.
 
 Chiffrer ce fichier :
 
@@ -485,22 +390,14 @@ Chiffrer ce fichier :
 ansible-vault encrypt secrets.vault.yml
 ```
 
-Pour une installation vierge, les identifiants initiaux GeoServer sont `admin` / `geoserver`. Pour
-un serveur existant, utiliser ses identifiants actuels. Avec `geoserver_manage_admin: false`, le
-rôle utilise ces accès sans modifier le compte.
+Pour une installation vierge, les identifiants initiaux GeoServer sont `admin` / `geoserver`. Pour un serveur existant, utiliser ses identifiants actuels. Avec `geoserver_manage_admin: false`, le rôle utilise ces accès sans modifier le compte.
 
-Pour modifier ensuite le fichier chiffré, utiliser `ansible-vault edit secrets.vault.yml` ; ne pas
-recopier le modèle par-dessus un Vault existant. Le fichier n’est pas chargé automatiquement :
-ajouter `-e @secrets.vault.yml --ask-vault-pass` aux commandes qui en ont besoin.
+Pour modifier ensuite le fichier chiffré, utiliser `ansible-vault edit secrets.vault.yml` ; ne pas recopier le modèle par-dessus un Vault existant. Le fichier n’est pas chargé automatiquement : ajouter `-e @secrets.vault.yml --ask-vault-pass` aux commandes qui en ont besoin.
 
 
-Conserver ce fichier sur le poste de contrôle ; il est ignoré par Git. La clé de
-session Studio reste nécessaire même en mode `public`.
+Conserver ce fichier sur le poste de contrôle ; il est ignoré par Git. La clé de session Studio reste nécessaire même en mode `public`.
 
-Pour activer OIDC, définir `mviewerstudio_auth_mode: authlib` dans `site.yml`. Fournir l'issuer et
-le secret du client via les variables `mviewerstudio_oidc_*`. L'issuer doit être accessible depuis
-la cible. Le callback public est `https://cartes.example.org/mviewerstudio/auth/callback`, à adapter
-au site. Le playbook n'installe pas Keycloak.
+Pour activer OIDC, définir `mviewerstudio_auth_mode: authlib` dans `site.yml`. Fournir l'issuer et le secret du client via les variables `mviewerstudio_oidc_*`. L'issuer doit être accessible depuis la cible. Le callback public est `https://cartes.example.org/mviewerstudio/auth/callback`, à adapter au site. Le playbook n'installe pas Keycloak.
 
 <div class="ansible-section-anchor" id="install-deployment"></div>
 
@@ -523,12 +420,9 @@ ansible-playbook playbooks/install.yml --tags check -e @site.yml --ask-become-pa
 | `-e @site.yml` | Charge les paramètres personnalisés du site depuis le poste de contrôle. |
 | `--ask-become-pass` | Demande le mot de passe sudo du compte SSH ; omettre si sudo est sans mot de passe. |
 
-Ces contrôles vérifient les droits sudo, le système cible, les paquets APT et
-l’accès aux dépôts Git. Ils ne demandent aucun secret applicatif ; charger le Vault
-si les mots de passe SSH/sudo y sont stockés.
+Ces contrôles vérifient les droits sudo, le système cible, les paquets APT et l’accès aux dépôts Git. Ils ne demandent aucun secret applicatif ; charger le Vault si les mots de passe SSH/sudo y sont stockés.
 
-Une fois les prérequis vérifiés, simuler les changements avec la première commande
-(`--check --diff`), puis appliquer le déploiement avec la seconde :
+Une fois les prérequis vérifiés, simuler les changements avec la première commande (`--check --diff`), puis appliquer le déploiement avec la seconde :
 
 ```bash
 ansible-playbook playbooks/install.yml -e @site.yml -e @secrets.vault.yml --ask-vault-pass --ask-become-pass --check --diff
@@ -546,17 +440,13 @@ ansible-playbook playbooks/install.yml -e @site.yml -e @secrets.vault.yml --ask-
 | `--diff` | Affiche les différences des fichiers non masqués ; les tâches sensibles restent protégées par `no_log`. |
 | `-i inventories/production/hosts.ini` | Option à ajouter pour sélectionner un autre inventaire. |
 
-Omettre `--ask-become-pass` si sudo fonctionne sans mot de passe. Avec un autre inventaire, ajouter
-`-i inventories/production/hosts.ini` à chaque commande.
+Omettre `--ask-become-pass` si sudo fonctionne sans mot de passe. Avec un autre inventaire, ajouter `-i inventories/production/hosts.ini` à chaque commande.
 
-La simulation nécessite Python déjà installé sur la cible. Elle ne valide pas le démarrage des
-services, le provisionnement SQL, les accès PostgreSQL ni la configuration du catalogue GeoServer.
+La simulation nécessite Python déjà installé sur la cible. Elle ne valide pas le démarrage des services, le provisionnement SQL, les accès PostgreSQL ni la configuration du catalogue GeoServer.
 
-Les passages suivants conservent les données et ajustent la configuration. Un mot de passe modifié
-dans `secrets.vault.yml` est appliqué à PostgreSQL et à l'entrepôt GeoServer.
+Les passages suivants conservent les données et ajustent la configuration. Un mot de passe modifié dans `secrets.vault.yml` est appliqué à PostgreSQL et à l'entrepôt GeoServer.
 
-À sources et paramètres inchangés, une nouvelle exécution permet de contrôler l'idempotence. Figer
-les versions Git par tag ou SHA pour un déploiement reproductible.
+À sources et paramètres inchangés, une nouvelle exécution permet de contrôler l'idempotence. Figer les versions Git par tag ou SHA pour un déploiement reproductible.
 
 Changer un nom de base crée une nouvelle base sans migrer l'ancienne.
 
@@ -564,49 +454,91 @@ La première installation prépare automatiquement GeoServer et les extensions s
 
 <div class="ansible-section-anchor" id="install-applications"></div>
 
-Le contrôle préalable vérifie aussi `nginx_http_port` avant l'installation.
-Si le port est occupé, il demande de modifier cette valeur dans `site.yml`
-(par exemple `8081`) et arrête le déploiement. Il ne choisit aucun autre port.
-Une relance sur le port du site Galaxy déjà géré est autorisée. Voir
-[le contrôle des ports](/mviewer-galaxy/guides/ansible/environnement/#contrôler-le-port-http-avant-installation).
+Le contrôle préalable vérifie aussi `nginx_http_port` avant l'installation. Si le port est occupé, il demande de modifier cette valeur dans `site.yml` (par exemple `8081`) et arrête le déploiement. Il ne choisit aucun autre port. Une relance sur le port du site Galaxy déjà géré est autorisée. Voir [le contrôle des ports](/mviewer-galaxy/guides/ansible/environnement/#contrôler-le-port-http-avant-installation).
 
 ## Site nginx dédié
 
-Galaxy utilise `/etc/nginx/sites-available/mviewergalaxy`, activé par un lien dans
-`sites-enabled/mviewergalaxy`. Le rôle laisse `default`, les autres sites,
-`nginx.conf` et la rotation globale nginx inchangés. Les journaux sont configurés
-au niveau du site ; leur rotation utilise `/etc/logrotate.d/mviewergalaxy-nginx`.
-Le fichier du site est sauvegardé avant modification.
+L'installation utilise la configuration dédiée `/etc/nginx/sites-available/mviewergalaxy`. et ne modifie pas les configurations déjà existantes ( `default`, autres sites, nginx.conf, etc..).
 
-L'ancien site `mviewer-galaxy` est migré seulement s'il porte le marqueur
-`# Géré par Ansible.` : sauvegarde dans `mviewer-galaxy.backup`, activation du
-nouveau site et retrait de l'ancien nom. La désinstallation cible uniquement
-les fichiers Galaxy, préserve `default`, les autres sites et les sauvegardes.
-L'ancienne règle de rotation dans `/etc/logrotate.d/nginx` est déplacée vers
-`/etc/nginx/nginx.logrotate.galaxy.backup` uniquement si elle porte le marqueur
-Ansible et cible les journaux Galaxy, afin d'éviter deux règles pour les mêmes
-fichiers. Une règle nginx sans ces deux indices reste intacte.
+Les journaux sont configurés au niveau du site avec une rotation via `/etc/logrotate.d/mviewergalaxy-nginx`.
 
-Les changements globaux d'une ancienne installation ne sont pas restaurés
-automatiquement ; utiliser une sauvegarde antérieure si nécessaire.
+> Note : le fichier de configuration du site est sauvegardé avant toute modification (.back)
+
+L'ancien site `mviewer-galaxy` est migré seulement s'il porte le marqueur `# Géré par Ansible.` : 
+
+- sauvegarde dans `mviewer-galaxy.backup`
+- activation du nouveau site
+- retrait de l'ancien nom
+
+Si une désinstallation est réalisée, elle ne ciblera que les fichiers Galaxy, sans toucher aux autres sites ni aux sauvegardes. L'ancienne règle de rotation dans `/etc/logrotate.d/nginx` est alors déplacée vers `/etc/nginx/nginx.logrotate.galaxy.backup` et uniquement si elle porte le marqueur Ansible et cible les journaux Galaxy, afin d'éviter deux règles pour les mêmes fichiers.
+
+Une règle nginx sans ces deux indices reste donc intacte.
+
+Les changements globaux d'une ancienne installation ne sont pas restaurés automatiquement et il faudra utiliser une sauvegarde antérieure si nécessaire.
 
 ## Configurer HTTPS avec Let's Encrypt
 
-Pour activer TLS pendant l’installation ou sur un site existant, suivre la section
-[Déploiement Ansible](/mviewer-galaxy/guides/commun/https/#déploiement-ansible)
-du guide commun **Reverse proxy et HTTPS**. Elle regroupe les prérequis DNS et
-réseau, les paramètres de `site.yml`, les commandes et les vérifications du
-certificat et de son renouvellement.
+Pour activer TLS pendant l’installation ou sur un site existant, suivre la section [Déploiement Ansible](/mviewer-galaxy/guides/commun/https/#déploiement-ansible) du guide commun **Reverse proxy et HTTPS**. Elle regroupe les prérequis DNS et réseau, les paramètres de `site.yml`, les commandes et les vérifications du certificat et de son renouvellement.
+
+<div class="ansible-section-anchor" id="install-geoserver"></div>
+
+## GeoServer : Jetty, binaires et datadir
+
+### Généralités
+
+GeoServer est installé depuis sa distribution binaire, qui inclut le serveur Jetty pour faciliter le déploiement et l'installation.
+
+Le service `geoserver.service` lance Java 21 avec `start.jar` depuis l'emplacement renseigné via la variable `geoserver_install_dir` (sous le compte `geoserver`).
+
+L'installation GeoServer par défaut écoute par défaut sur `127.0.0.1:8080` et est accessible via Nginx sous `/geoserver/`.
+
+> Note : Les paramètres sont définis dans `ansible/group_vars/all/geoserver.yml`.
+
+Pour personnaliser les chemins, vous pouvez les surcharger dans `site.yml` avant le déploiement.
+
+A titre d'information et pour l'installation par défaut, les emplacements ci-dessous correspondent aux valeurs par défaut pour GeoServer `3.0.2`.
+
+| Emplacement | Rôle | Paramètre Ansible |
+|---|---|---|
+| `/opt/geoserver/3.0.2/` | Distribution binaire GeoServer et Jetty embarqué et répertoire de travail du service | `geoserver_install_dir` |
+| `/opt/geoserver/3.0.2/start.jar` | Lanceur Jetty exécuté par Java via systemd | Sous `geoserver_install_dir` |
+| `/opt/geoserver/3.0.2/webapps/geoserver/` | Application Web GeoServer déployée dans Jetty | Sous `geoserver_install_dir` |
+| `/opt/geoserver/3.0.2/webapps/geoserver/WEB-INF/lib/` | Bibliothèques Java et JAR des extensions | `geoserver_extensions_lib_dir` |
+| `/srv/data/geoserver/datadir/` | Catalogue, workspaces, entrepôts, styles et configuration de sécurité | `geoserver_data_dir` |
+| `/srv/logs/geoserver/` | Journal applicatif `geoserver.log` et sortie console Jetty `jetty.log` | `geoserver_log_dir` |
+| `/var/cache/geoserver/` | Fichiers temporaires de Java et Jetty | `geoserver_work_dir` |
+| `/var/cache/geoserver-downloads/` | Archives en cache et état de configuration du catalogue PostGIS | `geoserver_download_dir` |
+| `/etc/systemd/system/geoserver.service` | Unité de démarrage, options Java et chemins utilisés par le service | Générée par le rôle `geoserver` |
+
+### Datadir
+
+Le datadir utilisé par le service est externe à la distribution.
+
+Le paramètre `GEOSERVER_DATA_DIR` et l’option Java (jvm) `-DGEOSERVER_DATA_DIR` désignent  `geoserver_data_dir`.
+
+À la première initialisation, le rôle y copie le contenu du dossier `data_dir/` de la distribution si le datadir cible est vide. 
+
+Sauvegarder le datadir actif permet de conserver la configuration de GeoServer : catalogue des couches, styles, connexions aux sources de données et paramètres de sécurité. Mais Les données stockées à l’extérieur du datadir ne sont pas incluses dans cette sauvegarde. Par exemple, pour une couche issue de PostGIS, le datadir contient les paramètres de connexion, mais les données restent dans PostgreSQL et doivent être sauvegardées séparément (backup).
+
+### Vérification
+
+Après l’installation, vérifier sur la cible les chemins effectifs et la réponse locale :
+
+```bash
+sudo systemctl cat geoserver
+sudo systemctl status geoserver --no-pager
+curl -I http://127.0.0.1:8080/geoserver/
+```
+
+### Extensions
+
+Pour ajouter des extensions, suivre [la gestion des extensions GeoServer](/mviewer-galaxy/guides/ansible/environnement/#ajouter-ou-mettre-à-jour-les-extensions-geoserver).
 
 ## Accéder aux applications
 
-L’accueil et le catalogue sont optionnels et désactivés par défaut. Les lignes
-correspondantes du tableau supposent `galaxy_home_enabled: true` dans `site.yml`.
-Sans portail, `/` redirige vers `/mviewer/` et le retour OIDC après déconnexion
-utilise également `/mviewer/`.
+L’accueil et le catalogue sont optionnels et désactivés par défaut. Les lignes correspondantes du tableau supposent `galaxy_home_enabled: true` dans `site.yml`. Sans portail, `/` redirige vers `/mviewer/` et le retour OIDC après déconnexion utilise également `/mviewer/`.
 
-Exemples avec le domaine public `cartes.example.org` et la cible SSH `serveur.example.org`. Les
-ports indiqués sont les valeurs par défaut.
+Exemples avec le domaine public `cartes.example.org` et la cible SSH `serveur.example.org`. Les ports indiqués sont les valeurs par défaut.
 
 | Service | URL ou connexion | Port d'accès | Destination sur le serveur |
 |---|---|---|---|
@@ -618,26 +550,13 @@ ports indiqués sont les valeurs par défaut.
 | PostgreSQL | `postgresql://usersig@serveur.example.org:5432/donneessig` | `5432`, si le client est autorisé | Connexion SQL directe, contrôlée par `pg_hba.conf` et le pare-feu |
 | SSH / Ansible | `ssh://deploy@serveur.example.org:22` | `22`, selon l'inventaire | Service SSH préexistant de la cible |
 
-Les applications web partagent le port nginx `nginx_http_port`. Les ports `mviewerstudio_port` et
-`geoserver_port` sont utilisés par le proxy en interne. Le navigateur utilise les URL publiques du
-tableau. `postgres_port` définit le port PostgreSQL ciblé par les rôles, et `ansible_port` le port
-SSH dans l'inventaire.
+Les applications web partagent le port nginx `nginx_http_port`. Les ports `mviewerstudio_port` et `geoserver_port` sont utilisés par le proxy en interne. Le navigateur utilise les URL publiques du tableau. `postgres_port` définit le port PostgreSQL ciblé par les rôles, et `ansible_port` le port SSH dans l'inventaire.
 
-Avec HTTPS, le port public est `443` sur nginx local si la gestion TLS est activée, ou sur le
-terminateur TLS externe. Nginx conserve son port HTTP configuré. Définir alors
-`galaxy_public_scheme: https`. Adapter les URL, ports, préfixes et identifiants aux paramètres de
-`site.yml`, de l'inventaire et de `secrets.vault.yml`.
+Avec HTTPS, le port public est `443` sur nginx local si la gestion TLS est activée, ou sur le terminateur TLS externe. Nginx conserve son port HTTP configuré. Définir alors `galaxy_public_scheme: https`. Adapter les URL, ports, préfixes et identifiants aux paramètres de `site.yml`, de l'inventaire et de `secrets.vault.yml`.
 
-GeoServer utilise Java 21 et Jetty, avec une écoute locale sur `127.0.0.1:8080`. Le rôle crée le workspace **`donnessig`** et le définit par défaut, puis configure
-l’entrepôt **`postgis`** vers **`donneessig`** avec **`usersig`** et le mot de passe
-du Vault `secrets.vault.yml`. La connexion
-est vérifiée sans publier automatiquement de couche.
+GeoServer utilise Java 21 et Jetty, avec une écoute locale sur `127.0.0.1:8080`. Le rôle crée le workspace **`donnessig`** et le définit par défaut, puis configure l’entrepôt **`postgis`** vers **`donneessig`** avec **`usersig`** et le mot de passe du Vault `secrets.vault.yml`. La connexion est vérifiée sans publier automatiquement de couche.
 
-Une distribution GeoServer vierge utilise initialement `admin` / `geoserver`. Remplacer ces accès
-avant publication, automatiquement avec `geoserver_manage_admin: true` ou manuellement dans
-GeoServer. Fournir sa valeur actuelle via `geoserver_admin_password` dans le fichier Vault pour les
-déploiements suivants. La création ou modification de l’administrateur et la suppression de l’ancien
-compte sont automatisées uniquement avec `geoserver_manage_admin: true`.
+Une distribution GeoServer vierge utilise initialement `admin` / `geoserver`. Remplacer ces accès avant publication, automatiquement avec `geoserver_manage_admin: true` ou manuellement dans GeoServer. Fournir sa valeur actuelle via `geoserver_admin_password` dans le fichier Vault pour les déploiements suivants. La création ou modification de l’administrateur et la suppression de l’ancien compte sont automatisées uniquement avec `geoserver_manage_admin: true`.
 
 Lorsque le portail est activé, l’accueil et le catalogue sont déployés depuis les répertoires locaux `home/`, `header/` et `catalogue/`. Voir [la personnalisation et le redéploiement de l’accueil](/mviewer-galaxy/guides/ansible/environnement/#accueil-en-tête-et-catalogue). Pour OIDC, autoriser le retour après déconnexion `/accueil/` si le portail est activé, sinon `/mviewer/`, avec le domaine et le protocole publics.
 
@@ -645,10 +564,7 @@ Lorsque le portail est activé, l’accueil et le catalogue sont déployés depu
 
 ## CORS : accéder à GeoServer depuis une autre origine
 
-Si les cartes et GeoServer utilisent des origines différentes, suivre le guide
-commun [CORS et accès à GeoServer](/mviewer-galaxy/guides/commun/cors/). Il présente
-les réglages de GeoServer, le redémarrage du service et les contrôles à effectuer
-dans le navigateur. Le playbook Ansible ne configure pas CORS automatiquement.
+Si les cartes et GeoServer utilisent des origines différentes, suivre le guide commun [CORS et accès à GeoServer](/mviewer-galaxy/guides/commun/cors/). Il présente les réglages de GeoServer, le redémarrage du service et les contrôles à effectuer dans le navigateur. Le playbook Ansible ne configure pas CORS automatiquement.
 
 <div class="ansible-section-anchor" id="install-operations"></div>
 
@@ -683,9 +599,7 @@ Les répertoires utiles ci-dessous correspondent à l'installation par défaut.
 | `/etc/systemd/system/` | Unités `mviewerstudio.service` et `geoserver.service` |
 | `/etc/logrotate.d/` | Règles de rotation des journaux applicatifs |
 
-Les répertoires `apps`, `store` et `public` de Mviewer sont des liens symboliques vers leurs
-destinations dans `/srv/data/mviewer/`. Les comptes `geoserver` et `postgres` exécutent leurs
-services respectifs.
+Les répertoires `apps`, `store` et `public` de Mviewer sont des liens symboliques vers leurs destinations dans `/srv/data/mviewer/`. Les comptes `geoserver` et `postgres` exécutent leurs services respectifs.
 
 La rotation des journaux est quotidienne, avec 14 archives conservées par défaut.
 
@@ -709,49 +623,27 @@ psql -h 127.0.0.1 -U usersig -d donneessig -W --command='SELECT PostGIS_Full_Ver
 
 Adapter les identifiants si `secrets.vault.yml` a été personnalisé.
 
-Sauvegarder les données et secrets avant une mise à jour. Les anciens chemins d'une installation ne
-sont pas déplacés automatiquement : migrer leur contenu avant de changer les destinations.
+Sauvegarder les données et secrets avant une mise à jour. Les anciens chemins d'une installation ne sont pas déplacés automatiquement : migrer leur contenu avant de changer les destinations.
 
 <div class="ansible-section-anchor" id="install-updates"></div>
 
-## Mettre à jour Mviewer
+## Mises à jour
 
-Pour choisir la version à déployer, renseigner un tag, une branche ou un SHA dans
-`mviewer_version` de `site.yml`, puis lancer le playbook de mise à jour :
+Les mises à jour disposent de guides dédiés :
 
-```bash
-ansible-playbook playbooks/upgrade_mviewer.yml -e @site.yml --ask-become-pass
-```
-
-| Élément | Explication |
-|---|---|
-| `playbooks/upgrade_mviewer.yml` | Déploie la référence Git demandée pour Mviewer en conservant les liens de données. |
-| `mviewer_version` | Tag, branche ou SHA cible, défini dans `site.yml`. |
-| `-e @site.yml` | Charge la version et les paramètres propres au site. |
-| `--ask-become-pass` | Demande le mot de passe sudo utilisé pendant la mise à jour. |
-
-Ce playbook conserve les liens partagés et leurs données et ne demande pas les
-secrets de Studio ou de PostgreSQL. Par défaut,
-`mviewer_force_update: false` refuse d’écraser des modifications locales des sources
-suivies ; définir explicitement `true` uniquement pour les abandonner.
+- [Mettre à jour Mviewer](/mviewer-galaxy/guides/ansible/mettre-a-jour-mviewer/)
+- [Mettre à jour mviewerstudio](/mviewer-galaxy/guides/ansible/mettre-a-jour-mviewerstudio/)
 
 ## Désinstaller Galaxy
 
-Depuis `ansible/`, utiliser le même inventaire et le même `site.yml` que pour
-l'installation. Simuler avant d'appliquer :
+Depuis `ansible/`, utiliser le même inventaire et le même `site.yml` que pour l'installation. Simuler avant d'appliquer :
 
 ```bash
 ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
   -e @site.yml --ask-become-pass --check --diff
 ```
 
-Toutes les options de suppression valent `false` par défaut. Retirer
-`--check --diff` pour appliquer. Le playbook retire les services et sources
-Studio/GeoServer, le site nginx Galaxy et les sources du portail/Mviewer. Les autres
-sites nginx restent configurés. La racine `galaxy_install_dir`
-(`/var/www/mviewergalaxy` par défaut) est supprimée avec son contenu, y compris
-les sauvegardes internes à ce répertoire. Les liens vers les données externes
-sont retirés sans supprimer leur cible. Les options de suppression sont :
+Toutes les options de suppression valent `false` par défaut. Retirer `--check --diff` pour appliquer. Le playbook retire les services et sources Studio/GeoServer, le site nginx Galaxy et les sources du portail/Mviewer. Les autres sites nginx restent configurés. La racine `galaxy_install_dir` (`/var/www/mviewergalaxy` par défaut) est supprimée avec son contenu, y compris les sauvegardes internes à ce répertoire. Les liens vers les données externes sont retirés sans supprimer leur cible. Les options de suppression sont :
 
 | Option | Éléments supprimés avec `true` |
 |---|---|
@@ -760,10 +652,7 @@ sont retirés sans supprimer leur cible. Les options de suppression sont :
 | `delete_service_user` | Comptes et groupes système Galaxy configurés, sans supprimer leurs données. |
 | `full` | Toutes les suppressions précédentes, plus base/compte SQL Galaxy, journaux, sauvegardes connues et cache de téléchargement GeoServer. |
 
-Avec toutes les options à `false`, `/srv/data/mviewer`, les journaux, PostgreSQL,
-les données et les comptes système sont conservés. Combiner les options avec
-`-e '{"delete_data": true, "delete_mviwer_apps": false, "delete_service_user": false}'`.
-`full: true` active toutes les suppressions, même si une autre option vaut `false`.
+Avec toutes les options à `false`, `/srv/data/mviewer`, les journaux, PostgreSQL, les données et les comptes système sont conservés. Combiner les options avec `-e '{"delete_data": true, "delete_mviwer_apps": false, "delete_service_user": false}'`. `full: true` active toutes les suppressions, même si une autre option vaut `false`.
 
 Pour le mode complet, après sauvegarde :
 
@@ -773,22 +662,8 @@ ansible-playbook playbooks/uninstall.yml -i inventories/dev/hosts.ini \
   --ask-vault-pass --ask-become-pass
 ```
 
-Charger le Vault pour les noms `postgres_database`/`postgres_username` et les accès
-SSH/sudo si nécessaire. Le mot de passe SQL n'est pas utilisé : l'administration
-locale PostgreSQL suffit. Le serveur PostgreSQL, ses paquets et ses autres bases
-restent en place. Un compte SQL privilégié ou utilisé hors de la base Galaxy
-bloque la suppression SQL. Les connexions à la base supprimée sont interrompues.
-Si le cluster écrit ses journaux dans Galaxy, ils sont redirigés vers
-`/var/log/postgresql/` avec un redémarrage du cluster, avant suppression des
-journaux Galaxy ; ses autres connexions sont brièvement interrompues.
+Charger le Vault pour les noms `postgres_database`/`postgres_username` et les accès SSH/sudo si nécessaire. Le mot de passe SQL n'est pas utilisé : l'administration locale PostgreSQL suffit. Le serveur PostgreSQL, ses paquets et ses autres bases restent en place. Un compte SQL privilégié ou utilisé hors de la base Galaxy bloque la suppression SQL. Les connexions à la base supprimée sont interrompues. Si le cluster écrit ses journaux dans Galaxy, ils sont redirigés vers `/var/log/postgresql/` avec un redémarrage du cluster, avant suppression des journaux Galaxy ; ses autres connexions sont brièvement interrompues.
 
-Le mode complet supprime les sauvegardes Mviewer configurées, les sauvegardes nginx
-Galaxy et les dossiers `mviewerstudio.sauvegarde-*`. Les sauvegardes externes,
-anciennes versions GeoServer non configurées, certificats, paquets et règles du
-pare-feu restent conservés. Les chemins génériques et les répertoires conservés
-sont protégés. Supprimer les comptes sans supprimer leurs données laisse les
-anciens UID/GID sur ces fichiers.
+Le mode complet supprime les sauvegardes Mviewer configurées, les sauvegardes nginx Galaxy et les dossiers `mviewerstudio.sauvegarde-*`. Les sauvegardes externes, anciennes versions GeoServer non configurées, certificats, paquets et règles du pare-feu restent conservés. Les chemins génériques et les répertoires conservés sont protégés. Supprimer les comptes sans supprimer leurs données laisse les anciens UID/GID sur ces fichiers.
 
-`delete_mviewer_apps` est aussi accepté comme alias. L'ancienne option
-`galaxy_uninstall_remove_data: true` active uniquement la suppression des données
-et des applications Mviewer, sans supprimer PostgreSQL ni les comptes.
+`delete_mviewer_apps` est aussi accepté comme alias. L'ancienne option `galaxy_uninstall_remove_data: true` active uniquement la suppression des données et des applications Mviewer, sans supprimer PostgreSQL ni les comptes.
