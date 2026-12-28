@@ -9,6 +9,27 @@ Studio can allow access without sign-in, handle OIDC itself through Authlib, or
 receive identity from a proxy. Choose the mode according to which component
 handles authentication; the supplied Ansible roles configure only the first two.
 
+## mviewerstudio public
+
+To open mviewerstudio without authentication, explicitly select `public` mode:
+`mviewerstudio_auth_mode: public` with Ansible, or
+`MVIEWERSTUDIO_AUTH_MODE=public` with Docker. The examples below explain
+[public access with Ansible](#public-access) and
+[public access with Docker](#public-access-1), including how to apply changes.
+Keep a random session key even in this mode.
+
+:::caution[Access without authentication is strongly discouraged]
+Exposing mviewerstudio on the Internet without authentication is **strongly
+discouraged**, especially in production. Anyone who can reach Studio can access
+its features without sign-in or OIDC group filtering. Public mode applies to the
+map authoring tool, not just viewing published maps. The default `public`
+organization does not provide access control.
+
+Reserve this mode for testing in an isolated environment with restricted network
+access. For an exposed service, use OIDC authentication with Authlib or an
+authentication proxy. HTTPS encrypts traffic but does not replace authentication.
+:::
+
 ## Choose the mode
 
 | Mode | Behavior | Ansible | Docker |
