@@ -1,5 +1,5 @@
 ---
-mviewer_repository: https://github.com/jdev-org/mviewer.git
+mviewer_repository: https://github.com/mviewer/mviewer.git
 # Branche, nom exact de tag ou SHA à déployer (installation et mise à jour).
 mviewer_version: master
 # Autoriser Git à abandonner les modifications locales des sources suivies.
