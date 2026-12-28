@@ -629,7 +629,7 @@ These useful directories match the default installation.
 | `/srv/data/mviewer/public/` | Maps published from `store` |
 | `/srv/data/geoserver/datadir/` | GeoServer catalog, data and security |
 | `/var/lib/postgresql/<version>/<cluster>/` | PostgreSQL cluster data; check the actual path with `pg_lsclusters` |
-| `/var/lib/mviewer-galaxy/` | Generated `mviewerstudio-config.json` front-end configuration |
+| `/var/www/mviewergalaxy/public/` | Generated `config.json` front-end configuration |
 | `/var/lib/mviewer-galaxy/sessions/` | Private Studio sessions |
 | `/srv/logs/nginx/` | HTTP access and proxy error logs |
 | `/srv/logs/mviewerstudio/` | Gunicorn logs and application output |
