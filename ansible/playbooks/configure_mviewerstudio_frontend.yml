@@ -1,0 +1,15 @@
+---
+- name: Configurer le fichier public de Mviewer Studio
+  hosts: galaxy
+  become: true
+  gather_facts: false
+  vars_files:
+    - ../group_vars/all/common.yml
+    - ../group_vars/all/mviewer.yml
+    - ../group_vars/all/nginx.yml
+    - ../group_vars/all/mviewerstudio.yml
+  tasks:
+    - name: Créer le répertoire public et installer config.json
+      ansible.builtin.import_role:
+        name: mviewerstudio
+        tasks_from: frontend

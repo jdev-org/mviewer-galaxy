@@ -1,0 +1,40 @@
+---
+- name: Vérifier le chemin du virtualenv avant sa suppression
+  ansible.builtin.assert:
+    that:
+      - mviewerstudio_venv is match('^/')
+      - mviewerstudio_venv | realpath != '/'
+      - mviewerstudio_install_dir | realpath != mviewerstudio_venv | realpath
+      - not (mviewerstudio_install_dir | realpath).startswith((mviewerstudio_venv | realpath) ~ '/')
+    fail_msg: Le virtualenv doit avoir un chemin absolu distinct du répertoire des sources et de ses parents.
+
+- name: Mettre à jour les sources Studio en abandonnant les modifications locales
+  ansible.builtin.git:
+    repo: "{{ mviewerstudio_repository }}"
+    dest: "{{ mviewerstudio_install_dir }}"
+    version: "{{ mviewerstudio_version }}"
+    force: true
+  register: mviewerstudio_sources
+
+- name: Arrêter Studio pendant la reconstruction du virtualenv
+  ansible.builtin.systemd_service:
+    name: mviewerstudio
+    state: stopped
+
+- name: Supprimer le virtualenv de Studio
+  ansible.builtin.file:
+    path: "{{ mviewerstudio_venv }}"
+    state: absent
+
+- name: Recréer le virtualenv et réinstaller les dépendances et le backend
+  ansible.builtin.import_role:
+    name: mviewerstudio
+    tasks_from: python
+
+- name: Régénérer la configuration front depuis les sources mises à jour
+  ansible.builtin.import_role:
+    name: mviewerstudio
+    tasks_from: frontend
+
+- name: Redémarrer Studio après la réinstallation
+  ansible.builtin.meta: flush_handlers

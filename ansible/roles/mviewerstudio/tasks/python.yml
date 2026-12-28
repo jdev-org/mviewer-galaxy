@@ -1,0 +1,32 @@
+---
+- name: Installer les dépendances Python existantes de Studio
+  ansible.builtin.pip:
+    requirements: "{{ mviewerstudio_install_dir }}/install/requirements.txt"
+    virtualenv: "{{ mviewerstudio_venv }}"
+    virtualenv_command: /usr/bin/python3 -m venv
+  when: not ansible_check_mode
+  notify: Restart mviewerstudio
+
+- name: Vérifier si le paquet Python de Studio est déjà installé
+  ansible.builtin.command:
+    argv:
+      - "{{ mviewerstudio_venv }}/bin/python"
+      - -m
+      - pip
+      - show
+      - mviewerstudio_backend
+  register: mviewerstudio_python_package
+  changed_when: false
+  failed_when: mviewerstudio_python_package.rc not in [0, 1]
+  when: not ansible_check_mode
+
+- name: Installer le paquet Python de Studio
+  ansible.builtin.pip:
+    name: "{{ mviewerstudio_install_dir }}/src"
+    editable: true
+    virtualenv: "{{ mviewerstudio_venv }}"
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_sources.changed or mviewerstudio_python_package.rc | default(1) != 0
+  notify: Restart mviewerstudio
+

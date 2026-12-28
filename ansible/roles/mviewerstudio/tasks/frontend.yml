@@ -1,0 +1,97 @@
+---
+- name: Créer le répertoire public de la configuration Studio
+  ansible.builtin.file:
+    path: "{{ mviewerstudio_front_config | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Lire la configuration front fournie par Studio
+  ansible.builtin.slurp:
+    src: "{{ mviewerstudio_install_dir }}/src/static/config.json"
+  register: mviewerstudio_front_source
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_config_file | default('') | trim | length == 0
+    - mviewerstudio_config_url | default('') | trim | length == 0
+
+- name: Générer la configuration front depuis le template Studio
+  ansible.builtin.template:
+    src: "{{ mviewerstudio_front_config_template }}"
+    dest: "{{ mviewerstudio_front_config }}"
+    owner: root
+    group: root
+    mode: '0644'
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_config_file | default('') | trim | length == 0
+    - mviewerstudio_config_url | default('') | trim | length == 0
+
+- name: Récupérer la configuration front distante
+  ansible.builtin.uri:
+    url: "{{ mviewerstudio_config_url | trim | replace('/-/blob/', '/-/raw/') }}"
+    return_content: true
+    status_code: 200
+    timeout: 30
+  register: mviewerstudio_remote_config
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_config_file | default('') | trim | length == 0
+    - mviewerstudio_config_url | default('') | trim | length > 0
+
+# Valider avant copy permet de distinguer un JSON invalide d'une page HTML GitLab.
+- name: Vérifier le JSON distant avant son installation
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/python3
+      - -c
+      - import json, sys; json.load(sys.stdin)
+    stdin: "{{ mviewerstudio_remote_config.content }}"
+  register: mviewerstudio_remote_json_validation
+  changed_when: false
+  failed_when: false
+  no_log: true
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_config_file | default('') | trim | length == 0
+    - mviewerstudio_config_url | default('') | trim | length > 0
+
+- name: Exiger une configuration distante au format JSON
+  ansible.builtin.assert:
+    that:
+      - mviewerstudio_remote_json_validation.rc == 0
+    fail_msg: >-
+      Configuration distante invalide : le contenu reçu n'est pas du JSON.
+      HTTP={{ mviewerstudio_remote_config.status }},
+      Content-Type={{ mviewerstudio_remote_config.content_type | default('inconnu') }}.
+      Redirection vers la connexion GitLab={{ '/users/sign_in' in (mviewerstudio_remote_config.url | default('')) }}.
+      Vérifier l'URL brute et les droits d'accès au fichier sans session navigateur.
+      Le fichier de configuration existant est conservé.
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_config_file | default('') | trim | length == 0
+    - mviewerstudio_config_url | default('') | trim | length > 0
+
+- name: Installer la configuration front distante sans transformation
+  ansible.builtin.copy:
+    content: "{{ mviewerstudio_remote_config.content }}"
+    dest: "{{ mviewerstudio_front_config }}"
+    owner: root
+    group: root
+    mode: '0644'
+    validate: /usr/bin/python3 -m json.tool %s
+  when:
+    - not ansible_check_mode
+    - mviewerstudio_config_file | default('') | trim | length == 0
+    - mviewerstudio_config_url | default('') | trim | length > 0
+
+- name: Installer la configuration front locale sans transformation
+  ansible.builtin.copy:
+    src: "{{ mviewerstudio_config_file }}"
+    dest: "{{ mviewerstudio_front_config }}"
+    owner: root
+    group: root
+    mode: '0644'
+    validate: /usr/bin/python3 -m json.tool %s
+  when: mviewerstudio_config_file | default('') | trim | length > 0
